@@ -24,9 +24,9 @@
 (function () {
   "use strict";
 
-  const ORT_SRC = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.19.2/dist/ort.min.js";
-  const ORT_WASM_PATH = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.19.2/dist/";
-  const FACE_MODEL_URL = "https://cdn.jsdelivr.net/gh/Linzaer/Ultra-Light-Fast-Generic-Face-Detector-1MB@master/models/onnx/version-RFB-640.onnx";
+  const ORT_SRC = "/vendor/ort/ort.min.js";
+  const ORT_WASM_PATH = "/vendor/ort/";
+  const FACE_MODEL_URL = "/models/ultraface-RFB-640.onnx";
 
   /* ================================================================
      Shared helpers

@@ -99,8 +99,6 @@ const head = ({ title, desc, url, schema }) => `<!DOCTYPE html>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#134A72">
 <link rel="stylesheet" href="styles.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script type="application/ld+json">
 ${JSON.stringify(schema, null, 1)}
 </script>

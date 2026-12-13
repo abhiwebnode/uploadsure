@@ -1,3 +1,4 @@
 # Exam-page generator (local only)
-tools/
+tools/*
 data/
+!tools/build-sw.mjs

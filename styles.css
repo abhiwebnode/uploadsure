@@ -1737,3 +1737,17 @@ header.scrolled {
   .scan-sources .btn svg { width: 22px; height: 22px; }
   #scanDrop.scan-dropzone { display: none; }
 }
+
+/* ── Offline support ─────────────────────────────────────────── */
+.offline-pill { position: fixed; left: 50%; top: 12px; transform: translateX(-50%); z-index: 95; display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 100px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; box-shadow: 0 8px 24px -8px rgba(0,0,0,.35); max-width: calc(100% - 24px); }
+.offline-pill[hidden] { display: none; }
+.offline-dot { width: 8px; height: 8px; border-radius: 50%; background: #F5A524; flex: 0 0 auto; }
+.offline-pack { display: flex; align-items: center; gap: 16px; margin: 0 0 24px; padding: 16px 20px; border: 1px dashed var(--border, #cbd2e0); border-radius: var(--radius); background: var(--surface); }
+.offline-pack[hidden] { display: none; }
+.offline-pack.is-ready { border-style: solid; }
+.offline-pack-text { flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--text); }
+.offline-pack-sub { color: var(--muted, var(--text)); opacity: .85; }
+.offline-pack-bar { height: 6px; border-radius: 100px; background: var(--ink-soft); overflow: hidden; margin-top: 6px; }
+.offline-pack-bar[hidden] { display: none; }
+.offline-pack-bar span { display: block; height: 100%; width: 0; background: var(--ink); transition: width .2s ease; }
+@media (max-width: 480px) { .offline-pack { flex-direction: column; align-items: stretch; } }

@@ -5,10 +5,10 @@
 */
 
 /* ── CDN URLs ────────────────────────────────────────────────────── */
-const ORT_CDN = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.19.2/dist/ort.min.js";
-const U2NET_URL = "https://huggingface.co/Heliosoph/u2net-onnx/resolve/main/u2netp.onnx";
-const ULTRAFACE_URL = "https://cdn.jsdelivr.net/gh/Linzaer/Ultra-Light-Fast-Generic-Face-Detector-1MB@master/models/onnx/version-RFB-640.onnx";
-const OPENCV_CDN = "https://docs.opencv.org/4.x/opencv.js";
+const ORT_CDN = "/vendor/ort/ort.min.js";
+const U2NET_URL = "/models/u2netp.onnx";
+const ULTRAFACE_URL = "/models/ultraface-RFB-640.onnx";
+const OPENCV_CDN = "/vendor/opencv/opencv.js";
 
 /* ── Shared cache ──────────────────────────────────────────── */
 let ortLoaded = false;
@@ -60,8 +60,9 @@ async function loadModel(url, statusEl, label) {
     chunks.push(value);
   }
   const buffer = await new Blob(chunks).arrayBuffer();
-  ort.env.wasm.wasmPaths = `https://cdn.jsdelivr.net/npm/onnxruntime-web@1.19.2/dist/`;
-  const session = await ort.InferenceSession.create(buffer, { executionProviders: ["wasm"] });
+  ort.env.wasm.wasmPaths = "/vendor/ort/";
+  ort.env.logLevel = "error";
+  const session = await ort.InferenceSession.create(buffer, { executionProviders: ["wasm"], logSeverityLevel: 3 });
   return session;
 }
 

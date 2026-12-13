@@ -116,3 +116,130 @@ function registerServiceWorker() {
     });
   });
 }
+
+/* ================================================================
+   Offline support UI
+   ----------------------------------------------------------------
+   1. A small pill that appears whenever the device goes offline,
+      so users know the tools still work.
+   2. initOfflinePack(): fills any element with [data-offline-pack]
+      with a "Make AI tools available offline" panel. It downloads
+      the AI runtime + models into the same cache the service worker
+      serves them from (uploadsure-ai-v1), with progress.
+   ================================================================ */
+
+const AI_OFFLINE_CACHE = "uploadsure-ai-v1";
+const AI_OFFLINE_FILES = [
+  { url: "/vendor/ort/ort.min.js", size: 443678 },
+  { url: "/vendor/ort/ort-wasm-simd-threaded.mjs", size: 24503 },
+  { url: "/vendor/ort/ort-wasm-simd-threaded.wasm", size: 11018731 },
+  { url: "/vendor/opencv/opencv.js", size: 10378211 },
+  { url: "/models/u2netp.onnx", size: 4574861 },
+  { url: "/models/ultraface-RFB-640.onnx", size: 1588012 },
+];
+const AI_OFFLINE_TOTAL = AI_OFFLINE_FILES.reduce((s, f) => s + f.size, 0);
+const fmtMB = (b) => (b / 1048576).toFixed(1) + " MB";
+
+function initOfflineIndicator() {
+  const pill = document.createElement("div");
+  pill.className = "offline-pill";
+  pill.setAttribute("role", "status");
+  pill.setAttribute("aria-live", "polite");
+  pill.innerHTML = '<span class="offline-dot"></span><span>Offline. Your tools still work: files never leave your device.</span>';
+  const update = () => { pill.hidden = navigator.onLine; };
+  update();
+  document.body.appendChild(pill);
+  window.addEventListener("online", update);
+  window.addEventListener("offline", update);
+}
+
+async function aiFilesCached() {
+  if (!("caches" in window)) return 0;
+  const cache = await caches.open(AI_OFFLINE_CACHE);
+  let n = 0;
+  for (const f of AI_OFFLINE_FILES) if (await cache.match(f.url)) n++;
+  return n;
+}
+
+async function downloadAiPack(onProgress) {
+  const cache = await caches.open(AI_OFFLINE_CACHE);
+  let done = 0;
+  for (const f of AI_OFFLINE_FILES) {
+    if (await cache.match(f.url)) { done += f.size; onProgress(done); continue; }
+    const res = await fetch(f.url, { cache: "reload" });
+    if (!res.ok) throw new Error("Could not download " + f.url.split("/").pop() + " (" + res.status + ")");
+    const reader = res.body.getReader();
+    const chunks = [];
+    for (;;) {
+      const { done: end, value } = await reader.read();
+      if (end) break;
+      chunks.push(value);
+      done += value.length;
+      onProgress(Math.min(done, AI_OFFLINE_TOTAL));
+    }
+    const headers = new Headers({ "Content-Type": res.headers.get("Content-Type") || "application/octet-stream" });
+    await cache.put(f.url, new Response(new Blob(chunks), { headers }));
+  }
+}
+
+async function initOfflinePack() {
+  const hosts = document.querySelectorAll("[data-offline-pack]");
+  if (!hosts.length) return;
+  if (!("caches" in window) || !("serviceWorker" in navigator)) {
+    hosts.forEach((h) => { h.hidden = true; });
+    return;
+  }
+  for (const host of hosts) {
+    host.classList.add("offline-pack");
+    host.innerHTML = `
+      <div class="offline-pack-text">
+        <strong>Use AI tools offline</strong>
+        <span class="offline-pack-sub">Save the AI models on this device (${fmtMB(AI_OFFLINE_TOTAL)}, one time). After that, every AI tool works with no internet.</span>
+        <div class="offline-pack-bar" hidden><span></span></div>
+      </div>
+      <button class="btn primary sm offline-pack-btn">Save for offline</button>`;
+    const btn = host.querySelector(".offline-pack-btn");
+    const sub = host.querySelector(".offline-pack-sub");
+    const bar = host.querySelector(".offline-pack-bar");
+    const fill = bar.querySelector("span");
+
+    const markReady = () => {
+      host.classList.add("is-ready");
+      sub.textContent = "AI models are saved on this device. All AI tools work offline.";
+      btn.textContent = "Saved";
+      btn.disabled = true;
+      bar.hidden = true;
+    };
+
+    if ((await aiFilesCached()) === AI_OFFLINE_FILES.length) { markReady(); continue; }
+
+    btn.onclick = async () => {
+      btn.disabled = true;
+      btn.textContent = "Saving…";
+      bar.hidden = false;
+      try {
+        if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+        await downloadAiPack((bytes) => {
+          const pct = Math.round((bytes / AI_OFFLINE_TOTAL) * 100);
+          fill.style.width = pct + "%";
+          sub.textContent = `Downloading… ${fmtMB(bytes)} of ${fmtMB(AI_OFFLINE_TOTAL)} (${pct}%)`;
+        });
+        markReady();
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = "Try again";
+        sub.textContent = navigator.onLine ? err.message : "You're offline. Connect once to save the AI models.";
+      }
+    };
+  }
+}
+
+function initOfflineSupport() {
+  initOfflineIndicator();
+  initOfflinePack();
+}
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initOfflineSupport);
+} else {
+  initOfflineSupport();
+}

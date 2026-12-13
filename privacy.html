@@ -33,8 +33,6 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="UploadSure">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
@@ -89,7 +87,7 @@
     </div>
 
     <h2>Third-party libraries</h2>
-    <p>UploadSure loads a small number of open-source libraries (for PDF handling and document export) from a public CDN (cdnjs.cloudflare.com) at runtime. These libraries run inside your browser to power the tools; they do not transmit your files anywhere. Loading them does expose your IP address and browser information to the CDN provider, in the same way any website asset request does.</p>
+    <p>UploadSure uses open-source libraries (pdf-lib, PDF.js, jsPDF, html2canvas, ONNX Runtime Web and OpenCV.js) and two small open AI models for background removal and face detection. All of them are served from uploadsure.in itself, not from a third-party CDN, and are cached on your device so the tools keep working offline. They run entirely inside your browser and never transmit your files anywhere.</p>
 
     <h2>Children's privacy</h2>
     <p>UploadSure is a general-purpose utility and is not directed at children. We do not knowingly collect personal information from children.</p>
