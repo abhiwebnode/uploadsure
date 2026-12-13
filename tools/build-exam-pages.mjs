@@ -35,10 +35,10 @@ const exams = data.exams.map((e) => {
   const docsRaw = e.docs || bySlug[e.sameAs].docs;
   const docs = {};
   for (const [k, d] of Object.entries(docsRaw)) {
-    docs[k] = { ...d, label: DOC_LABELS[k] || k, isPhoto: PHOTO_KEYS.has(k) };
+    docs[k] = { ...d, label: d.label || DOC_LABELS[k] || k, isPhoto: PHOTO_KEYS.has(k) };
   }
   const year = (e.name.match(/20\d\d/) || [])[0] || DEFAULT_YEAR;
-  const hasPhoto = !!docs.photo;
+  const hasPhoto = Object.keys(docs).some((k) => PHOTO_KEYS.has(k));
   const kind = hasPhoto ? "Photo & Signature" : "Signature";
   return { ...e, docs, year, kind, file: `${e.slug}.html`,
     fileBase: e.slug.replace(/-(photo-signature|signature|photo)$/, "").replace(/-/g, "_") };
@@ -182,7 +182,7 @@ function examPage(e) {
       </div>
     </div>
 
-    ${e.livePhoto ? `<div class="exam-note"><b>Photo is captured live.</b> ${esc(e.name)} takes your photo through webcam or phone camera during the form. You only need to upload the ${toolDocs.length > 1 ? "files below" : "signature"}.</div>` : ""}
+${e.nameDate ? `    <div class="exam-note"><b>Name and date on the photo.</b> ${esc(e.name)} wants your name and the date the photo was taken printed at the bottom of the photo. Make it with <a href="photo-with-name-and-date.html">Photo with name and date</a>, then use it below.</div>\n` : ""}${e.bothThumbs ? `    <div class="exam-note"><b>Both thumbs.</b> ${esc(e.name)} asks for the left and the right thumb impression as separate files. Use the thumb box below twice, once for each.</div>\n` : ""}    ${e.livePhoto ? `<div class="exam-note"><b>Photo is captured live.</b> ${esc(e.name)} takes your photo through webcam or phone camera during the form. You only need to upload the ${toolDocs.length > 1 ? "files below" : "signature"}.</div>` : ""}
 
     <div class="card pack">
       <div class="pack-body" id="examBody"></div>
@@ -193,7 +193,7 @@ function examPage(e) {
       <script src="js/exam-page.js"></script>
       <script>initExamPage();</script>
       <div class="pack-foot">
-        <span>Specs checked ${esc(data._meta.version)} · Always confirm on <b>${esc(e.portal)}</b>${e.confidence === "verify" ? " — sources differ for this exam, so we use the safe overlap" : ""}</span>
+        <span>Specs checked ${esc(e.checked || data._meta.version)} · Always confirm on <b>${esc(e.portal)}</b>${e.confidence === "verify" ? " — sources differ for this exam, so we use the safe overlap" : ""}</span>
         <a class="report" href="mailto:info@uploadsure.in?subject=${encodeURIComponent("Spec issue — " + e.name)}">Portal rejected it? Tell us</a>
       </div>
     </div>

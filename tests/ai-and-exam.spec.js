@@ -40,3 +40,18 @@ test("exam page fixes a signature to spec (SSC CGL)", async ({ page }) => {
   expect(out.bytes.length).toBeGreaterThanOrEqual(spec.minKB * 1024);
   expect(out.bytes.length).toBeLessThanOrEqual(spec.maxKB * 1000);
 });
+
+// New exam pages: the first upload box on each page makes a file inside its band.
+for (const [file, key] of [["tnpsc-photo-signature.html", "photo"], ["dsssb-photo-signature.html", "postcardPhoto"]]) {
+  test(`exam page fixes the first document to spec (${file})`, async ({ page }) => {
+    await page.goto("/" + file);
+    const docs = JSON.parse(await page.locator("#exam-spec").textContent()).docs;
+    expect(Object.keys(docs)[0]).toBe(key);
+    const spec = docs[key];
+    await page.locator('.drop input[type="file"]').first().setInputFiles(await imageFile(page, { w: 1500, h: 2000, face: true }));
+    const out = await download(page, () => page.locator(".result .dl").first().click());
+    expect(imageSize(out.bytes)).toMatchObject({ w: spec.width, h: spec.height, type: "jpeg" });
+    expect(out.bytes.length).toBeGreaterThanOrEqual(spec.minKB * 1024);
+    expect(out.bytes.length).toBeLessThanOrEqual(spec.maxKB * 1000);
+  });
+}
