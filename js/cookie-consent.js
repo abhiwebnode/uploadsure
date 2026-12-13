@@ -1,19 +1,19 @@
 /*
   cookie-consent.js
   ------------------
-  Manages cookie consent for UploadSure.
-  
-  What this does:
-  - Blocks Google Analytics from loading until the user accepts
-  - Shows a banner on first visit
-  - Remembers the choice in localStorage (not a cookie — ironic but correct,
-    since localStorage doesn't require consent under GDPR)
-  - On Accept: loads GA, sets consent, hides banner
-  - On Decline: never loads GA this session, sets consent, hides banner
-  - On subsequent visits: reads saved choice, loads GA only if accepted
+  Google Analytics with Consent Mode v2.
 
-  Usage: load this script BEFORE the gtag script in every page's <head>.
-  Replace YOUR_GA_ID below with your actual GA measurement ID.
+  - GA loads on every visit, so every visit is measured.
+  - Until the visitor clicks Accept, analytics_storage is "denied": GA sets
+    no cookies and sends only anonymous, cookieless pings, which Google
+    uses to estimate (model) those visits in reports.
+  - Accept  -> analytics_storage "granted": normal GA with cookies.
+  - Decline -> stays "denied" (cookieless pings only), banner hidden.
+  - Ads storage and personalisation are always "denied".
+  - GA only runs on uploadsure.in, so local testing never reaches the
+    real property.
+
+  Load this script in <head>, before any other script that calls gtag().
 */
 
 const GA_ID = "G-9P4YEJ29E2";
@@ -24,17 +24,30 @@ const CONSENT_DECLINED = "declined";
 (function () {
   "use strict";
 
-  /* ── Read saved choice ── */
   const saved = localStorage.getItem(CONSENT_KEY);
+  const granted = saved === CONSENT_ACCEPTED;
 
-  if (saved === CONSENT_ACCEPTED) {
-    loadGA();
-    return; // Banner not needed
+  /* ── gtag exists from the first moment, so events are never lost ── */
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function gtag() { dataLayer.push(arguments); };
+  gtag("consent", "default", {
+    analytics_storage: granted ? "granted" : "denied",
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+  });
+  gtag("js", new Date());
+  gtag("config", GA_ID, { cookie_flags: "SameSite=None;Secure" });
+
+  // Real site only: keeps local servers and test runs out of the reports.
+  if (/(^|\.)uploadsure\.in$/.test(location.hostname)) {
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+    document.head.appendChild(script);
   }
 
-  if (saved === CONSENT_DECLINED) {
-    return; // GA never loads, banner not needed
-  }
+  if (saved === CONSENT_ACCEPTED || saved === CONSENT_DECLINED) return; // choice made
 
   /* ── No saved choice — show banner on DOMContentLoaded ── */
   if (document.readyState === "loading") {
@@ -57,8 +70,9 @@ const CONSENT_DECLINED = "declined";
             <path d="M8.5 8.5v.01"/><path d="M16 15.5v.01"/><path d="M12 12v.01"/>
           </svg>
           <p>
-            We use <strong>Google Analytics</strong> to understand how visitors use this site.
-            Your files are never uploaded anywhere — 
+            We use <strong>Google Analytics</strong> to count visits. Accept to allow its cookies;
+            if you decline, we only count the visit anonymously, with no cookies.
+            Your files are never uploaded anywhere —
             <a href="privacy.html">read our privacy policy</a>.
           </p>
         </div>
@@ -77,8 +91,8 @@ const CONSENT_DECLINED = "declined";
 
     document.getElementById("cookieAccept").onclick = () => {
       localStorage.setItem(CONSENT_KEY, CONSENT_ACCEPTED);
+      gtag("consent", "update", { analytics_storage: "granted" });
       hideBanner(banner);
-      loadGA();
     };
 
     document.getElementById("cookieDecline").onclick = () => {
@@ -93,29 +107,20 @@ const CONSENT_DECLINED = "declined";
     setTimeout(() => banner.remove(), 400);
   }
 
-  function loadGA() {
-    // Load the gtag script dynamically
-    const script = document.createElement("script");
-    script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
-    document.head.appendChild(script);
-
-    script.onload = () => {
-      window.dataLayer = window.dataLayer || [];
-      function gtag() { dataLayer.push(arguments); }
-      window.gtag = gtag;
-      gtag("js", new Date());
-      gtag("config", GA_ID, {
-        anonymize_ip: true,       // extra privacy layer
-        cookie_flags: "SameSite=None;Secure",
-      });
-    };
-  }
-
 })();
 
 /* ── Public helper: let users withdraw consent from privacy page ── */
 function withdrawCookieConsent() {
   localStorage.removeItem("uploadsure_cookie_consent");
+  if (typeof gtag === "function") gtag("consent", "update", { analytics_storage: "denied" });
+  // Remove GA cookies already set on this site.
+  for (const c of document.cookie.split(";")) {
+    const name = c.split("=")[0].trim();
+    if (name.startsWith("_ga")) {
+      for (const d of [location.hostname, "." + location.hostname.replace(/^www\./, "")])
+        document.cookie = `${name}=; Max-Age=0; path=/; domain=${d}`;
+      document.cookie = `${name}=; Max-Age=0; path=/`;
+    }
+  }
   location.reload();
 }
