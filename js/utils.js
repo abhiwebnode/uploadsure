@@ -294,3 +294,57 @@ function initScrollToTop() {
     btn.classList.toggle("visible", window.scrollY > 400);
   }, { passive: true });
 }
+
+/* ---------- On-demand libraries ----------
+   The PDF and canvas libraries are big (pdf-lib 513 KB, PDF.js 313 KB,
+   jsPDF 356 KB, html2canvas 194 KB). Loading them in <head> blocked the
+   first paint of every tool page, though each one only matters once
+   you press a button. loadLib() fetches them the first time a tool
+   needs them; the service worker serves them from cache, so this
+   also works offline. Calls for the same library share one load. */
+const LIBS = {
+  "pdf-lib": { src: "/vendor/pdf-lib.min.js", ready: () => window.PDFLib },
+  "pdfjs": {
+    src: "/vendor/pdfjs/pdf.min.js",
+    ready: () => window.pdfjsLib,
+    init: () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = "/vendor/pdfjs/pdf.worker.min.js"; },
+  },
+  "jspdf": { src: "/vendor/jspdf.umd.min.js", ready: () => window.jspdf && window.jspdf.jsPDF },
+  "html2canvas": { src: "/vendor/html2canvas.min.js", ready: () => window.html2canvas },
+};
+const libPromises = {};
+
+function loadLib(...names) {
+  return Promise.all(names.map((name) => {
+    const lib = LIBS[name];
+    if (lib.ready()) return Promise.resolve();
+    if (!libPromises[name]) {
+      libPromises[name] = new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = lib.src;
+        s.onload = () => {
+          if (!lib.ready()) { reject(new Error(name + " did not initialise")); return; }
+          if (lib.init) lib.init();
+          resolve();
+        };
+        s.onerror = () => reject(new Error("Could not load " + name));
+        document.head.appendChild(s);
+      }).catch((err) => { delete libPromises[name]; throw err; });
+    }
+    return libPromises[name];
+  }));
+}
+
+/** loadLib() for tool handlers: shows a readable error in outputEl (or a
+    toast) and resolves false if a library can't be loaded. */
+async function ensureLibs(names, outputEl) {
+  try {
+    await loadLib(...names);
+    return true;
+  } catch (e) {
+    const msg = "Could not load the PDF engine. Reload the page and try again.";
+    if (outputEl) { outputEl.className = "tool-out err"; outputEl.textContent = msg; }
+    else showToast(msg);
+    return false;
+  }
+}

@@ -133,11 +133,7 @@ function initHtmlToImageTool() {
     outputEl.className = "tool-out";
     outputEl.textContent = "Rendering…";
     try {
-      if (!window.html2canvas) {
-        outputEl.className = "tool-out err";
-        outputEl.textContent = "Renderer did not load (offline?). Try again online.";
-        return;
-      }
+      if (!(await ensureLibs(["html2canvas"], outputEl))) return;
       const htmlSource = document.getElementById("htmlSrc").value;
       const sandboxFrame = document.createElement("iframe");
       sandboxFrame.style.cssText = "position:fixed;left:-9999px;top:0;border:0;width:900px;height:600px;background:#fff";

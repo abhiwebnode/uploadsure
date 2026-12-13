@@ -44,11 +44,7 @@ function initImagesToPdfTool() {
       outputEl.textContent = "Choose one or more images first.";
       return;
     }
-    if (!(window.jspdf && window.jspdf.jsPDF)) {
-      outputEl.className = "tool-out err";
-      outputEl.textContent = "PDF library did not load (offline?). Try again online.";
-      return;
-    }
+    if (!(await ensureLibs(["jspdf"], outputEl))) return;
 
     outputEl.className = "tool-out";
     outputEl.textContent = "Building PDF…";

@@ -37,7 +37,7 @@ function initRotatePdfTool() {
     const outputEl = document.getElementById("rpOut");
     const progressEl = document.getElementById("rpProg");
     if (!selectedFile) { outputEl.className = "tool-out err"; outputEl.textContent = "Choose a PDF first."; return; }
-    if (!window.PDFLib) { outputEl.className = "tool-out err"; outputEl.textContent = "PDF engine did not load (offline?)."; return; }
+    if (!(await ensureLibs(["pdf-lib"], outputEl))) return;
 
     outputEl.className = "tool-out";
     outputEl.textContent = "Rotating…";
@@ -78,7 +78,7 @@ function initOrganizePdfTool() {
     const outputEl = document.getElementById("orgOut");
     outputEl.className = "tool-out";
     outputEl.textContent = "";
-    if (!window.PDFLib) { showToast("PDF engine did not load (offline?)"); return; }
+    if (!(await ensureLibs(["pdf-lib"]))) return;
 
     try {
       loadedBytes = await readFileAsArrayBuffer(file);
@@ -182,7 +182,7 @@ function initPdfToJpgTool() {
     outputEl.className = "tool-out";
     outputEl.textContent = "Rendering pages…";
 
-    if (!window.pdfjsLib) { outputEl.className = "tool-out err"; outputEl.textContent = "Renderer did not load (offline?)."; return; }
+    if (!(await ensureLibs(["pdfjs"], outputEl))) return;
 
     try {
       const bytes = await readFileAsArrayBuffer(file);
@@ -243,7 +243,7 @@ function initPageNumbersTool() {
     const outputEl = document.getElementById("pnOut");
     const progressEl = document.getElementById("pnProg");
     if (!selectedFile) { outputEl.className = "tool-out err"; outputEl.textContent = "Choose a PDF first."; return; }
-    if (!window.PDFLib) { outputEl.className = "tool-out err"; outputEl.textContent = "PDF engine did not load (offline?)."; return; }
+    if (!(await ensureLibs(["pdf-lib"], outputEl))) return;
 
     outputEl.className = "tool-out";
     outputEl.textContent = "Numbering pages…";
@@ -303,7 +303,7 @@ function initWatermarkPdfTool() {
     const outputEl = document.getElementById("wpOut");
     const progressEl = document.getElementById("wpProg");
     if (!selectedFile) { outputEl.className = "tool-out err"; outputEl.textContent = "Choose a PDF first."; return; }
-    if (!window.PDFLib) { outputEl.className = "tool-out err"; outputEl.textContent = "PDF engine did not load (offline?)."; return; }
+    if (!(await ensureLibs(["pdf-lib"], outputEl))) return;
 
     outputEl.className = "tool-out";
     outputEl.textContent = "Stamping…";
@@ -366,7 +366,7 @@ function initCropPdfMarginsTool() {
     const outputEl = document.getElementById("cpOut");
     const progressEl = document.getElementById("cpProg");
     if (!selectedFile) { outputEl.className = "tool-out err"; outputEl.textContent = "Choose a PDF first."; return; }
-    if (!window.PDFLib) { outputEl.className = "tool-out err"; outputEl.textContent = "PDF engine did not load (offline?)."; return; }
+    if (!(await ensureLibs(["pdf-lib"], outputEl))) return;
 
     outputEl.className = "tool-out";
     outputEl.textContent = "Cropping…";
@@ -431,7 +431,7 @@ function initSignPdfTool() {
     const progressEl = document.getElementById("spProg");
     if (!selectedPdfFile) { outputEl.className = "tool-out err"; outputEl.textContent = "Choose a PDF first."; return; }
     if (!selectedSignatureFile) { outputEl.className = "tool-out err"; outputEl.textContent = "Choose a signature image."; return; }
-    if (!window.PDFLib) { outputEl.className = "tool-out err"; outputEl.textContent = "PDF engine did not load (offline?)."; return; }
+    if (!(await ensureLibs(["pdf-lib"], outputEl))) return;
 
     outputEl.className = "tool-out";
     outputEl.textContent = "Placing signature…";

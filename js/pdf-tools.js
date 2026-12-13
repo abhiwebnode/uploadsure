@@ -13,9 +13,7 @@
   of work OffscreenCanvas exists for.
 */
 
-if (window.pdfjsLib) {
-  pdfjsLib.GlobalWorkerOptions.workerSrc = "/vendor/pdfjs/pdf.worker.min.js";
-}
+// PDF.js's worker path is set by loadLib("pdfjs") in utils.js.
 
 /* ---------- Merge PDF ---------- */
 function initMergePdfTool() {
@@ -49,11 +47,7 @@ function initMergePdfTool() {
       outputEl.textContent = "Add at least two PDF files.";
       return;
     }
-    if (!window.PDFLib) {
-      outputEl.className = "tool-out err";
-      outputEl.textContent = "PDF engine did not load (offline?). Try again online.";
-      return;
-    }
+    if (!(await ensureLibs(["pdf-lib"], outputEl))) return;
 
     outputEl.className = "tool-out";
     outputEl.textContent = "Merging…";
@@ -97,7 +91,7 @@ function initSplitPdfTool() {
     const outputEl = document.getElementById("sOut");
     outputEl.className = "tool-out";
     outputEl.textContent = "";
-    if (!window.PDFLib) { showToast("PDF engine did not load (offline?)"); return; }
+    if (!(await ensureLibs(["pdf-lib"]))) return;
 
     try {
       loadedBytes = await readFileAsArrayBuffer(file);
@@ -252,11 +246,7 @@ function initCompressPdfTool() {
 }
 
 async function compressLossless(originalFile, originalBytes, outputEl, progressEl) {
-  if (!window.PDFLib) {
-    outputEl.className = "tool-out err";
-    outputEl.textContent = "PDF engine did not load.";
-    return;
-  }
+  if (!(await ensureLibs(["pdf-lib"], outputEl))) return;
   setProgress(progressEl, 40);
   const pdfDoc = await PDFLib.PDFDocument.load(originalBytes, { ignoreEncryption: true });
   const compressedBytes = await pdfDoc.save({ useObjectStreams: true });
@@ -275,11 +265,7 @@ async function compressLossless(originalFile, originalBytes, outputEl, progressE
 }
 
 async function compressByRasterizing(originalFile, originalBytes, level, outputEl, progressEl) {
-  if (!window.pdfjsLib || !(window.jspdf && window.jspdf.jsPDF)) {
-    outputEl.className = "tool-out err";
-    outputEl.textContent = "Renderer did not load (offline?).";
-    return;
-  }
+  if (!(await ensureLibs(["pdfjs", "jspdf"], outputEl))) return;
   const renderScale = level === "medium" ? 1.3 : 0.9;
   const jpegQuality = level === "medium" ? 0.55 : 0.32;
 
@@ -348,11 +334,7 @@ async function rebuildAsRasterizedPdf(originalBytes, scale, quality, progressEl,
  * way to estimate the right settings without actually trying them.
  */
 async function compressToTargetSize(originalFile, originalBytes, targetKilobytes, outputEl, progressEl) {
-  if (!window.PDFLib) {
-    outputEl.className = "tool-out err";
-    outputEl.textContent = "PDF engine did not load.";
-    return;
-  }
+  if (!(await ensureLibs(["pdf-lib"], outputEl))) return;
   const targetBytes = targetKilobytes * 1024;
 
   // Free first attempt: lossless re-save keeps text selectable, and if
@@ -368,11 +350,7 @@ async function compressToTargetSize(originalFile, originalBytes, targetKilobytes
     return;
   }
 
-  if (!window.pdfjsLib || !(window.jspdf && window.jspdf.jsPDF)) {
-    outputEl.className = "tool-out err";
-    outputEl.textContent = "Renderer did not load (offline?) — can't rasterize to shrink further.";
-    return;
-  }
+  if (!(await ensureLibs(["pdfjs", "jspdf"], outputEl))) return;
 
   outputEl.textContent = "Searching for settings that hit your target size…";
 

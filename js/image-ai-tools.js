@@ -8,7 +8,6 @@
 const ORT_CDN = "/vendor/ort/ort.min.js";
 const U2NET_URL = "/models/u2netp.onnx";
 const ULTRAFACE_URL = "/models/ultraface-RFB-640.onnx";
-const OPENCV_CDN = "/vendor/opencv/opencv.js";
 
 /* ── Shared cache ──────────────────────────────────────────── */
 let ortLoaded = false;
@@ -27,24 +26,31 @@ async function ensureOrt() {
   });
 }
 
-async function ensureOpenCV(statusEl) {
-  if (window.cv && window.cv.Mat) return;
-  // Load silently
+/* OpenCV runs in js/inpaint-worker.js so its 10 MB WebAssembly build
+   never blocks the page. One worker is created on first use and reused. */
+let inpaintWorker = null;
+let inpaintSeq = 0;
+const inpaintPending = new Map();
 
-  await new Promise((resolve, reject) => {
-    // Must define Module hook BEFORE attaching script tag to prevent initialization race conditions
-    window.Module = {
-      onRuntimeInitialized: () => {
-        if (statusEl) statusEl.textContent = "";
-        resolve();
-      }
+function runInpaint(srcImgData, maskImgData) {
+  if (!inpaintWorker) {
+    inpaintWorker = new Worker("/js/inpaint-worker.js");
+    inpaintWorker.onmessage = (e) => {
+      const p = inpaintPending.get(e.data.id);
+      if (!p) return;
+      inpaintPending.delete(e.data.id);
+      e.data.ok ? p.resolve(e.data.result) : p.reject(new Error(e.data.error));
     };
-
-    const s = document.createElement("script");
-    s.src = OPENCV_CDN;
-    s.async = true;
-    s.onerror = () => reject(new Error("Failed to load OpenCV engine — check your network connection."));
-    document.head.appendChild(s);
+    inpaintWorker.onerror = () => {
+      for (const p of inpaintPending.values()) p.reject(new Error("The removal engine stopped unexpectedly."));
+      inpaintPending.clear();
+      inpaintWorker = null;
+    };
+  }
+  const id = ++inpaintSeq;
+  return new Promise((resolve, reject) => {
+    inpaintPending.set(id, { resolve, reject });
+    inpaintWorker.postMessage({ id, src: srcImgData, mask: maskImgData });
   });
 }
 
@@ -503,57 +509,19 @@ function initObjectRemoverTool() {
       outputEl.textContent = "Initializing removal engine…";
       
       try {
-        await ensureOpenCV(outputEl);
-        outputEl.textContent = "Removing object…";
-        
-        // Yield execution to allow DOM to refresh processing text
-        await new Promise(r => setTimeout(r, 40)); 
-        
         const W = srcCanvas.width;
         const H = srcCanvas.height;
+        const srcImgData = srcCanvas.getContext("2d").getImageData(0, 0, W, H);
+        const maskImgData = maskCanvas.getContext("2d").getImageData(0, 0, W, H);
 
-        // Extract raw ImageData buffers
-        const srcCtx = srcCanvas.getContext("2d");
-        const maskCtx = maskCanvas.getContext("2d");
-        const srcImgData = srcCtx.getImageData(0, 0, W, H);
-        const maskImgData = maskCtx.getImageData(0, 0, W, H);
+        // OpenCV inpainting (Telea) runs in a worker; the page stays responsive.
+        outputEl.textContent = "Removing object…";
+        const resultData = await runInpaint(srcImgData, maskImgData);
 
-        // Convert ImageData to OpenCV Mat memory space
-        let srcRGBA = cv.matFromImageData(srcImgData);
-        let maskRGBA = cv.matFromImageData(maskImgData);
-
-        // Convert source to 3-channel RGB (CV_8UC3)
-        let srcRGB = new cv.Mat();
-        cv.cvtColor(srcRGBA, srcRGB, cv.COLOR_RGBA2RGB);
-
-        // Convert mask to Grayscale (CV_8UC1)
-        let maskGray = new cv.Mat();
-        cv.cvtColor(maskRGBA, maskGray, cv.COLOR_RGBA2GRAY);
-
-        // Binarize mask: convert any painted pixel (>10) to solid white (255)
-        cv.threshold(maskGray, maskGray, 10, 255, cv.THRESH_BINARY);
-
-        // Execute Telea Inpainting algorithm
-        let dstRGB = new cv.Mat();
-        cv.inpaint(srcRGB, maskGray, dstRGB, 3, cv.INPAINT_TELEA);
-
-        // Convert output RGB back to RGBA
-        let dstRGBA = new cv.Mat();
-        cv.cvtColor(dstRGB, dstRGBA, cv.COLOR_RGB2RGBA);
-
-        // Render result to canvas
         const resultCanvas = document.createElement("canvas");
         resultCanvas.width = W;
         resultCanvas.height = H;
-        cv.imshow(resultCanvas, dstRGBA);
-
-        // Memory cleanup to prevent WebAssembly heap memory leaks
-        srcRGBA.delete(); 
-        maskRGBA.delete(); 
-        srcRGB.delete(); 
-        maskGray.delete(); 
-        dstRGB.delete(); 
-        dstRGBA.delete();
+        resultCanvas.getContext("2d").putImageData(resultData, 0, 0);
 
         const blob = await canvasToBlob(resultCanvas, "image/jpeg", 0.95);
         const previewUrl = URL.createObjectURL(blob);
@@ -615,8 +583,12 @@ function initObjectRemoverTool() {
   function getPos(e) {
     const r = mainCanvas.getBoundingClientRect();
     const scale = +mainCanvas.dataset.scale || 1;
-    const cx = ((e.touches ? e.touches[0].clientX : e.clientX) - r.left) / scale;
-    const cy = ((e.touches ? e.touches[0].clientY : e.clientY) - r.top) / scale;
+    // CSS can shrink the canvas below its pixel size (max-width: 100%),
+    // so convert screen px -> canvas px first, then canvas px -> image px.
+    const cssToCanvasX = r.width ? mainCanvas.width / r.width : 1;
+    const cssToCanvasY = r.height ? mainCanvas.height / r.height : 1;
+    const cx = ((e.touches ? e.touches[0].clientX : e.clientX) - r.left) * cssToCanvasX / scale;
+    const cy = ((e.touches ? e.touches[0].clientY : e.clientY) - r.top) * cssToCanvasY / scale;
     return { x: cx, y: cy };
   }
 
