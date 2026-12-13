@@ -49,28 +49,117 @@ function initCompressTool() {
   });
 }
 
+/* Units → pixels. cm/mm/inch sizes need a DPI (dots per inch). */
+const RESIZE_UNITS = { px: null, cm: 2.54, mm: 25.4, in: 1 };
+
+function resizeToPixels(value, unit, dpi) {
+  const perInch = RESIZE_UNITS[unit];
+  return perInch ? Math.max(1, Math.round((value / perInch) * dpi)) : Math.max(1, Math.round(value));
+}
+
 function initResizeTool() {
   const dropZone = document.getElementById("rDrop");
   const fileInput = document.getElementById("rFile");
   const progressEl = document.getElementById("rProg");
   const listEl = document.getElementById("rList");
   const outputEl = document.getElementById("rOut");
+  const $ = (id) => document.getElementById(id);
+  const unitEl = $("rUnit"), wEl = $("rW"), hEl = $("rH"), dpiEl = $("rDpi");
+  let lastUnit = unitEl.value;
+
+  const read = () => {
+    const unit = unitEl.value;
+    const dpi = Math.min(1200, Math.max(50, Math.round(+dpiEl.value || 300)));
+    const minKB = +$("rMinKB").value || 0;
+    const maxKB = +$("rMaxKB").value || 0;
+    return {
+      unit, dpi, minKB, maxKB,
+      w: +wEl.value, h: +hEl.value,
+      pxW: Math.min(10000, resizeToPixels(+wEl.value || 0, unit, dpi)),
+      pxH: Math.min(10000, resizeToPixels(+hEl.value || 0, unit, dpi)),
+    };
+  };
+
+  const summarize = () => {
+    const o = read();
+    const physical = o.unit !== "px";
+    $("rDpiField").hidden = !physical;
+    document.querySelectorAll("#t-resize .rs-u").forEach((el) => { el.textContent = `(${o.unit === "in" ? "inches" : o.unit})`; });
+    wEl.step = hEl.step = o.unit === "cm" || o.unit === "in" ? "0.01" : "1";
+    let text = physical
+      ? `= ${o.pxW} × ${o.pxH} px at ${o.dpi} DPI`
+      : `= ${(o.pxW / 300 * 2.54).toFixed(2)} × ${(o.pxH / 300 * 2.54).toFixed(2)} cm when printed at 300 DPI`;
+    if (o.maxKB || o.minKB) {
+      const band = o.minKB && o.maxKB ? `${o.minKB}–${o.maxKB} KB` : o.maxKB ? `up to ${o.maxKB} KB` : `at least ${o.minKB} KB`;
+      text += ` · ${band}, saved as JPG`;
+    }
+    $("rSummary").textContent = text;
+  };
+
+  // Changing unit converts the current numbers instead of reinterpreting them.
+  unitEl.addEventListener("change", () => {
+    const dpi = +dpiEl.value || 300;
+    const toUnit = (px) => {
+      const perInch = RESIZE_UNITS[unitEl.value];
+      if (!perInch) return Math.round(px);
+      return +((px / dpi) * perInch).toFixed(unitEl.value === "mm" ? 1 : 2);
+    };
+    const pxW = resizeToPixels(+wEl.value || 0, lastUnit, dpi);
+    const pxH = resizeToPixels(+hEl.value || 0, lastUnit, dpi);
+    wEl.value = toUnit(pxW);
+    hEl.value = toUnit(pxH);
+    lastUnit = unitEl.value;
+    summarize();
+  });
+
+  $("rPreset").addEventListener("change", (e) => {
+    if (!e.target.value) return;
+    const [unit, w, h, dpi] = e.target.value.split(",");
+    unitEl.value = unit; lastUnit = unit;
+    wEl.value = w; hEl.value = h; dpiEl.value = dpi;
+    summarize();
+  });
+  ["rW", "rH", "rDpi", "rMinKB", "rMaxKB"].forEach((id) => $(id).addEventListener("input", summarize));
+  summarize();
 
   bindDropZone(dropZone, fileInput, (files) => {
     outputEl.className = "tool-out";
     outputEl.textContent = "";
-    const targetWidth = +document.getElementById("rW").value;
-    const targetHeight = +document.getElementById("rH").value;
+    const o = read();
+    if (!(o.w > 0 && o.h > 0)) {
+      outputEl.className = "tool-out err";
+      outputEl.textContent = "Enter a width and height first.";
+      return;
+    }
+    if (o.maxKB && o.minKB >= o.maxKB) {
+      outputEl.className = "tool-out err";
+      outputEl.textContent = "Min KB must be lower than max KB.";
+      return;
+    }
+    const physical = o.unit !== "px";
+    const sizeTag = physical ? `${o.w}x${o.h}${o.unit}` : `${o.pxW}x${o.pxH}`;
 
     processFilesInBatch(files, progressEl, listEl, async (file) => {
-      const mimeType = detectImageMimeType(file);
+      // A KB limit means JPEG (the only format we can tune by quality).
+      const limitKB = o.maxKB || o.minKB;
+      const mimeType = limitKB ? "image/jpeg" : detectImageMimeType(file);
       const image = await loadImageFromFile(file);
-      const bitmap = await createImageBitmap(image);
-      const { blob } = await workerResizeExact(bitmap, mimeType, targetWidth, targetHeight);
+      let { blob } = await workerResizeExact(await createImageBitmap(image), mimeType, o.pxW, o.pxH);
+      if (o.maxKB) {
+        const sized = await createImageBitmap(blob);
+        ({ blob } = await workerCompressFixedDimensions(sized, "image/jpeg", o.maxKB * 0.95));
+      }
+      if (o.minKB && blob.size < o.minKB * 1024 * 1.03) {
+        const target = o.maxKB ? Math.min((o.minKB + o.maxKB) / 2, o.maxKB * 0.95) : o.minKB * 1.1;
+        blob = await padJpegToSize(blob, Math.max(target, o.minKB * 1.05) * 1024);
+      }
+      // Record the DPI so the file prints / is read at the right physical size.
+      blob = await setImageDpi(blob, physical ? o.dpi : 300);
+      const kb = formatKilobytes(blob.size);
       return {
         blob,
-        name: file.name.replace(/\.\w+$/, "") + `_${targetWidth}x${targetHeight}.` + FORMAT_EXTENSIONS[mimeType],
-        label: `${targetWidth}×${targetHeight}`,
+        name: file.name.replace(/\.\w+$/, "") + `_${sizeTag}.` + FORMAT_EXTENSIONS[mimeType],
+        label: `${o.pxW}×${o.pxH}px${physical ? ` · ${o.w}×${o.h} ${o.unit} @ ${o.dpi} DPI` : ""} · ${kb} KB`,
       };
     }, (results) => {
       if (!results.length) {

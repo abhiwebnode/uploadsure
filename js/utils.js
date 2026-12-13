@@ -460,5 +460,52 @@ async function padJpegToSize(blob, targetBytes) {
     segments.push(seg);
     need -= seg.length;
   }
-  return new Blob([src.slice(0, 2), ...segments, src.slice(2)], { type: "image/jpeg" });
+  // Keep a JFIF APP0 header first (some readers expect it right after SOI).
+  let at = 2;
+  if (src[2] === 0xff && src[3] === 0xe0) at = 4 + ((src[4] << 8) | src[5]);
+  return new Blob([src.slice(0, at), ...segments, src.slice(at)], { type: "image/jpeg" });
+}
+
+/* Records the print resolution (DPI) in the file, so 413×531 px at 300 DPI
+   opens/prints as 3.5×4.5 cm. JPEG: JFIF APP0 density (added if missing).
+   PNG: pHYs chunk (pixels per metre). Other formats are returned as is.
+   Pixels are never touched. */
+async function setImageDpi(blob, dpi) {
+  dpi = Math.max(1, Math.min(65535, Math.round(dpi)));
+  const src = new Uint8Array(await blob.arrayBuffer());
+  if (src[0] === 0xff && src[1] === 0xd8) {
+    const isJfif = src[2] === 0xff && src[3] === 0xe0 && String.fromCharCode(...src.slice(6, 11)) === "JFIF\0";
+    if (isJfif) {
+      const out = src.slice();
+      out[13] = 1; // units: dots per inch
+      out[14] = dpi >> 8; out[15] = dpi & 0xff;
+      out[16] = dpi >> 8; out[17] = dpi & 0xff;
+      return new Blob([out], { type: "image/jpeg" });
+    }
+    const app0 = new Uint8Array([0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46, 0x49, 0x46, 0x00, 0x01, 0x01, 0x01,
+      dpi >> 8, dpi & 0xff, dpi >> 8, dpi & 0xff, 0x00, 0x00]);
+    return new Blob([src.slice(0, 2), app0, src.slice(2)], { type: "image/jpeg" });
+  }
+  const PNG_SIG = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+  if (PNG_SIG.every((b, i) => src[i] === b)) {
+    const ppm = Math.round(dpi / 0.0254);
+    const chunk = new Uint8Array(21);
+    const dv = new DataView(chunk.buffer);
+    dv.setUint32(0, 9);
+    chunk.set([0x70, 0x48, 0x59, 0x73], 4); // "pHYs"
+    dv.setUint32(8, ppm); dv.setUint32(12, ppm); chunk[16] = 1; // unit: metre
+    dv.setUint32(17, crc32(chunk.subarray(4, 17)) >>> 0);
+    // Drop any existing pHYs, insert ours right after IHDR (8 + 25 bytes).
+    const parts = [src.slice(0, 33), chunk];
+    let pos = 33;
+    while (pos + 8 <= src.length) {
+      const len = new DataView(src.buffer, src.byteOffset + pos).getUint32(0);
+      const type = String.fromCharCode(...src.slice(pos + 4, pos + 8));
+      const end = pos + 12 + len;
+      if (type !== "pHYs") parts.push(src.slice(pos, end));
+      pos = end;
+    }
+    return new Blob(parts, { type: "image/png" });
+  }
+  return blob;
 }

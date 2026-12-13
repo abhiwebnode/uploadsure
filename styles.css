@@ -1797,3 +1797,13 @@ header.scrolled {
 .nd-empty { color: var(--text-muted); font-size: 14px; text-align: center; max-width: 220px; }
 .nd-steps { padding-left: 20px; display: grid; gap: 8px; margin: 12px 0 16px; }
 @media (max-width: 760px) { .nd-stage { min-height: 200px; } }
+
+/* ── Resize: units, DPI, KB ── */
+.rs-preset { margin-bottom: 14px; }
+.rs-preset select { min-width: 0; width: 100%; max-width: 360px; }
+.rs-controls select { min-width: 0; width: 110px; padding-top: 10px; padding-bottom: 10px; }
+.rs-controls input[type=number] { width: 104px; }
+.rs-controls .field[hidden] { display: none; }
+.rs-opt { font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--text-muted); }
+.rs-summary { display: block; margin: -8px 0 14px; font-family: var(--font-mono); font-size: 12.5px; }
+.i2p-kb { width: 150px; }

@@ -236,11 +236,32 @@
           <span class="tool-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
           <h3>Resize image</h3>
         </div>
-        <p class="desc">Force precise dimensions. Cover-crops to fill without stretching.</p>
-        <div class="controls">
-          <div class="field"><label for="rW">Width (px)</label><input type="number" id="rW" value="200" min="10" max="6000"></div>
-          <div class="field"><label for="rH">Height (px)</label><input type="number" id="rH" value="230" min="10" max="6000"></div>
+        <p class="desc">Exact size in pixels, cm, mm or inches. Cover-crops to fill without stretching. Optional KB limit.</p>
+        <div class="field rs-preset"><label for="rPreset">Common sizes</label>
+          <select id="rPreset">
+            <option value="">Choose a size…</option>
+            <option value="cm,3.5,4.5,300">Passport photo India · 3.5 × 4.5 cm</option>
+            <option value="cm,2.5,3.5,300">Stamp size · 2.5 × 3.5 cm</option>
+            <option value="cm,3.5,3.5,300">Square photo · 3.5 × 3.5 cm</option>
+            <option value="cm,6,2,300">Signature · 6 × 2 cm</option>
+            <option value="cm,3.5,1.5,300">Signature · 3.5 × 1.5 cm</option>
+            <option value="in,2,2,300">US passport / visa · 2 × 2 in</option>
+            <option value="mm,35,45,300">Schengen / UK visa · 35 × 45 mm</option>
+            <option value="px,200,230,300">SSC / IBPS photo · 200 × 230 px</option>
+          </select>
         </div>
+        <div class="controls rs-controls">
+          <div class="field"><label for="rUnit">Unit</label>
+            <select id="rUnit"><option value="px">Pixels</option><option value="cm">cm</option><option value="mm">mm</option><option value="in">Inches</option></select>
+          </div>
+          <div class="field"><label for="rW">Width <span class="rs-u">(px)</span></label><input type="number" id="rW" value="200" min="0.1" max="6000" step="1"></div>
+          <div class="field"><label for="rH">Height <span class="rs-u">(px)</span></label><input type="number" id="rH" value="230" min="0.1" max="6000" step="1"></div>
+          <div class="field" id="rDpiField" hidden><label for="rDpi">DPI</label><input type="number" id="rDpi" value="300" min="50" max="1200" step="1" list="rDpiList">
+            <datalist id="rDpiList"><option value="72"></option><option value="96"></option><option value="150"></option><option value="200"></option><option value="300"></option><option value="600"></option></datalist></div>
+          <div class="field"><label for="rMinKB">Min KB <span class="rs-opt">(optional)</span></label><input type="number" id="rMinKB" min="1" max="5000" placeholder="—"></div>
+          <div class="field"><label for="rMaxKB">Max KB <span class="rs-opt">(optional)</span></label><input type="number" id="rMaxKB" min="1" max="20000" placeholder="—"></div>
+        </div>
+        <p class="note-inline rs-summary" id="rSummary" aria-live="polite"></p>
         <label class="mini-drop" id="rDrop">Drop or choose images (multiple allowed)<input type="file" id="rFile" accept="image/*" multiple></label>
         <div class="progress" id="rProg"><div class="bar"></div></div>
         <ul class="filelist" id="rList"></ul>
@@ -438,13 +459,17 @@
           <span class="tool-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg></span>
           <h3>Images to PDF</h3>
         </div>
-        <p class="desc">Merge scans into one PDF for document uploads. Drag rows to reorder.</p>
+        <p class="desc">Merge scans into one PDF for document uploads. Drag rows to reorder. Set a max size to fit a portal's KB limit.</p>
         <div class="controls">
           <div class="field"><label>Page fit</label>
             <div class="seg" id="pdfSeg">
               <button data-fit="fit" class="on">A4 fit</button>
               <button data-fit="tight">Tight</button>
             </div>
+          </div>
+          <div class="field"><label for="pMaxKB">Max PDF size, KB <span class="rs-opt">(optional)</span></label>
+            <input type="number" id="pMaxKB" min="20" max="50000" placeholder="No limit" list="pMaxKBList" class="i2p-kb">
+            <datalist id="pMaxKBList"><option value="100"></option><option value="200"></option><option value="300"></option><option value="500"></option><option value="1000"></option><option value="2000"></option></datalist>
           </div>
         </div>
         <label class="mini-drop" id="pDrop">Drop or choose images<input type="file" id="pFile" accept="image/*" multiple></label>
