@@ -40,10 +40,9 @@ function initCompressTool() {
       const downloadAllBtn = document.createElement("button");
       downloadAllBtn.className = "btn sm";
       downloadAllBtn.style.marginLeft = "6px";
-      downloadAllBtn.textContent = "Download all";
+      downloadAllBtn.textContent = results.length > 1 ? "Download all (ZIP)" : "Download";
       downloadAllBtn.onclick = () => {
-        results.forEach((r) => triggerDownload(r.blob, r.name));
-        showToast("Downloading " + results.length + " file(s)");
+        downloadAll(results, "uploadsure-images.zip");
       };
       outputEl.appendChild(downloadAllBtn);
     });
@@ -84,10 +83,9 @@ function initResizeTool() {
       const downloadAllBtn = document.createElement("button");
       downloadAllBtn.className = "btn sm";
       downloadAllBtn.style.marginLeft = "6px";
-      downloadAllBtn.textContent = "Download all";
+      downloadAllBtn.textContent = results.length > 1 ? "Download all (ZIP)" : "Download";
       downloadAllBtn.onclick = () => {
-        results.forEach((r) => triggerDownload(r.blob, r.name));
-        showToast("Downloading " + results.length + " file(s)");
+        downloadAll(results, "uploadsure-images.zip");
       };
       outputEl.appendChild(downloadAllBtn);
     });
@@ -211,10 +209,9 @@ function initConvertTool() {
       const downloadAllBtn = document.createElement("button");
       downloadAllBtn.className = "btn sm";
       downloadAllBtn.style.marginLeft = "6px";
-      downloadAllBtn.textContent = "Download all";
+      downloadAllBtn.textContent = results.length > 1 ? "Download all (ZIP)" : "Download";
       downloadAllBtn.onclick = () => {
-        results.forEach((r) => triggerDownload(r.blob, r.name));
-        showToast("Downloading " + results.length + " file(s)");
+        downloadAll(results, "uploadsure-images.zip");
       };
       outputEl.appendChild(downloadAllBtn);
     });

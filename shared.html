@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<script>(function(){try{var t=localStorage.getItem("uploadsure-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<script src="js/cookie-consent.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Open shared file | UploadSure</title>
+<meta name="description" content="Pick a tool for the file you shared to UploadSure. Everything runs on your device.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/x-icon" href="/assets/logo/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/logo/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#134A72">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+<script src="js/header.js"></script>
+<main>
+<div class="wrap">
+  <section class="block shared-page">
+    <h1>What do you want to do?</h1>
+    <p class="shared-lead">Your file stays on this device. Pick a tool and it opens with the file already loaded.</p>
+    <ul class="shared-files" id="sharedFiles"></ul>
+    <div class="shared-empty" id="sharedEmpty" hidden>
+      <p>Nothing was received. Share a photo or PDF to UploadSure again, or <a href="/">open the tools</a> and choose a file.</p>
+    </div>
+    <div class="shared-groups" id="sharedTools"></div>
+  </section>
+</div>
+</main>
+<div id="site-footer"></div>
+<script src="js/footer.js"></script>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="js/utils.js"></script>
+<script src="js/pwa-install.js"></script>
+<script src="js/shared.js"></script>
+<script>
+initThemeToggle();
+initPwaInstall();
+initScrollToTop();
+</script>
+<script src="js/search.js"></script>
+<script src="js/sticky-header.js"></script>
+</body>
+</html>

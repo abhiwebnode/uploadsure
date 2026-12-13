@@ -1751,3 +1751,26 @@ header.scrolled {
 .offline-pack-bar[hidden] { display: none; }
 .offline-pack-bar span { display: block; height: 100%; width: 0; background: var(--ink); transition: width .2s ease; }
 @media (max-width: 480px) { .offline-pack { flex-direction: column; align-items: stretch; } }
+
+/* ── Shared files page ───────────────────────────────────────── */
+.shared-page h1 { margin-bottom: 8px; }
+.shared-lead { color: var(--text); opacity: .85; margin: 0 0 20px; }
+.shared-files { list-style: none; padding: 0; margin: 0 0 24px; display: flex; flex-wrap: wrap; gap: 12px; }
+.shared-files li { display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 8px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); max-width: 100%; }
+.shared-files img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; }
+.shared-badge { width: 56px; height: 56px; display: grid; place-items: center; border-radius: 8px; background: var(--ink-soft); color: var(--ink); font-weight: 800; font-size: 13px; }
+.shared-meta { font-size: 14px; color: var(--text); overflow-wrap: anywhere; }
+.shared-group { margin-bottom: 24px; }
+.shared-group h2 { font-size: 18px; margin-bottom: 12px; }
+.shared-tool-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.shared-tool { display: block; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); font-weight: 600; text-decoration: none; }
+.shared-tool:hover, .shared-tool:focus-visible { border-color: var(--ink); color: var(--ink); }
+.shared-empty { padding: 16px 20px; border: 1px dashed var(--border); border-radius: var(--radius); }
+
+/* ── Redact tool ─────────────────────────────────────────────── */
+.tool-wide { grid-column: 1 / -1; }
+.rd-controls { align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.rd-page { font-size: 13px; color: var(--text-muted); align-self: center; min-width: 90px; text-align: center; }
+.rd-page:empty { display: none; }
+.rd-stage { margin-top: 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); padding: 8px; overflow: auto; max-height: 75vh; }
+.rd-canvas { display: block; max-width: 100%; height: auto; margin: 0 auto; cursor: crosshair; touch-action: none; }

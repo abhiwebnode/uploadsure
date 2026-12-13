@@ -125,11 +125,8 @@ function initSocialResizerTool() {
       outputEl.innerHTML = `${results.length} image(s) ready. `;
       const downloadBtn = document.createElement("button");
       downloadBtn.className = "btn sm";
-      downloadBtn.textContent = "Download all";
-      downloadBtn.onclick = () => {
-        results.forEach((r, i) => setTimeout(() => triggerDownload(r.blob, r.name), i * 150));
-        showToast(`Downloading ${results.length} images…`);
-      };
+      downloadBtn.textContent = results.length > 1 ? "Download all (ZIP)" : "Download";
+      downloadBtn.onclick = () => downloadAll(results, "uploadsure-social-images.zip");
       outputEl.appendChild(document.createElement("br"));
       outputEl.appendChild(downloadBtn);
     } catch (error) {
@@ -448,11 +445,9 @@ function initAppIconGeneratorTool() {
       outputEl.innerHTML = `${results.length} icons generated — ${summary}. `;
       const downloadBtn = document.createElement("button");
       downloadBtn.className = "btn sm";
-      downloadBtn.textContent = "Download all icons";
-      downloadBtn.onclick = () => {
-        results.forEach((r, i) => setTimeout(() => triggerDownload(r.blob, r.filename.replace("/", "_")), i * 100));
-        showToast(`Downloading ${results.length} icons…`);
-      };
+      downloadBtn.textContent = "Download all icons (ZIP)";
+      // filename keeps its platform folder (e.g. "android/...") inside the ZIP.
+      downloadBtn.onclick = () => downloadAll(results.map((r) => ({ blob: r.blob, name: r.filename })), "app-icons.zip");
       outputEl.appendChild(document.createElement("br"));
       outputEl.appendChild(downloadBtn);
     } catch (error) {

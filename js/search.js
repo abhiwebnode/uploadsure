@@ -41,6 +41,7 @@ const SEARCH_INDEX = [
   { title: "Watermark PDF",        page: "pdf-tools.html#t-watermark-pdf",   category: "PDF",    keywords: "watermark pdf text diagonal stamp confidential" },
   { title: "Crop PDF Margins",     page: "pdf-tools.html#t-crop-pdf",        category: "PDF",    keywords: "crop pdf margins trim whitespace border edges" },
   { title: "Sign PDF",             page: "pdf-tools.html#t-sign-pdf",        category: "PDF",    keywords: "sign pdf signature image place digital" },
+  { title: "Hide details (Redact)", page: "pdf-tools.html#t-redact",         category: "PDF",    keywords: "redact hide mask aadhaar black out blur censor phone number address privacy pdf image" },
 
   /* ── AI TOOLS ─────────────────────────────────────────────── */
   { title: "AI Background Remover",    page: "ai-tools.html#t-ai-bg",       category: "AI",     keywords: "ai background remove neural u2net hair person product transparent free" },

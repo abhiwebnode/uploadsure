@@ -95,11 +95,8 @@ function initSmartCompressTool() {
       const downloadAllBtn = document.createElement("button");
       downloadAllBtn.className = "btn sm";
       downloadAllBtn.style.marginLeft = "6px";
-      downloadAllBtn.textContent = "Download all";
-      downloadAllBtn.onclick = () => {
-        results.forEach((r) => triggerDownload(r.blob, r.name));
-        showToast("Downloading " + results.length + " file(s)");
-      };
+      downloadAllBtn.textContent = results.length > 1 ? "Download all (ZIP)" : "Download";
+      downloadAllBtn.onclick = () => downloadAll(results, "uploadsure-compressed.zip");
       outputEl.appendChild(downloadAllBtn);
     });
   });

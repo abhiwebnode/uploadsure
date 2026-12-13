@@ -177,7 +177,7 @@
     <div class="jump">
   <a href="#t-merge">Merge</a><a href="#t-split">Split</a><a href="#t-pdfcompress">Compress</a>
   <a href="#t-rotate-pdf">Rotate</a><a href="#t-organize">Organize</a><a href="#t-pdf2jpg">PDF → JPG</a>
-  <a href="#t-pagenum">Page numbers</a><a href="#t-watermark-pdf">Watermark</a><a href="#t-crop-pdf">Crop margins</a><a href="#t-sign-pdf">Sign</a>
+  <a href="#t-pagenum">Page numbers</a><a href="#t-watermark-pdf">Watermark</a><a href="#t-crop-pdf">Crop margins</a><a href="#t-sign-pdf">Sign</a><a href="#t-redact">Hide details</a>
 </div>
 <h2 class="sr-only">Our PDF Editing Suite</h2>
     <div class="tools">
@@ -375,6 +375,38 @@
         <div class="progress" id="spProg"><div class="bar"></div></div>
         <div class="tool-out" id="spOut"></div>
       </div>
+
+      <!-- ── Hide details / Redact ── -->
+      <div class="card tool tool-wide" id="t-redact">
+        <div class="tool-head">
+          <span class="tool-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="6" y="9" width="8" height="3" fill="currentColor"/><path d="M6 15h12"/></svg></span>
+          <h3>Hide details (Redact)</h3>
+        </div>
+        <p class="desc">Black out parts of a photo or PDF before you share it: the first 8 digits of your Aadhaar, a phone number, an address. Drag a box over each area. The file is flattened, so hidden text can't be copied or recovered.</p>
+        <label class="mini-drop" id="rdDrop">Drop or choose a photo or PDF<input type="file" id="rdFile" accept="image/*,application/pdf"></label>
+        <div id="rdEditor" style="display:none;margin-top:12px">
+          <div class="controls rd-controls">
+            <div class="field"><label>Box colour</label>
+              <div class="seg" id="rdColorSeg">
+                <button data-color="#000000" class="on">Black</button>
+                <button data-color="#ffffff">White</button>
+              </div>
+            </div>
+            <div class="act-row">
+              <button class="btn sm" id="rdUndo">Undo</button>
+              <button class="btn sm" id="rdClear">Clear page</button>
+              <button class="btn sm" id="rdPrev" aria-label="Previous page">&#8249; Prev</button>
+              <span class="mono rd-page" id="rdPageLabel"></span>
+              <button class="btn sm" id="rdNext" aria-label="Next page">Next &#8250;</button>
+            </div>
+          </div>
+          <div class="rd-stage"><canvas id="rdCanvas" class="rd-canvas"></canvas></div>
+          <p class="note-inline" id="rdCount"></p>
+          <div class="act-row"><button class="btn primary" id="rdApply">Hide &amp; download</button></div>
+        </div>
+        <div class="progress" id="rdProg"><div class="bar"></div></div>
+        <div class="tool-out" id="rdOut"></div>
+      </div>
     </div>
   </section>
 </div>
@@ -514,6 +546,7 @@
 <script src="js/worker-client.js"></script>
 <script src="js/pdf-tools.js"></script>
 <script src="js/pdf-tools-advanced.js"></script>
+<script src="js/redact-tool.js"></script>
 <script>
 initThemeToggle();
 initPwaInstall();
@@ -528,6 +561,7 @@ initPageNumbersTool();
 initWatermarkPdfTool();
 initCropPdfMarginsTool();
 initSignPdfTool();
+initRedactTool();
 </script>
 <script src="js/search.js"></script>
 <script src="js/sticky-header.js"></script>

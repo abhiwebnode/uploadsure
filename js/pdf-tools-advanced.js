@@ -202,14 +202,12 @@ function initPdfToJpgTool() {
       }
 
       outputEl.className = "tool-out ok";
-      outputEl.innerHTML = `${pageImages.length} page(s) rendered. Browsers may ask permission for multiple downloads. `;
+      outputEl.innerHTML = `${pageImages.length} page(s) rendered as JPG. `;
       const downloadAllBtn = document.createElement("button");
       downloadAllBtn.className = "btn sm";
-      downloadAllBtn.textContent = "Download all as JPG";
-      downloadAllBtn.onclick = () => {
-        pageImages.forEach((img, i) => setTimeout(() => triggerDownload(img.blob, img.name), i * 200));
-        showToast("Downloading " + pageImages.length + " image(s)");
-      };
+      downloadAllBtn.textContent = pageImages.length > 1 ? "Download all pages (ZIP)" : "Download JPG";
+      const zipBase = (file.name || "document").replace(/\.pdf$/i, "");
+      downloadAllBtn.onclick = () => downloadAll(pageImages, zipBase + "-pages.zip");
       outputEl.appendChild(document.createElement("br"));
       outputEl.appendChild(downloadAllBtn);
     } catch (error) {

@@ -243,3 +243,60 @@ if (document.readyState === "loading") {
 } else {
   initOfflineSupport();
 }
+
+/* ================================================================
+   Shared files hand-off
+   ----------------------------------------------------------------
+   shared.html links to a tool as  page.html?shared=1#t-tool  (plus
+   &input=<id> when a card has several file inputs). Here we take the
+   files the service worker parked in the "uploadsure-share" cache and
+   give them to that tool's file input, exactly as if the user had
+   picked them. Works for any tool card; no per-tool code needed.
+   ================================================================ */
+async function deliverSharedFiles() {
+  const params = new URLSearchParams(location.search);
+  if (params.get("shared") !== "1" || !("caches" in window)) return;
+  const card = location.hash ? document.querySelector(location.hash) : null;
+  if (!card) return;
+
+  const inputId = params.get("input");
+  const input = (inputId && document.getElementById(inputId)) ||
+    card.querySelector('input[type="file"]:not([capture])') ||
+    card.querySelector('input[type="file"]');
+  if (!input) return;
+
+  const cache = await caches.open("uploadsure-share");
+  const keys = await cache.keys();
+  keys.sort((a, b) => a.url.localeCompare(b.url, undefined, { numeric: true }));
+  let files = [];
+  for (const req of keys) {
+    const res = await cache.match(req);
+    const blob = await res.blob();
+    const name = decodeURIComponent(res.headers.get("X-File-Name") || "shared-file");
+    files.push(new File([blob], name, { type: blob.type || res.headers.get("Content-Type") || "" }));
+  }
+  if (!files.length) return;
+
+  // Respect what the tool accepts, e.g. a PDF tool gets only the PDFs.
+  const accept = (input.accept || "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
+  if (accept.length) {
+    files = files.filter((f) => accept.some((a) =>
+      a.startsWith(".") ? f.name.toLowerCase().endsWith(a)
+        : a.endsWith("/*") ? f.type.startsWith(a.slice(0, -1))
+        : f.type === a));
+  }
+  if (!files.length) { showToast("This tool can't open the shared file type"); return; }
+  if (!input.multiple) files = files.slice(0, 1);
+
+  const dt = new DataTransfer();
+  files.forEach((f) => dt.items.add(f));
+  input.files = dt.files;
+  card.scrollIntoView({ block: "start" });
+  input.dispatchEvent(new Event("change", { bubbles: true }));
+  showToast(files.length > 1 ? `Loaded ${files.length} shared files` : "Loaded your shared file");
+
+  // Clean URL so a reload doesn't load the file again.
+  history.replaceState(null, "", location.pathname + location.hash);
+}
+
+window.addEventListener("load", () => { deliverSharedFiles().catch(() => {}); });

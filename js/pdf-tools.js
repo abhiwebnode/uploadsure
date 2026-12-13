@@ -245,6 +245,20 @@ function initCompressPdfTool() {
   });
 }
 
+/** Compression must never hand back a bigger file. When the result is
+    not smaller, offer the original instead and say why. */
+function reportNoGain(originalFile, resultBlob, outputEl, why) {
+  outputEl.className = "tool-out ok";
+  outputEl.innerHTML = `Your PDF is already compact: ${why} came out at ${formatKilobytes(resultBlob.size)} KB, ` +
+    `not smaller than the original <b>${formatKilobytes(originalFile.size)} KB</b>. Keep the original file. `;
+  const downloadBtn = document.createElement("button");
+  downloadBtn.className = "btn sm";
+  downloadBtn.textContent = "Download original";
+  downloadBtn.onclick = () => triggerDownload(originalFile, originalFile.name || "document.pdf");
+  outputEl.appendChild(document.createElement("br"));
+  outputEl.appendChild(downloadBtn);
+}
+
 async function compressLossless(originalFile, originalBytes, outputEl, progressEl) {
   if (!(await ensureLibs(["pdf-lib"], outputEl))) return;
   setProgress(progressEl, 40);
@@ -253,6 +267,7 @@ async function compressLossless(originalFile, originalBytes, outputEl, progressE
   setProgress(progressEl, 100);
 
   const blob = new Blob([compressedBytes], { type: "application/pdf" });
+  if (blob.size >= originalFile.size) { reportNoGain(originalFile, blob, outputEl, "lossless re-saving"); return; }
   const savedPercent = Math.round((1 - blob.size / originalFile.size) * 100);
   outputEl.className = "tool-out ok";
   outputEl.innerHTML = `Compressed (Low, text stays selectable) — ${formatKilobytes(originalFile.size)} KB → <b>${formatKilobytes(blob.size)} KB</b>${savedPercent > 0 ? ` (${savedPercent}% smaller)` : " (already efficient)"}. `;
@@ -270,6 +285,10 @@ async function compressByRasterizing(originalFile, originalBytes, level, outputE
   const jpegQuality = level === "medium" ? 0.55 : 0.32;
 
   const blob = await rebuildAsRasterizedPdf(originalBytes, renderScale, jpegQuality, progressEl, 0, 100);
+  if (blob.size >= originalFile.size) {
+    reportNoGain(originalFile, blob, outputEl, `${level === "medium" ? "Medium" : "High"} compression (pages turned into images)`);
+    return;
+  }
   const savedPercent = Math.round((1 - blob.size / originalFile.size) * 100);
   outputEl.className = "tool-out ok";
   outputEl.innerHTML = `Compressed (${level === "medium" ? "Medium" : "High"}, pages rasterized) — ${formatKilobytes(originalFile.size)} KB → <b>${formatKilobytes(blob.size)} KB</b>${savedPercent > 0 ? ` (${savedPercent}% smaller)` : ""}. Text is no longer selectable in this file. `;
@@ -337,6 +356,13 @@ async function compressToTargetSize(originalFile, originalBytes, targetKilobytes
   if (!(await ensureLibs(["pdf-lib"], outputEl))) return;
   const targetBytes = targetKilobytes * 1024;
 
+  // Already under the target: re-encoding could only lose quality.
+  if (originalFile.size <= targetBytes) {
+    setProgress(progressEl, 100);
+    reportTargetSizeResult(originalFile, originalFile, targetKilobytes, false, outputEl);
+    return;
+  }
+
   // Free first attempt: lossless re-save keeps text selectable, and if
   // that alone already fits, rasterizing would only make it worse.
   setProgress(progressEl, 10);
@@ -359,7 +385,8 @@ async function compressToTargetSize(originalFile, originalBytes, targetKilobytes
   const totalAttempts = scalesToTry.length * attemptsPerScale;
   let attemptsDone = 0;
   let bestUnderTarget = null; // largest (best quality) blob that still fits
-  let smallestSeen = losslessBlob; // fallback if nothing fits the target
+  // Fallback if nothing fits the target; never larger than the original.
+  let smallestSeen = losslessBlob.size < originalFile.size ? losslessBlob : originalFile;
 
   for (const scale of scalesToTry) {
     let low = 0.15, high = 0.85;
@@ -391,8 +418,10 @@ async function compressToTargetSize(originalFile, originalBytes, targetKilobytes
 function reportTargetSizeResult(originalFile, blob, targetKilobytes, missedTarget, outputEl) {
   outputEl.className = "tool-out ok";
   const sizeLine = `${formatKilobytes(originalFile.size)} KB → <b>${formatKilobytes(blob.size)} KB</b> (target was ${targetKilobytes} KB)`;
-  outputEl.innerHTML = missedTarget
-    ? `Could not fit under ${targetKilobytes} KB without the pages becoming unusably blurry — closest achievable size shown instead. ${sizeLine}. `
+  outputEl.innerHTML = blob === originalFile
+    ? `Already under ${targetKilobytes} KB (${formatKilobytes(originalFile.size)} KB), so nothing was changed. Upload the original as it is. `
+    : missedTarget
+    ?`Could not fit under ${targetKilobytes} KB without the pages becoming unusably blurry — closest achievable size shown instead. ${sizeLine}. `
     : `Hit your target. ${sizeLine}. `;
   const downloadBtn = document.createElement("button");
   downloadBtn.className = "btn sm";
