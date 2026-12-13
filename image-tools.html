@@ -195,7 +195,7 @@
         <p class="desc">Compress images with quality control. For PNG uploads, choose the output format — JPEG or WebP give real size reduction, keeping PNG stays lossless.</p>
         <div class="controls">
           <div class="field">
-            <label>Quality — <span id="scQualityVal">82%</span></label>
+            <label for="scQuality">Quality — <span id="scQualityVal">82%</span></label>
             <input type="range" id="scQuality" min="10" max="99" value="82">
           </div>
           <div class="field">
@@ -222,7 +222,7 @@
         </div>
         <p class="desc">Hit a target KB ceiling without wrecking quality. Batch-friendly.</p>
         <div class="controls">
-          <div class="field"><label>Max size (KB)</label><input type="number" id="cKB" value="50" min="5" max="5000"></div>
+          <div class="field"><label for="cKB">Max size (KB)</label><input type="number" id="cKB" value="50" min="5" max="5000"></div>
         </div>
         <label class="mini-drop" id="cDrop">Drop or choose images (multiple allowed)<input type="file" id="cFile" accept="image/*" multiple></label>
         <div class="progress" id="cProg"><div class="bar"></div></div>
@@ -238,8 +238,8 @@
         </div>
         <p class="desc">Force precise dimensions. Cover-crops to fill without stretching.</p>
         <div class="controls">
-          <div class="field"><label>Width (px)</label><input type="number" id="rW" value="200" min="10" max="6000"></div>
-          <div class="field"><label>Height (px)</label><input type="number" id="rH" value="230" min="10" max="6000"></div>
+          <div class="field"><label for="rW">Width (px)</label><input type="number" id="rW" value="200" min="10" max="6000"></div>
+          <div class="field"><label for="rH">Height (px)</label><input type="number" id="rH" value="230" min="10" max="6000"></div>
         </div>
         <label class="mini-drop" id="rDrop">Drop or choose images (multiple allowed)<input type="file" id="rFile" accept="image/*" multiple></label>
         <div class="progress" id="rProg"><div class="bar"></div></div>
@@ -257,10 +257,10 @@
         <label class="mini-drop" id="xDrop">Drop or choose an image to start cropping<input type="file" id="xFile" accept="image/*"></label>
         <div id="xEditor" style="display:none;margin-top:14px">
           <div class="controls">
-            <div class="field"><label>Width (px)</label><input type="number" id="xW" value="400" min="10" max="6000"></div>
-            <div class="field"><label>Height (px)</label><input type="number" id="xH" value="400" min="10" max="6000"></div>
-            <div class="field"><label>Max size (KB, optional)</label><input type="number" id="xKB" value="" min="5" max="5000" placeholder="none"></div>
-            <div class="field"><label>Crop box size</label><input type="range" id="xZoom" min="20" max="100" value="100"></div>
+            <div class="field"><label for="xW">Width (px)</label><input type="number" id="xW" value="400" min="10" max="6000"></div>
+            <div class="field"><label for="xH">Height (px)</label><input type="number" id="xH" value="400" min="10" max="6000"></div>
+            <div class="field"><label for="xKB">Max size (KB, optional)</label><input type="number" id="xKB" value="" min="5" max="5000" placeholder="none"></div>
+            <div class="field"><label for="xZoom">Crop box size</label><input type="range" id="xZoom" min="20" max="100" value="100"></div>
           </div>
           <div class="crop-stage" id="xStage">
             <img id="xImg" alt="crop preview">
@@ -336,7 +336,7 @@
               <button data-a="270">270°</button>
             </div>
           </div>
-          <div class="field"><label>Fine angle</label><input type="range" id="rotFine" min="-45" max="45" value="0"></div>
+          <div class="field"><label for="rotFine">Fine angle</label><input type="range" id="rotFine" min="-45" max="45" value="0"></div>
           <div class="field"><label>&nbsp;</label><button class="btn sm" id="rotFlip">Flip horizontal</button></div>
         </div>
         <label class="mini-drop" id="oDrop">Drop or choose an image<input type="file" id="oFile" accept="image/*"></label>
@@ -351,7 +351,7 @@
         </div>
         <p class="desc">Stamp text across an image — position and opacity your call.</p>
         <div class="controls">
-          <div class="field" style="flex:1;min-width:160px"><label>Text</label><input type="text" id="wmText" value="SAMPLE"></div>
+          <div class="field" style="flex:1;min-width:160px"><label for="wmText">Text</label><input type="text" id="wmText" value="SAMPLE"></div>
           <div class="field"><label>Position</label>
             <div class="seg" id="wmSeg">
               <button data-p="center" class="on">Center</button>
@@ -359,7 +359,7 @@
               <button data-p="corner">Corner</button>
             </div>
           </div>
-          <div class="field"><label>Opacity</label><input type="range" id="wmOpacity" min="10" max="90" value="35"></div>
+          <div class="field"><label for="wmOpacity">Opacity</label><input type="range" id="wmOpacity" min="10" max="90" value="35"></div>
         </div>
         <label class="mini-drop" id="wDrop">Drop or choose an image<input type="file" id="wFile" accept="image/*"></label>
         <div class="tool-out" id="wOut"></div>
@@ -424,7 +424,7 @@
           <h3>HTML → image</h3>
         </div>
         <p class="desc">Paste an HTML/CSS snippet, render it as a PNG.</p>
-        <textarea id="htmlSrc" rows="5">&lt;div style="font-family:sans-serif;padding:24px;background:#2F45C9;color:#fff;border-radius:12px;width:340px"&gt;
+        <textarea id="htmlSrc" rows="5" aria-label="HTML and CSS to render">&lt;div style="font-family:sans-serif;padding:24px;background:#2F45C9;color:#fff;border-radius:12px;width:340px"&gt;
   &lt;h2 style="margin:0 0 6px"&gt;Hello FormFit&lt;/h2&gt;
   &lt;p style="margin:0;opacity:.85"&gt;Edit this HTML and render it.&lt;/p&gt;
 &lt;/div&gt;</textarea>
@@ -484,10 +484,10 @@
         </div>
         <p class="desc">Add classic top/bottom impact text to any image. Text auto-fits the image width.</p>
         <div class="meme-controls">
-          <div class="field"><label>Top text</label><input type="text" id="memeTop" placeholder="TOP TEXT"></div>
-          <div class="field"><label>Bottom text</label><input type="text" id="memeBottom" placeholder="BOTTOM TEXT"></div>
-          <div class="field"><label>Font size (0 = auto)</label><input type="number" id="memeFontSize" value="0" min="0" max="300"></div>
-          <div class="field"><label>Text colour</label><input type="color" id="memeColor" value="#ffffff"></div>
+          <div class="field"><label for="memeTop">Top text</label><input type="text" id="memeTop" placeholder="TOP TEXT"></div>
+          <div class="field"><label for="memeBottom">Bottom text</label><input type="text" id="memeBottom" placeholder="BOTTOM TEXT"></div>
+          <div class="field"><label for="memeFontSize">Font size (0 = auto)</label><input type="number" id="memeFontSize" value="0" min="0" max="300"></div>
+          <div class="field"><label for="memeColor">Text colour</label><input type="color" id="memeColor" value="#ffffff"></div>
         </div>
         <label class="mini-drop" id="memeDrop">Drop or choose an image<input type="file" id="memeFile" accept="image/*"></label>
         <div class="tool-out" id="memeOut"></div>
@@ -572,16 +572,16 @@
             </div>
           </div>
           <!-- Headline -->
-          <div class="field"><label>Headline text (optional)</label>
+          <div class="field"><label for="deviceHeadline">Headline text (optional)</label>
             <input type="text" id="deviceHeadline" placeholder="Your App Name" maxlength="60">
           </div>
           <!-- Subtitle -->
-          <div class="field"><label>Subtitle (optional)</label>
+          <div class="field"><label for="deviceSubtitle">Subtitle (optional)</label>
             <input type="text" id="deviceSubtitle" placeholder="Download on the App Store" maxlength="80">
           </div>
           <!-- Tilt -->
           <div class="field">
-            <label>3D tilt — <span id="deviceTiltVal">0°</span></label>
+            <label for="deviceTilt">3D tilt — <span id="deviceTiltVal">0°</span></label>
             <input type="range" id="deviceTilt" min="-25" max="25" value="0">
           </div>
           <!-- Status bar -->
@@ -618,19 +618,19 @@
           <div style="display:flex;flex-direction:column;gap:12px">
             <div class="controls" style="gap:10px">
               <!-- Title -->
-              <div class="field"><label>Title</label><input type="text" id="ogTitle" placeholder="Your product headline" maxlength="80"></div>
+              <div class="field"><label for="ogTitle">Title</label><input type="text" id="ogTitle" placeholder="Your product headline" maxlength="80"></div>
               <!-- Subtitle -->
-              <div class="field"><label>Subtitle</label><input type="text" id="ogSubtitle" placeholder="A short description of what you do" maxlength="120"></div>
+              <div class="field"><label for="ogSubtitle">Subtitle</label><input type="text" id="ogSubtitle" placeholder="A short description of what you do" maxlength="120"></div>
               <!-- Site name -->
-              <div class="field"><label>Site / brand name</label><input type="text" id="ogSite" placeholder="uploadsure.in" maxlength="40"></div>
+              <div class="field"><label for="ogSite">Site / brand name</label><input type="text" id="ogSite" placeholder="uploadsure.in" maxlength="40"></div>
               <!-- Badge -->
-              <div class="field"><label>Badge (optional)</label><input type="text" id="ogBadge" placeholder="NEW  ·  FREE  ·  v2.0" maxlength="30"></div>
+              <div class="field"><label for="ogBadge">Badge (optional)</label><input type="text" id="ogBadge" placeholder="NEW  ·  FREE  ·  v2.0" maxlength="30"></div>
               <!-- Logo -->
               <div class="field"><label>Logo image (optional)</label><label class="btn sm" style="cursor:pointer">Choose logo<input type="file" id="ogLogo" accept="image/*" style="display:none"></label></div>
             </div>
             <div class="controls" style="gap:10px">
               <!-- Size -->
-              <div class="field"><label>Export size</label>
+              <div class="field"><label for="ogSize">Export size</label>
                 <select id="ogSize" style="font-family:var(--font-body);font-size:13px;padding:6px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);color:var(--text)">
                   <option value="og">OG / Facebook / LinkedIn (1200×630)</option>
                   <option value="twitter">Twitter / X card (1200×628)</option>
@@ -647,7 +647,7 @@
                 </div>
               </div>
               <!-- Pattern -->
-              <div class="field"><label>Pattern overlay</label>
+              <div class="field"><label for="ogPattern">Pattern overlay</label>
                 <select id="ogPattern" style="font-family:var(--font-body);font-size:13px;padding:6px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);color:var(--text)">
                   <option value="none">None</option>
                   <option value="grid">Grid</option>

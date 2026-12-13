@@ -149,6 +149,12 @@
 
     <div class="card pack">
       <div class="pack-body" id="examBody"></div>
+      <!-- Rendered right here, before first paint, so nothing below shifts. -->
+      <script type="application/json" id="exam-spec">{"slug":"ibps-po-photo-signature","name":"IBPS PO","fileBase":"ibps_po","docs":{"photo":{"label":"Photograph","width":200,"height":230,"minKB":20,"maxKB":50,"targetKB":35,"isPhoto":true},"signature":{"label":"Signature","width":140,"height":60,"minKB":10,"maxKB":20,"targetKB":15,"isPhoto":false},"thumb":{"label":"Left thumb impression","width":240,"height":240,"minKB":20,"maxKB":50,"targetKB":35,"isPhoto":false},"declaration":{"label":"Handwritten declaration","width":800,"height":400,"minKB":50,"maxKB":100,"targetKB":75,"isPhoto":false}}}</script>
+      <script src="js/utils.js"></script>
+      <script src="js/worker-client.js"></script>
+      <script src="js/exam-page.js"></script>
+      <script>initExamPage();</script>
       <div class="pack-foot">
         <span>Specs checked 2026-11-03 · Always confirm on <b>ibps.in</b></span>
         <a class="report" href="mailto:info@uploadsure.in?subject=Spec%20issue%20%E2%80%94%20IBPS%20PO">Portal rejected it? Tell us</a>
@@ -199,22 +205,20 @@
     <div class="exam-grid"><a class="exam-card" href="ibps-clerk-photo-signature.html"><span>Banking</span><strong>IBPS Clerk</strong><small>Photograph 20–50 KB · Signature 10–20 KB</small></a><a class="exam-card" href="ibps-rrb-photo-signature.html"><span>Banking</span><strong>IBPS RRB (PO &amp; Clerk)</strong><small>Photograph 20–50 KB · Signature 10–20 KB</small></a><a class="exam-card" href="sbi-po-photo-signature.html"><span>Banking</span><strong>SBI PO</strong><small>Photograph 20–50 KB · Signature 10–20 KB</small></a><a class="exam-card" href="sbi-clerk-photo-signature.html"><span>Banking</span><strong>SBI Clerk (Junior Associate)</strong><small>Photograph 20–50 KB · Signature 10–20 KB</small></a><a class="exam-card" href="rbi-grade-b-photo-signature.html"><span>Banking</span><strong>RBI Grade B</strong><small>Photograph 20–50 KB · Signature 10–20 KB</small></a><a class="exam-card" href="ssc-cgl-signature.html"><span>SSC</span><strong>SSC CGL</strong><small>Signature 10–20 KB</small></a></div>
     <p><a href="exam-photo-size.html">All exam photo &amp; signature sizes →</a></p>
   </section>
-  <script type="application/json" id="exam-spec">{"slug":"ibps-po-photo-signature","name":"IBPS PO","fileBase":"ibps_po","docs":{"photo":{"label":"Photograph","width":200,"height":230,"minKB":20,"maxKB":50,"targetKB":35,"isPhoto":true},"signature":{"label":"Signature","width":140,"height":60,"minKB":10,"maxKB":20,"targetKB":15,"isPhoto":false},"thumb":{"label":"Left thumb impression","width":240,"height":240,"minKB":20,"maxKB":50,"targetKB":35,"isPhoto":false},"declaration":{"label":"Handwritten declaration","width":800,"height":400,"minKB":50,"maxKB":100,"targetKB":75,"isPhoto":false}}}</script>
 
 </div>
 </main>
 <div id="site-footer"></div>
 <script src="js/footer.js"></script>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="js/utils.js"></script>
+
 <script src="js/pwa-install.js"></script>
-<script src="js/worker-client.js"></script>
-<script src="js/exam-page.js"></script>
+
 <script>
 initThemeToggle();
 initPwaInstall();
 initScrollToTop();
-initExamPage();
+
 </script>
 <script src="js/search.js"></script>
 <script src="js/sticky-header.js"></script>

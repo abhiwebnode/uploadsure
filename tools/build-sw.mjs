@@ -5,6 +5,7 @@
   Regenerates the PRECACHE list and REVISION in service-worker.js.
 
   Run from repo root before every deploy:   node tools/build-sw.mjs
+  CI runs `node tools/build-sw.mjs --check`, which fails if you forgot.
   No dependencies. The REVISION is a hash of every precached file, so
   it changes only when the content does; browsers then re-download
   the app shell once and keep working offline.
@@ -43,9 +44,13 @@ const files = [
 ].filter((f) => fs.existsSync(path.join(ROOT, f))).sort();
 
 const hash = crypto.createHash("sha256");
+// Hash text with LF line endings so Windows checkouts (core.autocrlf)
+// and CI/GitHub Pages (LF) agree on the revision.
+const TEXT = /\.(html|css|js|mjs|json|txt|xml|svg)$/i;
 for (const f of files) {
   hash.update(f);
-  hash.update(fs.readFileSync(path.join(ROOT, f)));
+  const buf = fs.readFileSync(path.join(ROOT, f));
+  hash.update(TEXT.test(f) ? buf.toString("utf8").replace(/\r\n/g, "\n") : buf);
 }
 const revision = hash.digest("hex").slice(0, 12);
 const urls = ["/", ...files.map((f) => "/" + f)];
@@ -65,6 +70,18 @@ if (!re.test(src)) {
   console.error("Markers not found in service-worker.js");
   process.exit(1);
 }
+
+// --check: fail (for CI) if service-worker.js is out of date, change nothing.
+if (process.argv.includes("--check")) {
+  const current = src.match(re)[0].replace(/\r\n/g, "\n");
+  if (current !== block) {
+    console.error(`service-worker.js is stale (should be revision ${revision}). Run: node tools/build-sw.mjs`);
+    process.exit(1);
+  }
+  console.log(`service-worker.js is up to date (revision ${revision}).`);
+  process.exit(0);
+}
+
 fs.writeFileSync(SW, src.replace(re, block));
 
 const bytes = files.reduce((s, f) => s + fs.statSync(path.join(ROOT, f)).size, 0);

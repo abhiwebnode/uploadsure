@@ -1,0 +1,17 @@
+{
+  "name": "uploadsure",
+  "private": true,
+  "description": "UploadSure: offline, in-browser photo, signature and PDF tools for Indian exam and government portals.",
+  "type": "module",
+  "scripts": {
+    "serve": "node tools/serve.mjs",
+    "build": "node tools/build-sw.mjs",
+    "check": "node tools/build-sw.mjs --check",
+    "test": "playwright test",
+    "test:ui": "playwright test --ui"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.49.0"
+  }
+}

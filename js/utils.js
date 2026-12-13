@@ -222,14 +222,14 @@ async function processFilesInBatch(files, progressEl, listEl, processOneFile, on
       const result = await processOneFile(fileArray[i]);
       results.push(result);
       statusSpan.textContent = result.label;
-      statusSpan.style.color = "var(--pass)";
+      statusSpan.style.color = "var(--pass-text)";
     } catch (error) {
       // Log the real cause — without this, a failure surfaces only as the
       // generic "Could not process those images" message, which is very hard
       // to diagnose (e.g. a stale image-worker.js missing a task type).
       console.error("Batch processing failed for", fileArray[i].name, error);
       statusSpan.textContent = "failed";
-      statusSpan.style.color = "var(--fail)";
+      statusSpan.style.color = "var(--fail-text)";
     }
   }
   setProgress(progressEl, 100);

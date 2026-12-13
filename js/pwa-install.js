@@ -191,7 +191,9 @@ async function initOfflinePack() {
   }
   for (const host of hosts) {
     host.classList.add("offline-pack");
-    host.innerHTML = `
+    // Pages ship this markup in their HTML so nothing shifts on load;
+    // build it only if a page left the element empty.
+    if (!host.querySelector(".offline-pack-btn")) host.innerHTML = `
       <div class="offline-pack-text">
         <strong>Use AI tools offline</strong>
         <span class="offline-pack-sub">Save the AI models on this device (${fmtMB(AI_OFFLINE_TOTAL)}, one time). After that, every AI tool works with no internet.</span>

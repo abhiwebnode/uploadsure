@@ -2,3 +2,9 @@
 tools/*
 data/
 !tools/build-sw.mjs
+!tools/serve.mjs
+
+# Node / Playwright
+node_modules/
+test-results/
+playwright-report/

@@ -133,6 +133,12 @@
 
     <div class="card pack">
       <div class="pack-body" id="examBody"></div>
+      <!-- Rendered right here, before first paint, so nothing below shifts. -->
+      <script type="application/json" id="exam-spec">{"slug":"pan-card-nsdl-photo-signature","name":"PAN Card (Protean / NSDL)","fileBase":"pan_card_nsdl","docs":{"photo":{"label":"Photograph","width":197,"height":276,"minKB":4,"maxKB":20,"targetKB":15,"isPhoto":true},"signature":{"label":"Signature","width":354,"height":157,"minKB":2,"maxKB":10,"targetKB":8,"isPhoto":false}}}</script>
+      <script src="js/utils.js"></script>
+      <script src="js/worker-client.js"></script>
+      <script src="js/exam-page.js"></script>
+      <script>initExamPage();</script>
       <div class="pack-foot">
         <span>Specs checked 2026-11-03 · Always confirm on <b>onlineservices.proteantech.in</b> — sources differ for this exam, so we use the safe overlap</span>
         <a class="report" href="mailto:info@uploadsure.in?subject=Spec%20issue%20%E2%80%94%20PAN%20Card%20(Protean%20%2F%20NSDL)">Portal rejected it? Tell us</a>
@@ -177,22 +183,20 @@
     <div class="exam-grid"><a class="exam-card" href="passport-photo-india.html"><span>ID</span><strong>Indian Passport (Passport Seva 2.0)</strong><small>Photograph 10–250 KB</small></a><a class="exam-card" href="pan-card-uti-photo-signature.html"><span>ID</span><strong>PAN Card (UTIITSL)</strong><small>Photograph 4–30 KB · Signature 4–30 KB</small></a><a class="exam-card" href="ssc-cgl-signature.html"><span>SSC</span><strong>SSC CGL</strong><small>Signature 10–20 KB</small></a><a class="exam-card" href="ssc-chsl-signature.html"><span>SSC</span><strong>SSC CHSL / MTS / GD</strong><small>Signature 10–20 KB</small></a><a class="exam-card" href="upsc-cse-photo-signature.html"><span>UPSC</span><strong>UPSC Civil Services (IAS)</strong><small>Photograph 20–200 KB · Signature 20–100 KB</small></a><a class="exam-card" href="upsc-nda-cds-photo-signature.html"><span>UPSC</span><strong>UPSC NDA / CDS / CAPF</strong><small>Photograph 20–200 KB · Signature 20–100 KB</small></a></div>
     <p><a href="exam-photo-size.html">All exam photo &amp; signature sizes →</a></p>
   </section>
-  <script type="application/json" id="exam-spec">{"slug":"pan-card-nsdl-photo-signature","name":"PAN Card (Protean / NSDL)","fileBase":"pan_card_nsdl","docs":{"photo":{"label":"Photograph","width":197,"height":276,"minKB":4,"maxKB":20,"targetKB":15,"isPhoto":true},"signature":{"label":"Signature","width":354,"height":157,"minKB":2,"maxKB":10,"targetKB":8,"isPhoto":false}}}</script>
 
 </div>
 </main>
 <div id="site-footer"></div>
 <script src="js/footer.js"></script>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="js/utils.js"></script>
+
 <script src="js/pwa-install.js"></script>
-<script src="js/worker-client.js"></script>
-<script src="js/exam-page.js"></script>
+
 <script>
 initThemeToggle();
 initPwaInstall();
 initScrollToTop();
-initExamPage();
+
 </script>
 <script src="js/search.js"></script>
 <script src="js/sticky-header.js"></script>

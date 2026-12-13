@@ -692,7 +692,7 @@ function initPhotoCompositeTool() {
       await new Promise(r => { cutout.onload = r; });
       document.getElementById("compositeOut1").className = "tool-out ok";
       document.getElementById("compositeOut1").textContent = "Background removed ✓";
-      document.getElementById("compositeOut1").style.color = "var(--pass)";
+      document.getElementById("compositeOut1").style.color = "var(--pass-text)";
       // If background already loaded, go straight to editor
       if (bgImage) openEditor();
     } catch (err) {
@@ -707,7 +707,7 @@ function initPhotoCompositeTool() {
     bgImage = await loadImageFromFile(file);
     document.getElementById("compositeOut2").className = "tool-out ok";
     document.getElementById("compositeOut2").textContent = "Background loaded ✓";
-    document.getElementById("compositeOut2").style.color = "var(--pass)";
+    document.getElementById("compositeOut2").style.color = "var(--pass-text)";
     if (cutout) openEditor();
   });
 

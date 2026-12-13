@@ -133,6 +133,12 @@
 
     <div class="card pack">
       <div class="pack-body" id="examBody"></div>
+      <!-- Rendered right here, before first paint, so nothing below shifts. -->
+      <script type="application/json" id="exam-spec">{"slug":"ssc-chsl-signature","name":"SSC CHSL / MTS / GD","fileBase":"ssc_chsl","docs":{"signature":{"label":"Signature","width":472,"height":157,"minKB":10,"maxKB":20,"targetKB":16,"isPhoto":false}}}</script>
+      <script src="js/utils.js"></script>
+      <script src="js/worker-client.js"></script>
+      <script src="js/exam-page.js"></script>
+      <script>initExamPage();</script>
       <div class="pack-foot">
         <span>Specs checked 2026-11-03 · Always confirm on <b>ssc.gov.in</b></span>
         <a class="report" href="mailto:info@uploadsure.in?subject=Spec%20issue%20%E2%80%94%20SSC%20CHSL%20%2F%20MTS%20%2F%20GD">Portal rejected it? Tell us</a>
@@ -175,22 +181,20 @@
     <div class="exam-grid"><a class="exam-card" href="ssc-cgl-signature.html"><span>SSC</span><strong>SSC CGL</strong><small>Signature 10–20 KB</small></a><a class="exam-card" href="upsc-cse-photo-signature.html"><span>UPSC</span><strong>UPSC Civil Services (IAS)</strong><small>Photograph 20–200 KB · Signature 20–100 KB</small></a><a class="exam-card" href="upsc-nda-cds-photo-signature.html"><span>UPSC</span><strong>UPSC NDA / CDS / CAPF</strong><small>Photograph 20–200 KB · Signature 20–100 KB</small></a><a class="exam-card" href="ibps-po-photo-signature.html"><span>Banking</span><strong>IBPS PO</strong><small>Photograph 20–50 KB · Signature 10–20 KB</small></a><a class="exam-card" href="ibps-clerk-photo-signature.html"><span>Banking</span><strong>IBPS Clerk</strong><small>Photograph 20–50 KB · Signature 10–20 KB</small></a><a class="exam-card" href="ibps-rrb-photo-signature.html"><span>Banking</span><strong>IBPS RRB (PO &amp; Clerk)</strong><small>Photograph 20–50 KB · Signature 10–20 KB</small></a></div>
     <p><a href="exam-photo-size.html">All exam photo &amp; signature sizes →</a></p>
   </section>
-  <script type="application/json" id="exam-spec">{"slug":"ssc-chsl-signature","name":"SSC CHSL / MTS / GD","fileBase":"ssc_chsl","docs":{"signature":{"label":"Signature","width":472,"height":157,"minKB":10,"maxKB":20,"targetKB":16,"isPhoto":false}}}</script>
 
 </div>
 </main>
 <div id="site-footer"></div>
 <script src="js/footer.js"></script>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="js/utils.js"></script>
+
 <script src="js/pwa-install.js"></script>
-<script src="js/worker-client.js"></script>
-<script src="js/exam-page.js"></script>
+
 <script>
 initThemeToggle();
 initPwaInstall();
 initScrollToTop();
-initExamPage();
+
 </script>
 <script src="js/search.js"></script>
 <script src="js/sticky-header.js"></script>

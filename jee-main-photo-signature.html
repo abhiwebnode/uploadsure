@@ -133,6 +133,12 @@
 
     <div class="card pack">
       <div class="pack-body" id="examBody"></div>
+      <!-- Rendered right here, before first paint, so nothing below shifts. -->
+      <script type="application/json" id="exam-spec">{"slug":"jee-main-photo-signature","name":"JEE Main","fileBase":"jee_main","docs":{"photo":{"label":"Photograph","width":413,"height":531,"minKB":10,"maxKB":200,"targetKB":80,"isPhoto":true},"signature":{"label":"Signature","width":413,"height":177,"minKB":10,"maxKB":50,"targetKB":25,"isPhoto":false}}}</script>
+      <script src="js/utils.js"></script>
+      <script src="js/worker-client.js"></script>
+      <script src="js/exam-page.js"></script>
+      <script>initExamPage();</script>
       <div class="pack-foot">
         <span>Specs checked 2026-11-03 · Always confirm on <b>jeemain.nta.nic.in</b> — sources differ for this exam, so we use the safe overlap</span>
         <a class="report" href="mailto:info@uploadsure.in?subject=Spec%20issue%20%E2%80%94%20JEE%20Main">Portal rejected it? Tell us</a>
@@ -177,22 +183,20 @@
     <div class="exam-grid"><a class="exam-card" href="neet-ug-photo-signature.html"><span>NTA</span><strong>NEET UG</strong><small>Photograph 10–200 KB · Postcard 10–200 KB</small></a><a class="exam-card" href="cuet-ug-photo-signature.html"><span>NTA</span><strong>CUET UG</strong><small>Photograph 10–200 KB · Signature 10–30 KB</small></a><a class="exam-card" href="ssc-cgl-signature.html"><span>SSC</span><strong>SSC CGL</strong><small>Signature 10–20 KB</small></a><a class="exam-card" href="ssc-chsl-signature.html"><span>SSC</span><strong>SSC CHSL / MTS / GD</strong><small>Signature 10–20 KB</small></a><a class="exam-card" href="upsc-cse-photo-signature.html"><span>UPSC</span><strong>UPSC Civil Services (IAS)</strong><small>Photograph 20–200 KB · Signature 20–100 KB</small></a><a class="exam-card" href="upsc-nda-cds-photo-signature.html"><span>UPSC</span><strong>UPSC NDA / CDS / CAPF</strong><small>Photograph 20–200 KB · Signature 20–100 KB</small></a></div>
     <p><a href="exam-photo-size.html">All exam photo &amp; signature sizes →</a></p>
   </section>
-  <script type="application/json" id="exam-spec">{"slug":"jee-main-photo-signature","name":"JEE Main","fileBase":"jee_main","docs":{"photo":{"label":"Photograph","width":413,"height":531,"minKB":10,"maxKB":200,"targetKB":80,"isPhoto":true},"signature":{"label":"Signature","width":413,"height":177,"minKB":10,"maxKB":50,"targetKB":25,"isPhoto":false}}}</script>
 
 </div>
 </main>
 <div id="site-footer"></div>
 <script src="js/footer.js"></script>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="js/utils.js"></script>
+
 <script src="js/pwa-install.js"></script>
-<script src="js/worker-client.js"></script>
-<script src="js/exam-page.js"></script>
+
 <script>
 initThemeToggle();
 initPwaInstall();
 initScrollToTop();
-initExamPage();
+
 </script>
 <script src="js/search.js"></script>
 <script src="js/sticky-header.js"></script>

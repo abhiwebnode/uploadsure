@@ -109,13 +109,13 @@ ${JSON.stringify(schema, null, 1)}
 <main>
 <div class="wrap">`;
 
-const tail = (extraScripts = "", init = "") => `
+const tail = (extraScripts = "", init = "", withUtils = true) => `
 </div>
 </main>
 <div id="site-footer"></div>
 <script src="js/footer.js"></script>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="js/utils.js"></script>
+${withUtils ? '<script src="js/utils.js"></script>' : ""}
 <script src="js/pwa-install.js"></script>
 ${extraScripts}
 <script>
@@ -186,6 +186,12 @@ function examPage(e) {
 
     <div class="card pack">
       <div class="pack-body" id="examBody"></div>
+      <!-- Rendered right here, before first paint, so nothing below shifts. -->
+      <script type="application/json" id="exam-spec">${JSON.stringify(spec)}</script>
+      <script src="js/utils.js"></script>
+      <script src="js/worker-client.js"></script>
+      <script src="js/exam-page.js"></script>
+      <script>initExamPage();</script>
       <div class="pack-foot">
         <span>Specs checked ${esc(data._meta.version)} · Always confirm on <b>${esc(e.portal)}</b>${e.confidence === "verify" ? " — sources differ for this exam, so we use the safe overlap" : ""}</span>
         <a class="report" href="mailto:info@uploadsure.in?subject=${encodeURIComponent("Spec issue — " + e.name)}">Portal rejected it? Tell us</a>
@@ -225,8 +231,7 @@ function examPage(e) {
     <div class="exam-grid">${related.map(cardHtml).join("")}</div>
     <p><a href="${HUB}">All exam photo &amp; signature sizes →</a></p>
   </section>
-  <script type="application/json" id="exam-spec">${JSON.stringify(spec)}</script>
-` + tail(`<script src="js/worker-client.js"></script>\n<script src="js/exam-page.js"></script>`, "initExamPage();");
+` + tail("", "", false);
 }
 
 function cardHtml(e) {
