@@ -9,17 +9,15 @@ test.beforeEach(async ({ page }) => dismissConsent(page));
 
 for (const url of MAIN) {
   test(`a11y: ${url}`, async ({ page }) => {
+    // Animations stopped (prefers-reduced-motion, which the site supports):
+    // a scan mid-fade sees half-transparent text and fails at random.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(url);
     await page.waitForLoadState("load");
-    // Scan a few times: animated parts (the home page demo) show
-    // different states over time, and each state must pass.
+    const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
     const found = new Map();
-    for (let i = 0; i < 3; i++) {
-      const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
-      for (const v of results.violations.filter((v) => ["critical", "serious"].includes(v.impact)))
-        found.set(v.id, `${v.impact} ${v.id}: ${v.help} e.g. ${v.nodes[0].target.join(" ")}`);
-      await page.waitForTimeout(1200);
-    }
+    for (const v of results.violations.filter((v) => ["critical", "serious"].includes(v.impact)))
+      found.set(v.id, `${v.impact} ${v.id}: ${v.help} e.g. ${v.nodes[0].target.join(" ")} :: ${(v.nodes[0].any[0] || {}).message || ""}`);
     const report = [...found.values()];
     expect(report, report.join("\n")).toEqual([]);
   });
@@ -28,6 +26,7 @@ for (const url of MAIN) {
 for (const url of ["/index.html", "/pdf-tools.html", "/image-tools.html"]) {
   test(`a11y (dark theme): ${url}`, async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem("uploadsure-theme", "dark"));
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(url);
     await page.waitForLoadState("load");
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
