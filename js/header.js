@@ -25,6 +25,7 @@
         { href: "application-pack.html?portal=passport", icon: icon('<path d="M3 10h18M3 6h18M3 14h18M3 18h18"/>'),                                                                              title: "Passport Photo", desc: "India, US, UK, EU, Canada & more" },
         { href: "application-pack.html?portal=pan",      icon: icon('<rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>'),                                 title: "PAN Card",       desc: "Protean / NSDL photo & signature" },
         { href: "application-pack.html?portal=kyc",      icon: icon('<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'),                                      title: "Bank KYC",       desc: "Photo resize for bank verification" },
+        { href: "photo-with-name-and-date.html", icon: icon('<rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="8" r="3"/><path d="M7 16h10M9 19h6"/>'), title: "Photo with Name & Date", desc: "UPSC / TNPSC photo with name and date" },
         { href: "exam-photo-size.html", icon: icon('<path d="M5 12h14M12 5l7 7-7 7"/>'), title: "All Exams →", desc: "Photo & signature size for every exam" },
       ],
     },

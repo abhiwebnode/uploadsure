@@ -53,6 +53,7 @@ const SEARCH_INDEX = [
   { title: "Signature & Thumb Cleaner", page: "ai-tools.html#t-sig-clean",  category: "AI",     keywords: "signature clean white background shadow scan photo paper thumb impression left thumb ink darken crop 140x60" },
   { title: "Document Scanner",          page: "ai-tools.html#t-doc-scan",   category: "AI",     keywords: "scan document scanner aadhaar marksheet certificate photo to pdf straighten crop edges shadow camscanner kb limit" },
   { title: "Fix from error message",    page: "fix-rejection.html",         category: "Portal", keywords: "rejection error message fix file size kb limit exceeds dimensions pixels portal rejected" },
+  { title: "Photo with name and date",  page: "photo-with-name-and-date.html", category: "Portal", keywords: "photo with name and date upsc tnpsc appsc name date below photo editor print name on photo date of photograph" },
 
   /* ── APPLICATION PACK — PORTALS ───────────────────────────── */
   { title: "SSC — CGL, CHSL, MTS, GD",         page: "application-pack.html", category: "Portal", keywords: "ssc cgl chsl mts gd photo signature size 200x230 20kb 50kb jpg" },

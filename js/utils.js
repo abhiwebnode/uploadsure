@@ -441,3 +441,24 @@ async function downloadAll(files, zipName) {
   triggerDownload(zip, zipName);
   showToast(`Downloading ${files.length} files as ${zipName}`);
 }
+
+/* Insert COM segments right after SOI (FFD8) until the file reaches
+   targetBytes. Each COM segment holds max 65533 bytes of payload. */
+async function padJpegToSize(blob, targetBytes) {
+  const src = new Uint8Array(await blob.arrayBuffer());
+  let need = targetBytes - src.length;
+  if (need <= 0 || src[0] !== 0xff || src[1] !== 0xd8) return blob;
+
+  const segments = [];
+  while (need > 4) {
+    const payload = Math.min(need - 4, 65533);
+    const seg = new Uint8Array(payload + 4);
+    seg[0] = 0xff; seg[1] = 0xfe;               // COM marker
+    seg[2] = ((payload + 2) >> 8) & 0xff;       // length incl. itself
+    seg[3] = (payload + 2) & 0xff;
+    seg.fill(0x20, 4);                          // spaces
+    segments.push(seg);
+    need -= seg.length;
+  }
+  return new Blob([src.slice(0, 2), ...segments, src.slice(2)], { type: "image/jpeg" });
+}
