@@ -19,8 +19,8 @@ test("every Hindi page is lang=hi and pairs with its English page both ways", ()
     expect(alt(hi, "en-IN"), f).toBe(`https://www.uploadsure.in/${enFile}`);
     expect(alt(en, "hi-IN"), enFile).toBe(`https://www.uploadsure.in/${f}`);
     expect(hi).toContain(`<link rel="canonical" href="https://www.uploadsure.in/${f}">`);
-    expect(en).toContain(`href="${f}" hreflang="hi"`);
-    expect(hi).toContain(`href="${enFile}" hreflang="en"`);
+    expect(en, enFile).not.toContain('class="lang-switch"'); // the header toggle switches language
+    expect(hi, f).not.toContain('class="lang-switch"');
     for (const m of hi.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(m[1]);
   }
 });
@@ -46,7 +46,7 @@ test("Hindi page: resizer speaks Hindi and still hits the spec", async ({ page }
   expect(out.bytes.length).toBeGreaterThanOrEqual(spec.minKB * 1024);
   expect(out.bytes.length).toBeLessThanOrEqual(spec.maxKB * 1000);
   await expect(page.locator(".result .dl").first()).toHaveText("सिग्नेचर डाउनलोड करें");
-  await page.click(".lang-switch");
+  await page.click("#langBtn");
   await expect(page).toHaveURL(/\/ssc-cgl-signature\.html$/);
   await expect(page.locator("#examBody .drop .t").first()).toHaveText("Drop your signature here");
   expect(errors).toEqual([]);

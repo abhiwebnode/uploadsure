@@ -219,7 +219,6 @@ function examPage(e) {
   return head({ title, desc: description, url, schema, pair: [url, e.fileHi && `${SITE}/${e.fileHi}`] }) + `
   <div class="crumbs-row">
     <nav class="exam-crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="${HUB}">Exam photo size</a> / <span>${esc(e.name)}</span></nav>
-    ${e.fileHi ? `<a class="lang-switch" href="${e.fileHi}" hreflang="hi" lang="hi">हिन्दी में पढ़ें</a>` : ""}
   </div>
 
   <section class="block" id="tool">
@@ -301,7 +300,6 @@ function hubPage() {
     { "@type": "ItemList", itemListElement: exams.map((e, i) => ({ "@type": "ListItem", position: i + 1, name: e.name, url: `${SITE}/${e.file}` })) },
   ] };
   return head({ title, desc, url, schema, pair: [url, `${SITE}/${HUB_HI}`] }) + `
-  <div class="crumbs-row"><span></span><a class="lang-switch" href="${HUB_HI}" hreflang="hi" lang="hi">हिन्दी में पढ़ें</a></div>
   <section class="block">
     <div class="sec-head"><span class="sec-num">${exams.length}</span><div>
       <h1>Exam photo &amp; signature size ${DEFAULT_YEAR}</h1>
@@ -354,7 +352,6 @@ function examPageHi(e) {
   return head({ title, desc: description, url, schema, lang: "hi", pair: [urlEn, url] }) + `
   <div class="crumbs-row">
     <nav class="exam-crumbs" aria-label="पेज का रास्ता"><a href="hindi.html">होम</a> / <a href="${HUB_HI}">परीक्षा फोटो साइज</a> / <span>${esc(e.name)}</span></nav>
-    <a class="lang-switch" href="${e.file}" hreflang="en" lang="en">Read in English</a>
   </div>
 
   <section class="block" id="tool">
@@ -436,7 +433,6 @@ function hubPageHi() {
     { "@type": "ItemList", itemListElement: list.map((e, i) => ({ "@type": "ListItem", position: i + 1, name: e.name, url: `${SITE}/${e.fileHi}` })) },
   ] };
   return head({ title, desc, url, schema, lang: "hi", pair: [`${SITE}/${HUB}`, url] }) + `
-  <div class="crumbs-row"><span></span><a class="lang-switch" href="${HUB}" hreflang="en" lang="en">Read in English</a></div>
   <section class="block">
     <div class="sec-head"><span class="sec-num">${list.length}</span><div>
       <h1>परीक्षा फोटो और सिग्नेचर साइज ${DEFAULT_YEAR}</h1>
