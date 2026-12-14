@@ -54,6 +54,7 @@ const SEARCH_INDEX = [
   { title: "Document Scanner",          page: "ai-tools.html#t-doc-scan",   category: "AI",     keywords: "scan document scanner aadhaar marksheet certificate photo to pdf straighten crop edges shadow camscanner kb limit" },
   { title: "Fix from error message",    page: "fix-rejection.html",         category: "Portal", keywords: "rejection error message fix file size kb limit exceeds dimensions pixels portal rejected" },
   { title: "Photo with name and date",  page: "photo-with-name-and-date.html", category: "Portal", keywords: "photo with name and date upsc tnpsc appsc name date below photo editor print name on photo date of photograph" },
+  { title: "Passport photo print sheet", page: "passport-photo-print-sheet.html", category: "Image", keywords: "passport size photo print sheet 4x6 a4 8 photos 30 photos print at home photo shop 3.5x4.5 cm 2x2 inch stamp size multiple copies layout" },
 
   /* ── APPLICATION PACK — PORTALS ───────────────────────────── */
   { title: "SSC — CGL, CHSL, MTS, GD",         page: "application-pack.html", category: "Portal", keywords: "ssc cgl chsl mts gd photo signature size 200x230 20kb 50kb jpg" },

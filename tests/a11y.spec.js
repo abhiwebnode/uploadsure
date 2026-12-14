@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { dismissConsent } from "./helpers.js";
 
-const MAIN = ["/index.html", "/image-tools.html", "/pdf-tools.html", "/ai-tools.html", "/application-pack.html", "/ssc-cgl-signature.html", "/dsssb-photo-signature.html", "/fix-rejection.html", "/shared.html"];
+const MAIN = ["/index.html", "/image-tools.html", "/pdf-tools.html", "/ai-tools.html", "/application-pack.html", "/ssc-cgl-signature.html", "/dsssb-photo-signature.html", "/passport-photo-print-sheet.html", "/fix-rejection.html", "/shared.html"];
 
 test.beforeEach(async ({ page }) => dismissConsent(page));
 
