@@ -69,6 +69,7 @@ const SEARCH_INDEX = [
   { title: "Bank KYC",                          page: "application-pack.html", category: "Portal", keywords: "bank kyc photo id verification" },
 
   /* ── EXAM PAGES (one page per exam) ──────────────────────── */
+  { title: "UploadSure हिन्दी में", page: "hindi.html", category: "Portal", keywords: "hindi हिन्दी हिंदी होम फोटो का साइज कम करें फोटो रिसाइज़ सिग्नेचर साइज pdf kb में कम करें सरकारी फ़ॉर्म" },
   { title: "परीक्षा फोटो और सिग्नेचर साइज (हिन्दी)", page: "exam-photo-size-hindi.html", category: "Portal", keywords: "hindi हिन्दी हिंदी फोटो साइज सिग्नेचर साइज परीक्षा फोटो का साइज कैसे कम करें kb ssc upsc ibps rrb neet jee photo size in hindi" },
   { title: "All Exams — Photo & Signature Size", page: "exam-photo-size.html", category: "Portal", keywords: "exam photo signature size kb pixels all exams list ssc upsc ibps sbi rrb neet jee cuet ctet gate pan passport india post" },
   { title: "SSC CGL", page: "ssc-cgl-signature.html", category: "Portal", keywords: "ssc cgl signature photo size kb resize" },

@@ -51,3 +51,27 @@ test("Hindi page: resizer speaks Hindi and still hits the spec", async ({ page }
   await expect(page.locator("#examBody .drop .t").first()).toHaveText("Drop your signature here");
   expect(errors).toEqual([]);
 });
+
+test("Hindi home pairs with the English home and links to working Hindi pages", async ({ page }) => {
+  const hi = read("hindi.html"), en = read("index.html");
+  expect(hi).toContain('<html lang="hi"');
+  expect(alt(hi, "en-IN")).toBe("https://www.uploadsure.in/");
+  expect(alt(hi, "hi-IN")).toBe("https://www.uploadsure.in/hindi.html");
+  expect(alt(en, "hi-IN")).toBe("https://www.uploadsure.in/hindi.html");
+  expect(hi).not.toContain("google-site-verification"); // stays on index.html only
+  for (const m of hi.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(m[1]);
+  // every local link on the page points at a file that exists
+  for (const [, href] of hi.matchAll(/href="([^"#:?]+\.html)/g)) expect(fs.existsSync(path.join(ROOT, href)), href).toBe(true);
+  for (const f of HINDI.filter((x) => x !== "exam-photo-size-hindi.html")) expect(read(f), f).toContain('<a href="hindi.html">होम</a>');
+
+  const errors = watchErrors(page);
+  await page.goto("/index.html");
+  await dismissConsent(page);
+  await page.click(".lang-switch");
+  await expect(page).toHaveURL(/\/hindi\.html$/);
+  await expect(page.locator("h1")).toContainText("फोटो और PDF का साइज बदलें");
+  await expect(page.locator("#exams .exam-card")).toHaveCount(10);
+  await page.locator("#exams .exam-card").first().click();
+  await expect(page).toHaveURL(/ssc-cgl-signature-hindi\.html$/);
+  expect(errors).toEqual([]);
+});

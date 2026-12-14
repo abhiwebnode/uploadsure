@@ -337,7 +337,7 @@ function examPageHi(e) {
     "@graph": [
       { "@type": "WebPage", "@id": `${url}#webpage`, url, name: title, description, inLanguage: "hi-IN",
         dateModified: TODAY,
-        breadcrumb: crumbs([["होम", `${SITE}/`], ["परीक्षा फोटो साइज", `${SITE}/${HUB_HI}`], [e.name, url]]) },
+        breadcrumb: crumbs([["होम", `${SITE}/hindi.html`], ["परीक्षा फोटो साइज", `${SITE}/${HUB_HI}`], [e.name, url]]) },
       { "@type": "SoftwareApplication", name: `${e.name} फोटो और सिग्नेचर रिसाइज़र`, url, inLanguage: "hi-IN",
         applicationCategory: "UtilitiesApplication", operatingSystem: "Any (runs in browser)",
         offers: { "@type": "Offer", price: "0", priceCurrency: "INR" } },
@@ -352,7 +352,7 @@ function examPageHi(e) {
 
   return head({ title, desc: description, url, schema, lang: "hi", pair: [urlEn, url] }) + `
   <div class="crumbs-row">
-    <nav class="exam-crumbs" aria-label="पेज का रास्ता"><a href="index.html">होम</a> / <a href="${HUB_HI}">परीक्षा फोटो साइज</a> / <span>${esc(e.name)}</span></nav>
+    <nav class="exam-crumbs" aria-label="पेज का रास्ता"><a href="hindi.html">होम</a> / <a href="${HUB_HI}">परीक्षा फोटो साइज</a> / <span>${esc(e.name)}</span></nav>
     <a class="lang-switch" href="${e.file}" hreflang="en" lang="en">Read in English</a>
   </div>
 
@@ -431,7 +431,7 @@ function hubPageHi() {
   const cats = [...new Set(list.map((e) => e.category))];
   const schema = { "@context": "https://schema.org", "@graph": [
     { "@type": "CollectionPage", url, name: title, description: desc, inLanguage: "hi-IN",
-      breadcrumb: crumbs([["होम", `${SITE}/`], ["परीक्षा फोटो साइज", url]]) },
+      breadcrumb: crumbs([["होम", `${SITE}/hindi.html`], ["परीक्षा फोटो साइज", url]]) },
     { "@type": "ItemList", itemListElement: list.map((e, i) => ({ "@type": "ListItem", position: i + 1, name: e.name, url: `${SITE}/${e.fileHi}` })) },
   ] };
   return head({ title, desc, url, schema, lang: "hi", pair: [`${SITE}/${HUB}`, url] }) + `
