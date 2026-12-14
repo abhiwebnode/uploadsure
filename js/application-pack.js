@@ -68,24 +68,24 @@ const PORTAL_SPECS = [
       {
         key: "photo",
         label: "Photograph",
-        width: 350,
-        height: 350,
+        width: 413,
+        height: 531,
         minKilobytes: 20,
-        maxKilobytes: 300,
+        maxKilobytes: 200,
         mimeType: "image/jpeg",
         checkBackground: true,
-        note: "Clear front-facing photo, plain background, name & date strip optional."
+        note: "20–200 KB JPG (UPSC sets no pixel size; 413×531 = 3.5×4.5 cm). Face about 3/4 of the photo, plain light background, name and date at the bottom."
       },
       {
         key: "sign",
         label: "Signature",
-        width: 350,
-        height: 150,
+        width: 400,
+        height: 500,
         minKilobytes: 20,
         maxKilobytes: 100,
         mimeType: "image/jpeg",
         checkBackground: false,
-        note: "Sign inside a box on white paper."
+        note: "Sign three times, one below the other, on white paper in black ink. 20–100 KB, 350–500 px."
       },
     ],
   },

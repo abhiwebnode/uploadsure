@@ -687,7 +687,7 @@
 
   const SIG_PRESETS = {
     "sig-140x60": { w: 140, h: 60, label: "signature" },
-    "sig-350x150": { w: 350, h: 150, label: "signature" },
+    "sig-400x500": { w: 400, h: 500, label: "signature" },
     "thumb-240": { w: 240, h: 240, label: "thumb" },
     "tight": null,
   };

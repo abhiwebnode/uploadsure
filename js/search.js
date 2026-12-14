@@ -57,7 +57,7 @@ const SEARCH_INDEX = [
 
   /* ── APPLICATION PACK — PORTALS ───────────────────────────── */
   { title: "SSC — CGL, CHSL, MTS, GD",         page: "application-pack.html", category: "Portal", keywords: "ssc cgl chsl mts gd photo signature size 200x230 20kb 50kb jpg" },
-  { title: "UPSC — Civil Services, NDA, CDS",   page: "application-pack.html", category: "Portal", keywords: "upsc civil services nda cds photo 350x350 40kb 100kb signature 350x150" },
+  { title: "UPSC — Civil Services, NDA, CDS",   page: "application-pack.html", category: "Portal", keywords: "upsc civil services nda cds photo 20kb 200kb 413x531 signature three times 350 500 px 100kb" },
   { title: "IBPS / SBI — Banking PO, Clerk",    page: "application-pack.html", category: "Portal", keywords: "ibps sbi banking po clerk photo 200x230 signature 140x60" },
   { title: "NTA JEE Main",                      page: "application-pack.html", category: "Portal", keywords: "jee main nta photo signature size upload" },
   { title: "NTA NEET UG",                       page: "application-pack.html", category: "Portal", keywords: "neet ug nta photo passport postcard signature size" },
