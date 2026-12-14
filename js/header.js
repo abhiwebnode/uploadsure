@@ -346,4 +346,12 @@
     onScroll();
   }
 
+  /* SureAI tool finder (bottom-left), loaded after the page so it never slows it down */
+  if (!document.querySelector('script[src$="sureai.js"]')) {
+    const s = document.createElement("script");
+    s.src = "/js/sureai.js";
+    s.async = true;
+    (document.readyState === "complete" ? document.head.appendChild(s) : window.addEventListener("load", () => document.head.appendChild(s), { once: true }));
+  }
+
 })();

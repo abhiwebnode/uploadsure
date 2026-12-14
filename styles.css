@@ -1850,3 +1850,45 @@ html[lang="hi"] .exam-crumbs, html[lang="hi"] .spec-table th, html[lang="hi"] .p
 .ocr-bar[hidden] { display: none; }
 .ocr-bar span { display: block; height: 100%; width: 2%; background: var(--ink); transition: width .3s ease; }
 #ocrResult:not([hidden]) + .ocr-empty { display: none; }
+
+/* SUREAI — tool finder, bottom-left */
+.sureai { position: fixed; left: 20px; bottom: 20px; z-index: 85; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; font-family: var(--font-body), "Noto Sans Devanagari", "Nirmala UI", sans-serif; }
+.sureai-fab { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 18px 0 14px; border: 0; border-radius: 100px; cursor: pointer; color: #fff; font: 700 15px/1 inherit; font-family: inherit; background: linear-gradient(135deg, var(--ink) 0%, var(--ink-hover) 100%); box-shadow: 0 10px 28px rgba(19, 74, 114, 0.28); transition: transform .2s ease, box-shadow .2s ease; }
+.sureai-fab:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(19, 74, 114, 0.34); }
+.sureai-fab:focus-visible, .sureai button:focus-visible, .sureai-tool:focus-visible, .sureai-in:focus-visible { outline: 3px solid var(--ink-soft); outline-offset: 2px; }
+.sureai.open .sureai-fab { opacity: .0; pointer-events: none; position: absolute; }
+.sureai-panel { width: min(360px, calc(100vw - 32px)); max-height: min(560px, calc(100vh - 120px)); display: flex; flex-direction: column; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 24px 60px rgba(4, 9, 20, 0.22); overflow: hidden; }
+.sureai-panel[hidden] { display: none; }
+.sureai-head { display: flex; align-items: center; gap: 10px; padding: 14px 14px 12px; border-bottom: 1px solid var(--border); background: linear-gradient(135deg, var(--ink-soft), transparent); }
+.sureai-head div { flex: 1; min-width: 0; }
+.sureai-head strong { display: block; font-size: 16px; }
+.sureai-head div span { display: block; font-size: 12.5px; color: var(--text-muted); }
+.sureai-badge { width: 34px; height: 34px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 10px; color: #fff; background: linear-gradient(135deg, var(--ink), var(--ink-hover)); }
+.sureai-x { width: 34px; height: 34px; flex: 0 0 auto; border: 0; border-radius: 10px; background: transparent; color: var(--text-muted); font-size: 24px; line-height: 1; cursor: pointer; }
+.sureai-x:hover { background: var(--surface-2); color: var(--text); }
+.sureai-log { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-height: 160px; }
+.sureai-msg p { margin: 0; font-size: 14px; line-height: 1.5; }
+.sureai-msg.me { align-self: flex-end; max-width: 85%; padding: 9px 13px; border-radius: 14px 14px 4px 14px; color: #fff; background: var(--ink); }
+.sureai-msg.bot { align-self: flex-start; max-width: 100%; padding: 10px 13px; border-radius: 14px 14px 14px 4px; background: var(--surface-2); }
+.sureai-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.sureai-chip { border: 1px solid var(--ink-line); background: var(--surface); color: var(--text); border-radius: 100px; padding: 6px 11px; font: 600 12.5px/1.3 inherit; font-family: inherit; cursor: pointer; text-align: left; }
+.sureai-chip:hover { border-color: var(--ink); }
+.sureai-tools { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.sureai-tool { display: block; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); text-decoration: none; }
+.sureai-tool:hover { border-color: var(--ink); }
+.sureai-tool b { display: block; font-size: 14px; color: var(--ink); }
+.sureai-tool b::after { content: " →"; }
+.sureai-tool span { display: block; font-size: 12.5px; color: var(--text-muted); line-height: 1.4; margin-top: 2px; }
+.sureai-form { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--border); }
+.sureai-in { flex: 1; min-width: 0; height: 42px; padding: 0 14px; border: 1.5px solid var(--border-strong); border-radius: 100px; background: var(--surface); color: var(--text); font: 15px/1 inherit; font-family: inherit; }
+.sureai-in:focus { border-color: var(--ink); outline: none; }
+.sureai-send { width: 42px; height: 42px; flex: 0 0 auto; display: grid; place-items: center; border: 0; border-radius: 50%; color: #fff; background: var(--ink); cursor: pointer; }
+.sureai-foot { margin: 0; padding: 0 14px 10px; font-size: 11.5px; color: var(--text-muted); }
+[data-theme="dark"] .sureai-fab, [data-theme="dark"] .sureai-send, [data-theme="dark"] .sureai-badge, [data-theme="dark"] .sureai-msg.me { color: var(--bg); }
+@media (prefers-color-scheme: dark) { :root[data-theme="auto"] :is(.sureai-fab, .sureai-send, .sureai-badge, .sureai-msg.me) { color: var(--bg); } }
+@media (max-width: 680px) {
+  .sureai { left: 12px; bottom: 12px; }
+  .sureai-fab { height: 44px; padding: 0 14px 0 12px; font-size: 14px; }
+  .sureai-panel { max-height: calc(100vh - 90px); }
+}
+@media print { .sureai { display: none; } }

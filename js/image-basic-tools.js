@@ -15,6 +15,10 @@ function initCompressTool() {
   const listEl = document.getElementById("cList");
   const outputEl = document.getElementById("cOut");
 
+  // ?kb=50 (from SureAI: "photo under 50 KB") fills in the limit.
+  const askedKB = +new URLSearchParams(location.search).get("kb");
+  if (askedKB >= 5 && askedKB <= 5000) document.getElementById("cKB").value = Math.round(askedKB);
+
   bindDropZone(dropZone, fileInput, (files) => {
     outputEl.className = "tool-out";
     outputEl.textContent = "";

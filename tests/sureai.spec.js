@@ -1,0 +1,93 @@
+// SureAI: the tool finder at the bottom-left of every page.
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+import { watchErrors, dismissConsent } from "./helpers.js";
+
+let errors;
+test.beforeEach(async ({ page }) => { await dismissConsent(page); errors = watchErrors(page); });
+test.afterEach(() => expect(errors).toEqual([]));
+
+// What people type → the tool SureAI must put first.
+const CASES = [
+  ["photo 50kb se kam karo", "compress"],
+  ["फोटो का साइज कम करना है", "compress"],
+  ["आधार pdf का पासवर्ड हटाना है", "unlock"],
+  ["reduce pdf size to 200kb", "pdfcompress"],
+  ["pdf jodna hai", "merge"],
+  ["jpg to pdf", "img2pdf"],
+  ["pdf to jpg", "pdf2jpg"],
+  ["ssc cgl signature", "ssc-cgl-signature.html"],
+  ["railway form photo", "rrb-ntpc-signature.html"],
+  ["my photo got rejected", "photocheck"],
+  ["portal says invalid file", "fixrejection"],
+  ["white background photo", "aibg"],
+  ["passport size photo", "passportmaker"],
+  ["print passport photos 4x6", "printsheet"],
+  ["thumb impression", "sigclean"],
+  ["scan aadhaar card", "docscan"],
+  ["copy text from image", "ocr"],
+  ["photo with name and date", "namedate"],
+  ["hide aadhaar number", "redact"],
+  ["iphone photo heic", "convert"],
+  ["compres foto", "compress"],
+  ["pasword remove", "unlock"],
+];
+
+test("SureAI understands English, Hindi and Hinglish", async ({ page }) => {
+  await page.goto("/pdf-tools.html");
+  await page.waitForFunction(() => window.SureAI);
+  const got = await page.evaluate((cases) => cases.map(([q]) => { const c = window.SureAI.answer(q).cards[0]; return c && (c.id || c.page); }), CASES);
+  expect(Object.fromEntries(CASES.map(([q], i) => [q, got[i]]))).toEqual(Object.fromEntries(CASES));
+});
+
+test("ask, get tool cards, open the tool with the KB filled in", async ({ page }) => {
+  await page.goto("/pdf-tools.html");
+  const fab = page.locator(".sureai-fab");
+  await expect(fab).toBeVisible();
+  await fab.click();
+  await expect(page.locator(".sureai-panel")).toBeVisible();
+  await expect(page.locator(".sureai-in")).toBeFocused();
+  await expect(page.locator(".sureai-chip")).toHaveCount(4);
+  await page.locator(".sureai-in").fill("compress my photo to 20 kb");
+  await page.keyboard.press("Enter");
+  const card = page.locator(".sureai-msg.bot .sureai-tool").first();
+  await expect(card).toContainText("Compress Image");
+  await card.click();
+  await expect(page).toHaveURL(/image-tools\.html\?kb=20#t-compress$/);
+  await expect(page.locator("#cKB")).toHaveValue("20");
+});
+
+test("Escape closes SureAI; a question it can't place gets the popular tools", async ({ page }) => {
+  await page.goto("/");
+  await page.locator(".sureai-fab").click();
+  await page.locator(".sureai-in").fill("hello there");
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".sureai-msg.bot").last().locator(".sureai-tool")).toHaveCount(4);
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".sureai-panel")).toBeHidden();
+  await expect(page.locator(".sureai-fab")).toBeFocused();
+});
+
+test("SureAI speaks Hindi in Hindi mode", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("uploadsure-lang", "hi"));
+  await page.goto("/image-tools.html");
+  await page.locator(".sureai-fab").click();
+  await expect(page.locator(".sureai-head")).toContainText("बताइए क्या करना है");
+  await page.locator(".sureai-chip").nth(1).click(); // "PDF जोड़ना है"
+  await expect(page.locator(".sureai-msg.bot .sureai-tool").first()).toContainText("PDF जोड़ें");
+});
+
+test("SureAI panel passes axe (light and dark)", async ({ page }) => {
+  for (const theme of ["light", "dark"]) {
+    await page.addInitScript((t) => localStorage.setItem("uploadsure-theme", t), theme);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/pdf-tools.html");
+    await page.locator(".sureai-fab").click();
+    await page.locator(".sureai-in").fill("merge pdf");
+    await page.keyboard.press("Enter");
+    await expect(page.locator(".sureai-tool").first()).toBeVisible();
+    const r = await new AxeBuilder({ page }).include(".sureai").withTags(["wcag2a", "wcag2aa"]).analyze();
+    const bad = r.violations.filter((v) => ["critical", "serious"].includes(v.impact)).map((v) => `${theme}: ${v.id} ${v.nodes[0].target.join(" ")} ${(v.nodes[0].any[0] || {}).message || ""}`);
+    expect(bad, bad.join("\n")).toEqual([]);
+  }
+});
