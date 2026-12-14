@@ -1656,6 +1656,12 @@ header.scrolled {
 ═══════════════════════════════════════════════ */
 .exam-crumbs { font-family: var(--font-mono); font-size: 12px; color: var(--text-faint); margin: 20px 0 4px; }
 .exam-crumbs a { color: var(--text-muted); }
+.crumbs-row { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 16px; flex-wrap: wrap; margin: 20px 0 4px; }
+.crumbs-row .exam-crumbs { margin: 0; }
+.lang-switch { font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; padding: 6px 0; }
+:lang(hi) body, html[lang="hi"] { font-family: var(--font-body), "Noto Sans Devanagari", "Nirmala UI", "Mangal", sans-serif; }
+/* Letter-spacing and monospace split Devanagari conjuncts apart. */
+html[lang="hi"] .exam-crumbs, html[lang="hi"] .spec-table th, html[lang="hi"] .pack-foot, html[lang="hi"] .exam-cat { font-family: var(--font-body), "Noto Sans Devanagari", "Nirmala UI", sans-serif; letter-spacing: normal; text-transform: none; }
 .exam-note { border-left: 3px solid var(--ink); background: var(--ink-soft); padding: 14px 18px; margin-bottom: 20px; font-size: 14px; color: var(--text); }
 .exam-small { font-size: 13px; color: var(--text-muted); margin-top: 12px; }
 .spec-scroll { overflow-x: auto; }

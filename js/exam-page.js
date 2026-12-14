@@ -97,14 +97,45 @@ function syncBackgroundRow(resultEl, aiResult) {
   if (banner) {
     banner.classList.toggle("rfg-pass", allOk);
     banner.classList.toggle("rfg-warn", !allOk);
-    banner.querySelector(".rfg-title").textContent = allOk ? banner.dataset.passText : "Check the flagged item before uploading";
+    banner.querySelector(".rfg-title").textContent = allOk ? banner.dataset.passText : EXAM_T.recheckAll;
   }
   if (stamp) {
     stamp.classList.toggle("pass", allOk);
     stamp.classList.toggle("warn", !allOk);
-    stamp.textContent = allOk ? "Pass" : "Recheck";
+    stamp.textContent = allOk ? EXAM_T.pass : EXAM_T.recheck;
   }
 }
+
+/* On-screen text, English or Hindi (pages built with <html lang="hi">). */
+const EXAM_TEXT = {
+  en: {
+    clean: "<b>Clean up paper &amp; shadows</b> — pure white background, darker ink. Turn off if you already have a clean scan.",
+    drop: (l) => `Drop your ${l.toLowerCase()} here`, orClick: "or click to choose", processing: "Processing…",
+    replace: (l) => `Replace ${l.toLowerCase()}`, dims: "Dimensions", format: "Format", fileSize: "File size",
+    within: "within", vs: "vs", cleanup: "Clean-up", noInk: "no clear ink found — used your photo as is",
+    cleaned: (ink) => `paper &amp; shadows removed · ${ink} ink`, ink: "Ink", bg: "Background",
+    bgOk: "looks plain & light", bgCheck: "may not be plain — check",
+    ready: (n) => `Ready for ${n}`, recheckAll: "Check the flagged item before uploading", pass: "Pass", recheck: "Recheck",
+    download: (l) => `Download ${l.toLowerCase()}`, downloaded: "Downloaded — upload this one",
+    aiBtn: "Check for rejection reasons", aiNote: "AI face check · runs on your device · one-time ~4 MB download",
+    aiFail: "Couldn't run the check: ", rejected: 'Portal rejected it? <a href="fix-rejection.html">Fix the rejection →</a>',
+    badFile: "Could not read that file — try a JPG or PNG", alt: (l) => `fixed ${l}`,
+  },
+  hi: {
+    clean: "<b>काग़ज़ और परछाईं साफ़ करें</b> — एकदम सफ़ेद बैकग्राउंड, गहरी स्याही। अगर स्कैन पहले से साफ़ है तो इसे बंद कर दें।",
+    drop: (l) => `${l} यहाँ डालें`, orClick: "या क्लिक करके चुनें", processing: "बन रहा है…",
+    replace: (l) => `${l} बदलें`, dims: "माप", format: "फ़ॉर्मेट", fileSize: "फ़ाइल साइज",
+    within: "सीमा के अंदर:", vs: "सीमा:", cleanup: "सफ़ाई", noInk: "साफ़ स्याही नहीं मिली — आपकी फोटो वैसी ही ली गई",
+    cleaned: (ink) => `काग़ज़ और परछाईं हटाई गईं · ${ink === "blue" ? "नीली" : ink === "black" ? "काली" : ink} स्याही`, ink: "स्याही", bg: "बैकग्राउंड",
+    bgOk: "सादा और हल्का दिखता है", bgCheck: "शायद सादा नहीं — जाँच लें",
+    ready: (n) => `${n} के लिए तैयार`, recheckAll: "अपलोड से पहले चिह्नित चीज़ जाँच लें", pass: "पास", recheck: "फिर जाँचें",
+    download: (l) => `${l} डाउनलोड करें`, downloaded: "डाउनलोड हो गया — यही फ़ाइल अपलोड करें",
+    aiBtn: "रिजेक्शन की वजहें जाँचें", aiNote: "AI चेहरा जाँच · आपके डिवाइस पर चलती है · एक बार ~4 MB डाउनलोड",
+    aiFail: "जाँच नहीं हो पाई: ", rejected: 'पोर्टल ने रिजेक्ट किया? <a href="fix-rejection.html">रिजेक्शन ठीक करें →</a>',
+    badFile: "यह फ़ाइल नहीं पढ़ी जा सकी — JPG या PNG डालें", alt: (l) => `तैयार ${l}`,
+  },
+};
+const EXAM_T = EXAM_TEXT[document.documentElement.lang === "hi" ? "hi" : "en"];
 
 function initExamPage() {
   const specEl = document.getElementById("exam-spec");
@@ -124,13 +155,13 @@ function initExamPage() {
       </div>
       ${INK_DOCS.has(key) ? `
       <label class="ai-opt"><input type="checkbox" class="ai-clean" checked>
-        <span><b>Clean up paper &amp; shadows</b> — pure white background, darker ink. Turn off if you already have a clean scan.</span></label>` : ""}
+        <span>${EXAM_T.clean}</span></label>` : ""}
       <label class="drop">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
           <path d="M12 16V4m0 0L8 8m4-4l4 4"/><path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
         </svg>
-        <div class="t">Drop your ${doc.label.toLowerCase()} here</div>
-        <div class="h">or click to choose${doc.notes ? " · " + doc.notes : ""}</div>
+        <div class="t">${EXAM_T.drop(doc.label)}</div>
+        <div class="h">${EXAM_T.orClick}${doc.notes ? " · " + doc.notes : ""}</div>
         <input type="file" accept="image/*">
       </label>
       <div class="result"></div>`;
@@ -144,7 +175,7 @@ function initExamPage() {
 
     const handle = async (file) => {
       lastFile = file;
-      drop.querySelector(".t").textContent = "Processing…";
+      drop.querySelector(".t").textContent = EXAM_T.processing;
       try {
         const image = await loadImageFromFile(file);
         const { blob, canvas, cleaned } = await fixToSpec(image, doc, !!(cleanBox && cleanBox.checked));
@@ -152,52 +183,52 @@ function initExamPage() {
         const inBand = blob.size >= doc.minKB * KB && blob.size <= doc.maxKB * 1000;
 
         const checks = [
-          { ok: true, label: "Dimensions", value: `<b>${doc.width}×${doc.height}px</b>` },
-          { ok: true, label: "Format", value: "<b>JPG</b>" },
-          { ok: inBand, label: "File size", value: `<b>${sizeKB} KB</b> ${inBand ? "within" : "vs"} ${doc.minKB}–${doc.maxKB} KB` },
+          { ok: true, label: EXAM_T.dims, value: `<b>${doc.width}×${doc.height}px</b>` },
+          { ok: true, label: EXAM_T.format, value: "<b>JPG</b>" },
+          { ok: inBand, label: EXAM_T.fileSize, value: `<b>${sizeKB} KB</b> ${inBand ? EXAM_T.within : EXAM_T.vs} ${doc.minKB}–${doc.maxKB} KB` },
         ];
         if (cleaned) {
-          if (cleaned.noInk) checks.push({ ok: false, label: "Clean-up", value: "no clear ink found — used your photo as is" });
-          else checks.push({ ok: true, label: "Clean-up", value: `paper &amp; shadows removed · ${cleaned.ink} ink` });
-          cleaned.warnings.filter((w) => !cleaned.noInk).forEach((w) => checks.push({ ok: false, label: "Ink", value: w }));
+          if (cleaned.noInk) checks.push({ ok: false, label: EXAM_T.cleanup, value: EXAM_T.noInk });
+          else checks.push({ ok: true, label: EXAM_T.cleanup, value: EXAM_T.cleaned(cleaned.ink) });
+          cleaned.warnings.filter((w) => !cleaned.noInk).forEach((w) => checks.push({ ok: false, label: EXAM_T.ink, value: w }));
         }
         if (doc.isPhoto) {
           const bg = sampleBorderForPlainBackground(canvas);
-          checks.push({ ok: bg.isPlain && bg.isLight, label: "Background", id: "bg",
-            value: bg.isPlain && bg.isLight ? "looks plain & light" : "may not be plain — check" });
+          checks.push({ ok: bg.isPlain && bg.isLight, label: EXAM_T.bg, id: "bg",
+            value: bg.isPlain && bg.isLight ? EXAM_T.bgOk : EXAM_T.bgCheck });
         }
         const allOk = checks.every((c) => c.ok);
         const filename = `${exam.fileBase}_${key}_${doc.width}x${doc.height}.jpg`;
         const url = URL.createObjectURL(blob);
 
         result.innerHTML = `
-          <div class="rfg-summary ${allOk ? "rfg-pass" : "rfg-warn"}" data-pass-text="Ready for ${exam.name}">
+          <div class="rfg-summary ${allOk ? "rfg-pass" : "rfg-warn"}" data-pass-text="${EXAM_T.ready(exam.name)}">
             <div class="rfg-content"><strong class="rfg-title">${allOk
-              ? `Ready for ${exam.name}`
-              : "Check the flagged item before uploading"}</strong></div>
+              ? EXAM_T.ready(exam.name)
+              : EXAM_T.recheckAll}</strong></div>
           </div>
           <div class="preview">
-            <div class="preview-thumb"><img src="${url}" alt="fixed ${doc.label}">
-              <span class="stamp sm preview-stamp ${allOk ? "pass" : "warn"}">${allOk ? "Pass" : "Recheck"}</span></div>
+            <div class="preview-thumb"><img src="${url}" alt="${EXAM_T.alt(doc.label)}">
+              <span class="stamp sm preview-stamp ${allOk ? "pass" : "warn"}">${allOk ? EXAM_T.pass : EXAM_T.recheck}</span></div>
             <ul class="checklist">${checks.map((c) => `
               <li class="check ${c.ok ? "ok" : "warn"}"${c.id ? ` data-check="${c.id}"` : ""}><span class="ic">${c.ok ? checkmarkIcon() : warningIcon()}</span>
               <span><span class="lbl">${c.label}</span> — <span class="val">${c.value}</span></span></li>`).join("")}</ul>
           </div>
           <div class="act-row">
-            <button class="btn primary dl">Download ${doc.label.toLowerCase()}</button>
+            <button class="btn primary dl">${EXAM_T.download(doc.label)}</button>
             <span class="note-inline">${filename}</span>
           </div>
           ${doc.isPhoto ? `
           <div class="ai-check-slot">
-            <button class="btn sm ai-check-btn">Check for rejection reasons</button>
-            <span class="note-inline">AI face check · runs on your device · one-time ~4 MB download</span>
+            <button class="btn sm ai-check-btn">${EXAM_T.aiBtn}</button>
+            <span class="note-inline">${EXAM_T.aiNote}</span>
             <div class="ai-check-out"></div>
           </div>` : ""}
-          <div class="rfg-help">Portal rejected it? <a href="fix-rejection.html">Fix the rejection →</a></div>`;
+          <div class="rfg-help">${EXAM_T.rejected}</div>`;
         result.classList.add("show");
         result.querySelector(".dl").onclick = () => {
           triggerDownload(blob, filename);
-          showToast("Downloaded — upload this one");
+          showToast(EXAM_T.downloaded);
           if (typeof gtag === "function") gtag("event", "exam_download", { exam: exam.slug, doc: key });
         };
         const aiBtn = result.querySelector(".ai-check-btn");
@@ -217,14 +248,14 @@ function initExamPage() {
               if (typeof gtag === "function") gtag("event", "exam_photo_check", { exam: exam.slug, verdict: res.verdict });
             } catch (err) {
               aiBtn.disabled = false;
-              aiNote.textContent = "Couldn't run the check: " + err.message;
+              aiNote.textContent = EXAM_T.aiFail + err.message;
             }
           };
         }
-        drop.querySelector(".t").textContent = `Replace ${doc.label.toLowerCase()}`;
+        drop.querySelector(".t").textContent = EXAM_T.replace(doc.label);
       } catch (e) {
-        drop.querySelector(".t").textContent = `Drop your ${doc.label.toLowerCase()} here`;
-        showToast("Could not read that file — try a JPG or PNG");
+        drop.querySelector(".t").textContent = EXAM_T.drop(doc.label);
+        showToast(EXAM_T.badFile);
       }
     };
     bindDropZone(drop, input, handle);
