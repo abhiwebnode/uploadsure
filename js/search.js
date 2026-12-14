@@ -42,6 +42,7 @@ const SEARCH_INDEX = [
   { title: "Crop PDF Margins",     page: "pdf-tools.html#t-crop-pdf",        category: "PDF",    keywords: "crop pdf margins trim whitespace border edges" },
   { title: "Sign PDF",             page: "pdf-tools.html#t-sign-pdf",        category: "PDF",    keywords: "sign pdf signature image place digital" },
   { title: "Hide details (Redact)", page: "pdf-tools.html#t-redact",         category: "PDF",    keywords: "redact hide mask aadhaar black out blur censor phone number address privacy pdf image" },
+  { title: "Remove PDF password", page: "pdf-tools.html#t-unlock", category: "PDF", keywords: "remove pdf password unlock pdf decrypt aadhaar password bank statement e-pan form 16 itr protected pdf open without password restrictions print copy" },
 
   /* ── AI TOOLS ─────────────────────────────────────────────── */
   { title: "AI Background Remover",    page: "ai-tools.html#t-ai-bg",       category: "AI",     keywords: "ai background remove neural u2net hair person product transparent free" },

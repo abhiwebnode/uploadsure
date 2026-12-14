@@ -9,7 +9,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Free PDF Tools — Merge, Split, Compress & Edit Online | UploadSure</title>
-<meta name="description" content="Merge multiple PDFs, split by page range, compress to a target size, rotate, add page numbers, watermark, sign and more — free, no file upload to any server.">
+<meta name="description" content="Merge multiple PDFs, split by page range, compress to a target size, rotate, add page numbers, watermark, sign, remove a PDF password and more — free, no file upload to any server.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.uploadsure.in/pdf-tools.html">
 <!-- ═══════════════════════════════════════════════
@@ -18,7 +18,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="UploadSure">
 <meta property="og:title" content="Free PDF Tools — Merge, Split, Compress & Edit Online | UploadSure">
-<meta property="og:description" content="Merge multiple PDFs, split by page range, compress to a target size, rotate, add page numbers, watermark, sign and more — free, no upload.">
+<meta property="og:description" content="Merge multiple PDFs, split by page range, compress to a target size, rotate, add page numbers, watermark, sign, remove a PDF password and more — free, no upload.">
 <meta property="og:url" content="https://www.uploadsure.in/pdf-tools.html">
 <meta property="og:image" content="https://www.uploadsure.in/assets/og/pdf-tools.webp">
 <meta property="og:image:width" content="1200">
@@ -97,7 +97,8 @@
         "Add page numbers to PDF",
         "Watermark PDF",
         "Crop PDF margins",
-        "Sign PDF"
+        "Sign PDF",
+        "Remove PDF password"
       ]
     }
   ]
@@ -177,7 +178,7 @@
     <div class="jump">
   <a href="#t-merge">Merge</a><a href="#t-split">Split</a><a href="#t-pdfcompress">Compress</a>
   <a href="#t-rotate-pdf">Rotate</a><a href="#t-organize">Organize</a><a href="#t-pdf2jpg">PDF → JPG</a>
-  <a href="#t-pagenum">Page numbers</a><a href="#t-watermark-pdf">Watermark</a><a href="#t-crop-pdf">Crop margins</a><a href="#t-sign-pdf">Sign</a><a href="#t-redact">Hide details</a>
+  <a href="#t-pagenum">Page numbers</a><a href="#t-watermark-pdf">Watermark</a><a href="#t-crop-pdf">Crop margins</a><a href="#t-sign-pdf">Sign</a><a href="#t-redact">Hide details</a><a href="#t-unlock">Remove password</a>
 </div>
 <h2 class="sr-only">Our PDF Editing Suite</h2>
     <div class="tools">
@@ -237,6 +238,35 @@
         <label class="mini-drop" id="pcDrop">Drop or choose a PDF<input type="file" id="pcFile" accept="application/pdf"></label>
         <div class="progress" id="pcProg"><div class="bar"></div></div>
         <div class="tool-out" id="pcOut"></div>
+      </div>
+
+      <!-- remove password -->
+      <div class="card tool" id="t-unlock">
+        <div class="tool-head">
+          <span class="tool-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 017.5-2"/></svg></span>
+          <h3>Remove PDF Password</h3>
+        </div>
+        <p class="desc">Save a copy of your password-protected PDF (Aadhaar, bank statement, e-PAN, Form 16) that opens without a password, so portals accept it. You need to know the password.</p>
+        <label class="mini-drop" id="ulDrop">Drop or choose a PDF<input type="file" id="ulFile" accept="application/pdf"></label>
+        <div class="controls" style="margin-top:12px">
+          <div class="field" style="flex:1 1 220px">
+            <label for="ulPass">PDF password</label>
+            <input type="password" id="ulPass" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the password you open it with">
+          </div>
+          <label class="ai-opt" style="align-self:flex-end"><input type="checkbox" id="ulShow"><span>Show</span></label>
+        </div>
+        <div class="act-row" style="margin-top:12px"><button class="btn primary" id="ulMake" disabled>Remove password</button></div>
+        <div class="tool-out" id="ulOut" aria-live="polite"></div>
+        <details class="ul-hints">
+          <summary>Common passwords for Indian documents</summary>
+          <ul>
+            <li><b>e-Aadhaar:</b> first 4 letters of your name in CAPITALS + year of birth, e.g. <code>RAHU1995</code></li>
+            <li><b>e-PAN:</b> date of birth as DDMMYYYY, e.g. <code>15081995</code></li>
+            <li><b>ITR-V / income tax acknowledgement:</b> PAN in small letters + date of birth DDMMYYYY</li>
+            <li><b>Bank statements, Form 16, salary slips:</b> set by the issuer — usually given in the email that came with the PDF</li>
+          </ul>
+          <p>The password and the file stay on your device. Use this only for documents that are yours.</p>
+        </details>
       </div>
 
       <!-- rotate -->
@@ -547,6 +577,7 @@
 <script src="js/pdf-tools.js"></script>
 <script src="js/pdf-tools-advanced.js"></script>
 <script src="js/redact-tool.js"></script>
+<script src="js/pdf-unlock.js"></script>
 <script>
 initThemeToggle();
 initPwaInstall();
@@ -562,6 +593,7 @@ initWatermarkPdfTool();
 initCropPdfMarginsTool();
 initSignPdfTool();
 initRedactTool();
+initPdfUnlockTool();
 </script>
 <script src="js/search.js"></script>
 <script src="js/sticky-header.js"></script>

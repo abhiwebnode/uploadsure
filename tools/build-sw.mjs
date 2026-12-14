@@ -41,6 +41,7 @@ const files = [
   ...list("assets/logo", () => true),
   ...list("vendor", (n) => n.endsWith(".js")),
   ...list("vendor/pdfjs", (n) => n.endsWith(".js")),
+  ...list("vendor/qpdf", (n) => n.endsWith(".js") || n.endsWith(".wasm")),
 ].filter((f) => fs.existsSync(path.join(ROOT, f))).sort();
 
 const hash = crypto.createHash("sha256");

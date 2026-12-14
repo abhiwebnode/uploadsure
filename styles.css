@@ -1814,3 +1814,11 @@ header.scrolled {
 .rs-opt { font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--text-muted); }
 .rs-summary { display: block; margin: -8px 0 14px; font-family: var(--font-mono); font-size: 12.5px; }
 .i2p-kb { width: 150px; }
+
+/* Remove PDF password */
+#t-unlock input[type=password], #t-unlock input#ulPass { width: 100%; padding: 10px 12px; border: 1.5px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); font: inherit; }
+#t-unlock input#ulPass:focus { border-color: var(--ink); box-shadow: 0 0 0 4px var(--ink-soft); outline: none; }
+.ul-hints { margin-top: 14px; font-size: 13px; color: var(--text-muted); }
+.ul-hints summary { cursor: pointer; font-weight: 700; color: var(--text); }
+.ul-hints ul { margin: 8px 0; padding-left: 18px; display: grid; gap: 4px; }
+.ul-hints p { margin: 6px 0 0; }
