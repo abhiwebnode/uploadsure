@@ -48,6 +48,7 @@
       label: "AI",
       items: [
         { href: "ai-tools.html#t-doc-scan",    icon: icon('<path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3"/><path d="M8 9h8M8 12h8M8 15h5"/>'),                                     title: "Document Scanner",   desc: "Phone photo → scanned PDF under a KB limit" },
+        { href: "image-to-text.html",          icon: icon('<path d="M4 7V4h16v3M9 20h6M12 4v16"/>'),                                                                                title: "Image to Text (OCR)", desc: "Copy text from photos & PDFs · English, Hindi" },
         { href: "ai-tools.html#t-photo-check", icon: icon('<rect x="3" y="2" width="18" height="20" rx="2"/><circle cx="12" cy="9" r="3"/><path d="M6 20c0-3 2.7-5 6-5s6 2 6 5"/>'), title: "Photo Rejection Checker", desc: "Will your photo be rejected? Find out first" },
         { href: "ai-tools.html#t-sig-clean",   icon: icon('<path d="M3 17c3-1 4-8 7-8s1 7 4 7 3-4 4-4 2 2 3 2"/><path d="M3 21h18"/>'),                                    title: "Signature Cleaner",  desc: "Phone photo → clean signature on white" },
         { href: "ai-tools.html#t-ai-bg",      icon: icon('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>'),                                      title: "Background Remover", desc: "Neural removal — hair, people, objects" },

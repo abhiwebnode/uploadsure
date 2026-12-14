@@ -1822,3 +1822,11 @@ header.scrolled {
 .ul-hints summary { cursor: pointer; font-weight: 700; color: var(--text); }
 .ul-hints ul { margin: 8px 0; padding-left: 18px; display: grid; gap: 4px; }
 .ul-hints p { margin: 6px 0 0; }
+
+/* Image to text (OCR) */
+.ocr-text { width: 100%; min-height: 260px; padding: 12px; border: 1.5px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); font: 15px/1.55 var(--font-body), "Noto Sans Devanagari", "Nirmala UI", "Mangal", sans-serif; resize: vertical; margin-bottom: 12px; }
+.ocr-text:focus { border-color: var(--ink); box-shadow: 0 0 0 4px var(--ink-soft); outline: none; }
+.ocr-bar { height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+.ocr-bar[hidden] { display: none; }
+.ocr-bar span { display: block; height: 100%; width: 2%; background: var(--ink); transition: width .3s ease; }
+#ocrResult:not([hidden]) + .ocr-empty { display: none; }

@@ -1,0 +1,9 @@
+tesseract.min.js, worker.min.js: tesseract.js 7.0.0 (Apache License 2.0)
+  https://github.com/naptha/tesseract.js
+core/*.wasm.js: tesseract.js-core 7.0.0 — Tesseract OCR compiled to WebAssembly (Apache License 2.0)
+  https://github.com/naptha/tesseract.js-core  ·  https://github.com/tesseract-ocr/tesseract
+Bundled in worker.min.js: buffer, ieee754, regenerator-runtime, zlib.js (MIT / BSD-3-Clause).
+../../models/tesseract/*.traineddata.gz: tessdata_best (integer) English and Hindi models via
+  @tesseract.js-data/eng and /hin 1.0.0 (Apache License 2.0 data from tesseract-ocr/tessdata_best).
+https://www.apache.org/licenses/LICENSE-2.0
+Used by UploadSure's "Image to text" tool; everything runs in the browser.

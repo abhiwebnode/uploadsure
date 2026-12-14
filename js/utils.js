@@ -311,6 +311,7 @@ const LIBS = {
   },
   "jspdf": { src: "/vendor/jspdf.umd.min.js", ready: () => window.jspdf && window.jspdf.jsPDF },
   "html2canvas": { src: "/vendor/html2canvas.min.js", ready: () => window.html2canvas },
+  "tesseract": { src: "/vendor/tesseract/tesseract.min.js", ready: () => window.Tesseract },
 };
 const libPromises = {};
 
