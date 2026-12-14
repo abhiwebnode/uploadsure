@@ -654,7 +654,7 @@ footer .fine { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--
 .ai-redirect-card p { margin: 0; font-size: 13.5px; color: var(--text-muted); line-height: 1.5; }
 .ai-redirect-card strong { color: var(--text); }
 
-#scrollTopBtn { position: fixed; bottom: 28px; right: 22px; z-index: 80; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; border: none; cursor: pointer; display: grid; place-items: center; opacity: 0; transform: translateY(12px); transition: opacity .2s ease, transform .2s ease, background .15s ease; box-shadow: 0 4px 16px rgba(0,0,0,.22); pointer-events: none; }
+#scrollTopBtn { position: fixed; bottom: 84px; right: 22px; z-index: 80; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; border: none; cursor: pointer; display: grid; place-items: center; opacity: 0; transform: translateY(12px); transition: opacity .2s ease, transform .2s ease, background .15s ease; box-shadow: 0 4px 16px rgba(0,0,0,.22); pointer-events: none; }
 #scrollTopBtn.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
 #scrollTopBtn:hover { background: var(--ink-hover); }
 
@@ -1851,8 +1851,8 @@ html[lang="hi"] .exam-crumbs, html[lang="hi"] .spec-table th, html[lang="hi"] .p
 .ocr-bar span { display: block; height: 100%; width: 2%; background: var(--ink); transition: width .3s ease; }
 #ocrResult:not([hidden]) + .ocr-empty { display: none; }
 
-/* SUREAI — tool finder, bottom-left */
-.sureai { position: fixed; left: 20px; bottom: 20px; z-index: 85; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; font-family: var(--font-body), "Noto Sans Devanagari", "Nirmala UI", sans-serif; }
+/* SUREAI — tool finder, bottom-right (back-to-top button sits above it) */
+.sureai { position: fixed; right: 20px; bottom: 20px; z-index: 85; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; font-family: var(--font-body), "Noto Sans Devanagari", "Nirmala UI", sans-serif; }
 .sureai-fab { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 18px 0 14px; border: 0; border-radius: 100px; cursor: pointer; color: #fff; font: 700 15px/1 inherit; font-family: inherit; background: linear-gradient(135deg, var(--ink) 0%, var(--ink-hover) 100%); box-shadow: 0 10px 28px rgba(19, 74, 114, 0.28); transition: transform .2s ease, box-shadow .2s ease; }
 .sureai-fab:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(19, 74, 114, 0.34); }
 .sureai-fab:focus-visible, .sureai button:focus-visible, .sureai-tool:focus-visible, .sureai-in:focus-visible { outline: 3px solid var(--ink-soft); outline-offset: 2px; }
@@ -1887,7 +1887,8 @@ html[lang="hi"] .exam-crumbs, html[lang="hi"] .spec-table th, html[lang="hi"] .p
 [data-theme="dark"] .sureai-fab, [data-theme="dark"] .sureai-send, [data-theme="dark"] .sureai-badge, [data-theme="dark"] .sureai-msg.me { color: var(--bg); }
 @media (prefers-color-scheme: dark) { :root[data-theme="auto"] :is(.sureai-fab, .sureai-send, .sureai-badge, .sureai-msg.me) { color: var(--bg); } }
 @media (max-width: 680px) {
-  .sureai { left: 12px; bottom: 12px; }
+  .sureai { right: 12px; bottom: 12px; }
+  #scrollTopBtn { bottom: 68px; right: 12px; }
   .sureai-fab { height: 44px; padding: 0 14px 0 12px; font-size: 14px; }
   .sureai-panel { max-height: calc(100vh - 90px); }
 }

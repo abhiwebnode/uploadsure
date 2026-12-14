@@ -1,5 +1,5 @@
 /*
-  sureai.js — SureAI, the tool finder at the bottom-left of every page
+  sureai.js — SureAI, the tool finder at the bottom-right of every page
   --------------------------------------------------------------------
   The user says what they need in English, Hindi or Hinglish ("photo 50kb
   se kam karo", "pdf jodna hai", "आधार का पासवर्ड हटाना है") and SureAI

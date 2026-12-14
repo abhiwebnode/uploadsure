@@ -1,4 +1,4 @@
-// SureAI: the tool finder at the bottom-left of every page.
+// SureAI: the tool finder at the bottom-right of every page.
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { watchErrors, dismissConsent } from "./helpers.js";

@@ -346,7 +346,7 @@
     onScroll();
   }
 
-  /* SureAI tool finder (bottom-left), loaded after the page so it never slows it down */
+  /* SureAI tool finder (bottom-right), loaded after the page so it never slows it down */
   if (!document.querySelector('script[src$="sureai.js"]')) {
     const s = document.createElement("script");
     s.src = "/js/sureai.js";
