@@ -1,0 +1,7 @@
+qpdf.js / qpdf.wasm: QPDF compiled to WebAssembly by @neslinesli93/qpdf-wasm 0.3.1
+https://github.com/neslinesli93/qpdf-wasm  (ISC License, Copyright (c) 2026 Tommaso Pifferi)
+
+QPDF itself: https://github.com/qpdf/qpdf  (Apache License 2.0, Copyright (c) Jay Berkenbilt and contributors)
+https://www.apache.org/licenses/LICENSE-2.0
+
+Used by UploadSure's "Remove PDF password" tool. Runs entirely in the browser.
