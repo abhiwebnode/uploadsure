@@ -101,6 +101,7 @@
     </div>`;
   }).join("");
 
+  const isHindi = window.UploadSureLang ? UploadSureLang.get() === "hi" : document.documentElement.lang === "hi";
   el.innerHTML = `
 <header>
   <div class="wrap bar">
@@ -134,6 +135,11 @@
         <div class="search-results" id="searchResults" role="listbox" aria-live="polite"></div>
       </div>
 
+      <button class="lang-toggle" id="langBtn" type="button" role="switch" translate="no"
+        aria-checked="${isHindi}" aria-label="${isHindi ? "Switch to English" : "हिन्दी में देखें"}"
+        title="${isHindi ? "Switch to English" : "हिन्दी में देखें"}">
+        <span class="lt-opt${isHindi ? "" : " on"}" lang="en">EN</span><span class="lt-opt${isHindi ? " on" : ""}" lang="hi">हि</span>
+      </button>
       <button class="toggle" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode"></button>
     </nav>
   </div>
@@ -141,6 +147,11 @@
   <!-- Mobile dropdown overlay backdrop -->
   <div class="nav-backdrop" id="navBackdrop"></div>
 </header>`;
+
+  /* ── Language toggle (js/i18n.js does the switching) ── */
+  el.querySelector("#langBtn").addEventListener("click", () => {
+    if (window.UploadSureLang) UploadSureLang.set(isHindi ? "en" : "hi");
+  });
 
   /* ── Active nav detection ── */
   const currentPage = (location.pathname.split("/").pop() || "index.html").toLowerCase();

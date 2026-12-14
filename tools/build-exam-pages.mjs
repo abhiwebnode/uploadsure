@@ -147,6 +147,7 @@ const head = ({ title, desc, url, schema, lang = "en", pair = [url, null] }) => 
 <script type="application/ld+json">
 ${JSON.stringify(schema, null, 1)}
 </script>
+<script src="js/i18n.js"></script>
 </head>
 <body>
 <div id="site-header"></div>

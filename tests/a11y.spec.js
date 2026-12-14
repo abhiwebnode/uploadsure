@@ -35,3 +35,18 @@ for (const url of ["/index.html", "/pdf-tools.html", "/image-tools.html"]) {
     expect(report, report.join("\n")).toEqual([]);
   });
 }
+
+// Tool pages translated on the device: Hindi text must keep contrast and labels.
+for (const url of ["/pdf-tools.html", "/image-tools.html", "/ai-tools.html", "/fix-rejection.html"]) {
+  test(`a11y (Hindi mode): ${url}`, async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("uploadsure-lang", "hi"));
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(url);
+    await page.waitForLoadState("load");
+    await expect(page.locator("html")).toHaveAttribute("lang", "hi");
+    const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
+    const report = results.violations.filter((v) => ["critical", "serious"].includes(v.impact))
+      .map((v) => `${v.impact} ${v.id}: ${v.help} e.g. ${v.nodes[0].target.join(" ")} :: ${(v.nodes[0].any[0] || {}).message || ""}`);
+    expect(report, report.join("\n")).toEqual([]);
+  });
+}

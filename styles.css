@@ -181,6 +181,16 @@ nav.site-nav { margin-left: auto; display: flex; align-items: center; gap: 8px; 
 .toggle:hover { background: var(--frame-hover-bg); transform: rotate(15deg); }
 .toggle svg { width: 18px; height: 18px; }
 
+/* Language toggle: EN | हि */
+.lang-toggle { display: inline-flex; align-items: center; height: 40px; padding: 3px; border-radius: 100px; border: 1px solid var(--frame-border); background: transparent; cursor: pointer; flex: 0 0 auto; font: 700 13px/1 var(--font-body), "Noto Sans Devanagari", "Nirmala UI", sans-serif; }
+.lang-toggle .lt-opt { display: grid; place-items: center; min-width: 32px; height: 32px; padding: 0 8px; border-radius: 100px; color: var(--frame-text); transition: background .2s ease, color .2s ease; }
+.lang-toggle .lt-opt[lang="hi"] { font-size: 15px; }
+.lang-toggle .lt-opt.on { background: var(--ink); color: #fff; }
+[data-theme="dark"] .lang-toggle .lt-opt.on { color: var(--bg); } /* light blue pill in dark mode: dark text keeps contrast */
+@media (prefers-color-scheme: dark) { :root[data-theme="auto"] .lang-toggle .lt-opt.on { color: var(--bg); } }
+.lang-toggle:hover .lt-opt:not(.on) { background: var(--frame-hover-bg); }
+.lang-toggle:focus-visible { outline: 3px solid var(--ink-soft); outline-offset: 2px; }
+
 /* DROPDOWNS */
 .nav-group { position: relative; display: flex; align-items: center; }
 .nav-cat {
@@ -260,7 +270,8 @@ nav.site-nav { margin-left: auto; display: flex; align-items: center; gap: 8px; 
   /* Row 1: Search Icon */
   .search-bar { order: 2; margin-right: 8px; }
   
-  /* Row 1: Theme Toggle */
+  /* Row 1: Language switch, then theme toggle */
+  .lang-toggle { order: 3; margin-right: 8px; }
   .toggle { order: 3; margin: 0; }
   
   /* Make sure the search input expands nicely without overflowing */
