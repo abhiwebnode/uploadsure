@@ -67,7 +67,8 @@ test("Hindi home pairs with the English home and links to working Hindi pages", 
   const errors = watchErrors(page);
   await page.goto("/index.html");
   await dismissConsent(page);
-  await page.click(".lang-switch");
+  await expect(page.locator(".lang-switch")).toHaveCount(0); // the header toggle does this now
+  await page.click("#langBtn");
   await expect(page).toHaveURL(/\/hindi\.html$/);
   await expect(page.locator("h1")).toContainText("फोटो और PDF का साइज बदलें");
   await expect(page.locator("#exams .exam-card")).toHaveCount(10);
