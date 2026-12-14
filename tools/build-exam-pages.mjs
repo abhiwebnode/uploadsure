@@ -40,7 +40,10 @@ const exams = data.exams.map((e) => {
   const year = (e.name.match(/20\d\d/) || [])[0] || DEFAULT_YEAR;
   const hasPhoto = Object.keys(docs).some((k) => PHOTO_KEYS.has(k));
   const kind = hasPhoto ? "Photo & Signature" : "Signature";
-  return { ...e, docs, year, kind, file: `${e.slug}.html`,
+  // What people type: "ibps po photo and signature size", "upsc photo size".
+  const plainName = e.name.replace(/\s*20\d\d\b/, "");
+  const seoName = e.seoName || plainName.replace(/\s*\(.*\)$/, "");
+  return { ...e, docs, year, kind, plainName, seoName, file: `${e.slug}.html`,
     fileBase: e.slug.replace(/-(photo-signature|signature|photo)$/, "").replace(/-/g, "_") };
 });
 
@@ -140,14 +143,14 @@ function examPage(e) {
   const url = `${SITE}/${e.file}`;
   const docs = Object.entries(e.docs);
   const toolDocs = docs.filter(([, d]) => d.width);
-  const sig = e.docs.signature;
   const ph = e.docs.photo;
-  const title = `${e.name} ${e.kind} Size ${e.year} — Resize Online Free | UploadSure`;
-  const desc = [
-    ph && `photo ${ph.minKB}–${ph.maxKB} KB`,
-    sig && `signature ${sig.minKB}–${sig.maxKB} KB`,
-  ].filter(Boolean).join(", ");
-  const description = `${e.name} ${e.year}: ${desc}, JPG. Resize to the exact size in one click. Free, works on mobile, files never leave your device.`;
+  const kindWords = e.kind.replace("&", "and");
+  const fixedPx = (d) => d.mode === "exact" || d.mode === "preferred";
+  const main = toolDocs[0][1];
+  const mainSpec = `${fixedPx(main) ? `${main.width}×${main.height}, ` : ""}${main.minKB}–${main.maxKB} KB`;
+  const title = `${e.seoName} ${kindWords} Size ${e.year}: ${mainSpec} – Resizer`;
+  const docLine = ([, d]) => `${d.label.replace(/\s*\(.*\)$/, "")} ${fixedPx(d) ? `${d.width}×${d.height} px, ` : ""}${d.minKB}–${d.maxKB} KB`;
+  const description = `${e.seoName} ${kindWords.toLowerCase()} size ${e.year}: ${toolDocs.slice(0, 3).map(docLine).join("; ")}, JPG. Resize yours to the exact size free; works offline, files never leave your phone.`;
   const faq = faqFor(e);
 
   const schema = {
@@ -177,7 +180,7 @@ function examPage(e) {
     <div class="sec-head">
       <span class="sec-num">${esc(e.category)}</span>
       <div>
-        <h1>${esc(e.name)} ${e.kind} Resizer ${e.year}</h1>
+        <h1>${esc(e.plainName)} ${esc(kindWords)} Size ${e.year} &amp; Resizer</h1>
         <p>Upload any photo. Get a file at the exact size and KB the ${esc(e.name)} portal accepts.</p>
       </div>
     </div>

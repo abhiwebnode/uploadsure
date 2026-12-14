@@ -47,7 +47,8 @@
           "notes": "Same signature rule as CGL."
         }
       },
-      "confidence": "high"
+      "confidence": "high",
+      "seoName": "SSC CHSL / MTS"
     },
     {
       "slug": "dsssb-photo-signature",
@@ -142,7 +143,8 @@
           "notes": "Only if Aadhaar auth not done."
         }
       },
-      "confidence": "high"
+      "confidence": "high",
+      "seoName": "UPSC (IAS)"
     },
     {
       "slug": "upsc-nda-cds-photo-signature",
@@ -175,7 +177,8 @@
           "notes": "Three signatures, same as CSE."
         }
       },
-      "confidence": "high"
+      "confidence": "high",
+      "seoName": "UPSC NDA / CDS"
     },
     {
       "slug": "tnpsc-photo-signature",
@@ -206,7 +209,8 @@
           "notes": "Sign inside a 6×2 cm box on white paper, blue or black ink, scanned at 200 DPI."
         }
       },
-      "confidence": "verify"
+      "confidence": "verify",
+      "seoName": "TNPSC"
     },
     {
       "slug": "appsc-photo-signature",
@@ -237,7 +241,8 @@
           "notes": "3.5×1.5 cm at 200 DPI, under 30 KB."
         }
       },
-      "confidence": "verify"
+      "confidence": "verify",
+      "seoName": "APPSC"
     },
     {
       "slug": "ibps-po-photo-signature",
@@ -303,7 +308,8 @@
       "category": "Banking",
       "portal": "ibps.in",
       "sameAs": "ibps-po-photo-signature",
-      "confidence": "high"
+      "confidence": "high",
+      "seoName": "IBPS RRB"
     },
     {
       "slug": "sbi-po-photo-signature",
@@ -382,7 +388,8 @@
         }
       },
       "confidence": "high",
-      "pageNote": "Live photo capture since 2026 CENs. 30-49 KB signature is a strong SEO hook - most generic compressors fail it."
+      "pageNote": "Live photo capture since 2026 CENs. 30-49 KB signature is a strong SEO hook - most generic compressors fail it.",
+      "seoName": "RRB NTPC"
     },
     {
       "slug": "neet-ug-photo-signature",
@@ -576,7 +583,8 @@
         }
       },
       "confidence": "high",
-      "pageNote": "630x810 confirmed on Indian embassy pages. Pixel-exact validator - your exact-px resizer is a real edge here."
+      "pageNote": "630x810 confirmed on Indian embassy pages. Pixel-exact validator - your exact-px resizer is a real edge here.",
+      "seoName": "Indian Passport"
     },
     {
       "slug": "pan-card-nsdl-photo-signature",
@@ -608,7 +616,8 @@
         }
       },
       "confidence": "verify",
-      "pageNote": "Official tin.nsdl.com page says max 20 KB photo / 10 KB sign. Many blogs claim 50 KB or 10-200 KB. Using the official (strictest) numbers - safe either way."
+      "pageNote": "Official tin.nsdl.com page says max 20 KB photo / 10 KB sign. Many blogs claim 50 KB or 10-200 KB. Using the official (strictest) numbers - safe either way.",
+      "seoName": "PAN Card (NSDL)"
     },
     {
       "slug": "pan-card-uti-photo-signature",
@@ -637,7 +646,8 @@
         }
       },
       "confidence": "verify",
-      "pageNote": "Only aggregator sources found. Check utiitsl.com before publishing."
+      "pageNote": "Only aggregator sources found. Check utiitsl.com before publishing.",
+      "seoName": "PAN Card (UTI)"
     },
     {
       "slug": "india-post-gds-photo-signature",
