@@ -27,6 +27,8 @@
         { href: "application-pack.html?portal=kyc",      icon: icon('<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'),                                      title: "Bank KYC",       desc: "Photo resize for bank verification" },
         { href: "photo-with-name-and-date.html", icon: icon('<rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="8" r="3"/><path d="M7 16h10M9 19h6"/>'), title: "Photo with Name & Date", desc: "UPSC / TNPSC photo with name and date" },
         { href: "passport-photo-print-sheet.html", icon: icon('<rect x="3" y="3" width="18" height="18" rx="2"/><rect x="6" y="6" width="5" height="6"/><rect x="13" y="6" width="5" height="6"/><rect x="6" y="14" width="5" height="4"/><rect x="13" y="14" width="5" height="4"/>'), title: "Passport Photo Print Sheet", desc: "8 on 4×6 or 30 on A4, true size" },
+        { href: "signature-maker.html", icon: icon('<path d="M3 17c3-1 4-8 7-8s1 7 4 7 3-4 4-4 2 2 3 2"/><path d="M14 4l4 4"/>'), title: "Signature Maker", desc: "Draw or type, exam size & KB" },
+        { href: "photo-signature-joiner.html", icon: icon('<rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="8" r="3"/><path d="M8 17c1.5-1 2.5-2 4-2s2.5 1 4 2"/>'), title: "Photo + Signature in One", desc: "Signature below the photo, one JPG" },
         { href: "exam-photo-size.html", icon: icon('<path d="M5 12h14M12 5l7 7-7 7"/>'), title: "All Exams →", desc: "Photo & signature size for every exam" },
       ],
     },
@@ -41,6 +43,8 @@
         { href: "image-tools.html#t-device",        icon: icon('<rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>'),     title: "Screenshot Studio", desc: "Device frames & gradient backgrounds" },
         { href: "image-tools.html#t-og",            icon: icon('<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 10h20"/>'),                            title: "OG Image",          desc: "Social preview cards 1200×630" },
         { href: "image-tools.html#t-favicon",       icon: icon('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/>'),               title: "Favicon",           desc: "ICO + PNG for any website" },
+        { href: "heic-to-jpg.html",                 icon: icon('<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 12h4M12 10v4"/>'),                                       title: "HEIC to JPG",       desc: "iPhone photos to JPG, batch" },
+        { href: "change-photo-dpi.html",            icon: icon('<path d="M4 4h16v16H4z"/><path d="M9 9h6v6H9z"/>'),                                                       title: "Change DPI",        desc: "200 / 300 DPI, photo unchanged" },
         { href: "image-tools.html",                 icon: icon('<path d="M5 12h14M12 5l7 7-7 7"/>'),                                                                 title: "All Image Tools →", desc: "19 tools in total" },
       ],
     },
@@ -71,6 +75,7 @@
         { href: "pdf-tools.html#t-watermark-pdf", icon: icon('<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>'),                                                                                                                                                  title: "Watermark PDF", desc: "Stamp text across every page" },
         { href: "pdf-tools.html#t-redact",       icon: icon('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M6 10h8M6 15h12"/>'), title: "Hide details", desc: "Black out Aadhaar, phone, address" },
         { href: "pdf-tools.html#t-unlock",       icon: icon('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 017.5-2"/>'), title: "Remove password", desc: "Unlock Aadhaar, bank statement PDFs" },
+        { href: "id-card-print.html",            icon: icon('<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.5"/><path d="M14 10h5M14 14h4"/>'), title: "Aadhaar / PAN Print", desc: "A4 or PVC card size from the PDF" },
       ],
     },
   };
@@ -95,7 +100,7 @@
           <path d="M6 9l6 6 6-6"/>
         </svg>
       </a>
-      <div class="nav-panel" role="menu" aria-hidden="true">
+      <div class="nav-panel${menu.items.length > 10 ? " two-col" : ""}" role="menu" aria-hidden="true">
         ${items}
       </div>
     </div>`;

@@ -132,7 +132,8 @@
   /* ---------- minimal JPEG → PDF writer ---------- */
   const A4 = { w: 595.28, h: 841.89 };
 
-  /** pages: [{ jpeg: Blob, width, height }]. pageSize "a4" or "fit". */
+  /** pages: [{ jpeg: Blob, width, height }]. pageSize "a4", "fit", or
+      { w, h } in points for an exact page the image fills. */
   async function buildPdf(pages, pageSize) {
     const enc = new TextEncoder();
     const chunks = [];
@@ -155,7 +156,10 @@
       const p = pages[i];
       const bytes = new Uint8Array(await p.jpeg.arrayBuffer());
       let pw, ph, dw, dh, dx, dy;
-      if (pageSize === "a4") {
+      if (pageSize && typeof pageSize === "object") {
+        // Exact page size in points (e.g. an ID card, 85.6 × 54 mm); image fills it.
+        pw = pageSize.w; ph = pageSize.h; dw = pw; dh = ph; dx = 0; dy = 0;
+      } else if (pageSize === "a4") {
         const landscape = p.width > p.height;
         pw = landscape ? A4.h : A4.w; ph = landscape ? A4.w : A4.h;
         const margin = 18;
@@ -893,6 +897,7 @@
     warpQuad,
     enhanceScan,
     buildPdf,
+    CornerEditor,
     pdfFromCanvases,
     encodeInBand,
     initDocScannerTool,

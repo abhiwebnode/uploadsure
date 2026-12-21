@@ -34,9 +34,12 @@ function detectImageMimeType(file) {
   return "image/png"; // safest lossless fallback for a format we can't re-encode natively
 }
 
-/** Reads a File into an <img>, resolved once it's decoded and ready to draw. */
+/** Reads a File into an <img>, resolved once it's decoded and ready to draw.
+    iPhone HEIC/HEIF photos work too: browsers that can't show HEIC (Chrome,
+    Firefox, Edge) get it decoded on the device by the HEIC library, which is
+    only downloaded the first time someone opens such a file. */
 function loadImageFromFile(file) {
-  return new Promise((resolve, reject) => {
+  const plain = () => new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => {
       const image = new Image();
@@ -47,6 +50,44 @@ function loadImageFromFile(file) {
     reader.onerror = reject;
     reader.readAsDataURL(file);
   });
+  return plain().catch(async (err) => {
+    if (!(await isHeicFile(file))) throw err;
+    const jpeg = await heicToJpeg(file);
+    return blobToImage(jpeg);
+  });
+}
+
+/** Decodes an image Blob into an <img>. */
+function blobToImage(blob) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(blob);
+    const image = new Image();
+    image.onload = () => { URL.revokeObjectURL(url); resolve(image); };
+    image.onerror = (e) => { URL.revokeObjectURL(url); reject(e); };
+    image.src = url;
+  });
+}
+
+/** True for HEIC/HEIF files, by type, name or the bytes themselves
+    ("ftyp" box with a HEIF brand), since some phones send no type. */
+async function isHeicFile(file) {
+  if (/image\/hei[cf]/i.test(file.type || "") || /\.(heic|heif)$/i.test(file.name || "")) return true;
+  try {
+    const head = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+    const box = String.fromCharCode(...head.slice(4, 12));
+    return /^ftyp(heic|heix|hevc|hevx|heim|heis|hevm|hevs|mif1|msf1)/.test(box);
+  } catch (e) { return false; }
+}
+
+/** HEIC/HEIF → JPEG Blob, decoded on the device. */
+async function heicToJpeg(file, quality = 0.95) {
+  if (typeof showToast === "function") showToast("Converting iPhone photo (HEIC)…");
+  await loadLib("heic");
+  try {
+    return await window.HeicTo({ blob: file, type: "image/jpeg", quality });
+  } catch (e) {
+    throw new Error("This HEIC photo could not be read. Try exporting it as JPG from your phone.");
+  }
 }
 
 /** Reads a File as raw bytes (used for PDF files, not images). */
@@ -312,6 +353,7 @@ const LIBS = {
   "jspdf": { src: "/vendor/jspdf.umd.min.js", ready: () => window.jspdf && window.jspdf.jsPDF },
   "html2canvas": { src: "/vendor/html2canvas.min.js", ready: () => window.html2canvas },
   "tesseract": { src: "/vendor/tesseract/tesseract.min.js", ready: () => window.Tesseract },
+  "heic": { src: "/vendor/heic/heic-to.js", ready: () => typeof window.HeicTo === "function" }, // window.HeicTo is heicTo()
 };
 const libPromises = {};
 
@@ -467,6 +509,58 @@ async function padJpegToSize(blob, targetBytes) {
   return new Blob([src.slice(0, at), ...segments, src.slice(at)], { type: "image/jpeg" });
 }
 
+/* JPEG at the canvas's exact pixel size inside [minKB, maxKB]: quality is
+   lowered until it is under max (counted as 1000-byte KB, which passes
+   portals that count either way), and the file is padded with JPEG comment
+   bytes if it is under min (pixels untouched). Same approach as the exam
+   pages. Needs worker-client.js. */
+async function encodeJpegInBand(canvas, minKB, maxKB) {
+  const KB = 1024;
+  const bitmap = await createImageBitmap(canvas);
+  const capKB = maxKB * 0.95;
+  let { blob } = await workerCompressFixedDimensions(bitmap, "image/jpeg", capKB);
+  if (minKB && blob.size < minKB * KB * 1.03) {
+    const target = Math.min(((minKB + maxKB) / 2) * KB, capKB * KB);
+    blob = await padJpegToSize(blob, Math.max(target, minKB * KB * 1.05));
+  }
+  return blob;
+}
+
+/* Smallest box around everything that isn't (near) white or transparent,
+   or null if the canvas is blank. Used to trim signatures. */
+function inkBounds(canvas, threshold = 235) {
+  const { width: w, height: h } = canvas;
+  const d = canvas.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, w, h).data;
+  let minX = w, minY = h, maxX = -1, maxY = -1;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4;
+      if (d[i + 3] < 40) continue;
+      if (d[i] > threshold && d[i + 1] > threshold && d[i + 2] > threshold) continue;
+      if (x < minX) minX = x; if (x > maxX) maxX = x;
+      if (y < minY) minY = y; if (y > maxY) maxY = y;
+    }
+  }
+  return maxX < 0 ? null : { x: minX, y: minY, w: maxX - minX + 1, h: maxY - minY + 1 };
+}
+
+/* Draws `src` (or the part `box` of it) centred inside a width × height
+   white canvas with `pad` share of margin, never cropping. */
+function containOnWhite(src, width, height, box, pad = 0.08) {
+  const b = box || { x: 0, y: 0, w: src.width, h: src.height };
+  const c = document.createElement("canvas");
+  c.width = width; c.height = height;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, width, height);
+  const k = Math.min((width * (1 - 2 * pad)) / b.w, (height * (1 - 2 * pad)) / b.h);
+  const dw = b.w * k, dh = b.h * k;
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(src, b.x, b.y, b.w, b.h, (width - dw) / 2, (height - dh) / 2, dw, dh);
+  return c;
+}
+
 /* Records the print resolution (DPI) in the file, so 413×531 px at 300 DPI
    opens/prints as 3.5×4.5 cm. JPEG: JFIF APP0 density (added if missing).
    PNG: pHYs chunk (pixels per metre). Other formats are returned as is.
@@ -476,8 +570,9 @@ async function setImageDpi(blob, dpi) {
   const src = new Uint8Array(await blob.arrayBuffer());
   if (src[0] === 0xff && src[1] === 0xd8) {
     const isJfif = src[2] === 0xff && src[3] === 0xe0 && String.fromCharCode(...src.slice(6, 11)) === "JFIF\0";
+    const out = src.slice();
+    patchExifDpi(out, dpi); // phone photos also carry a resolution (usually 72) in EXIF
     if (isJfif) {
-      const out = src.slice();
       out[13] = 1; // units: dots per inch
       out[14] = dpi >> 8; out[15] = dpi & 0xff;
       out[16] = dpi >> 8; out[17] = dpi & 0xff;
@@ -485,7 +580,7 @@ async function setImageDpi(blob, dpi) {
     }
     const app0 = new Uint8Array([0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46, 0x49, 0x46, 0x00, 0x01, 0x01, 0x01,
       dpi >> 8, dpi & 0xff, dpi >> 8, dpi & 0xff, 0x00, 0x00]);
-    return new Blob([src.slice(0, 2), app0, src.slice(2)], { type: "image/jpeg" });
+    return new Blob([out.slice(0, 2), app0, out.slice(2)], { type: "image/jpeg" });
   }
   const PNG_SIG = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
   if (PNG_SIG.every((b, i) => src[i] === b)) {
@@ -509,4 +604,87 @@ async function setImageDpi(blob, dpi) {
     return new Blob(parts, { type: "image/png" });
   }
   return blob;
+}
+
+/* Finds the EXIF block (APP1 "Exif") of a JPEG and returns the TIFF header
+   offset, byte order and IFD0 entries, or null. */
+function exifIfd0(bytes) {
+  let i = 2;
+  while (i + 4 < bytes.length && bytes[i] === 0xff) {
+    const marker = bytes[i + 1];
+    if (marker === 0xda || marker === 0xd9) break;          // image data starts
+    const len = (bytes[i + 2] << 8) | bytes[i + 3];
+    if (marker === 0xe1 && String.fromCharCode(...bytes.slice(i + 4, i + 10)) === "Exif\0\0") {
+      const tiff = i + 10, end = i + 2 + len;
+      const le = bytes[tiff] === 0x49;                        // "II" little endian
+      const dv = new DataView(bytes.buffer, bytes.byteOffset);
+      const u16 = (o) => dv.getUint16(o, le), u32 = (o) => dv.getUint32(o, le);
+      const ifd = tiff + u32(tiff + 4);
+      if (ifd + 2 > end) return null;
+      const entries = [];
+      for (let k = 0, n = u16(ifd); k < n; k++) {
+        const e = ifd + 2 + k * 12;
+        if (e + 12 > end) break;
+        entries.push({ tag: u16(e), type: u16(e + 2), at: e, valueAt: e + 8 });
+      }
+      return { tiff, le, dv, u16, u32, entries };
+    }
+    i += 2 + len;
+  }
+  return null;
+}
+
+/** Overwrites XResolution / YResolution / ResolutionUnit in a JPEG's EXIF
+    in place, if they are there. Nothing is added or moved. */
+function patchExifDpi(bytes, dpi) {
+  const x = exifIfd0(bytes);
+  if (!x) return;
+  for (const e of x.entries) {
+    if ((e.tag === 0x011a || e.tag === 0x011b) && e.type === 5) {   // RATIONAL
+      const at = x.tiff + x.u32(e.valueAt);
+      if (at + 8 > bytes.length) continue;
+      x.dv.setUint32(at, dpi, x.le);
+      x.dv.setUint32(at + 4, 1, x.le);
+    } else if (e.tag === 0x0128 && e.type === 3) {                  // SHORT: 2 = inches
+      x.dv.setUint16(e.valueAt, 2, x.le);
+    }
+  }
+}
+
+/** Reads the DPI recorded in a JPEG (JFIF, else EXIF) or PNG (pHYs).
+    Returns { dpi, source } or { dpi: null } when none is recorded. */
+async function readImageDpi(blob) {
+  const b = new Uint8Array(await blob.arrayBuffer());
+  if (b[0] === 0xff && b[1] === 0xd8) {
+    if (b[2] === 0xff && b[3] === 0xe0 && String.fromCharCode(...b.slice(6, 11)) === "JFIF\0") {
+      const unit = b[13], xd = (b[14] << 8) | b[15];
+      if (unit === 1 && xd) return { dpi: xd, source: "JFIF" };
+      if (unit === 2 && xd) return { dpi: Math.round(xd * 2.54), source: "JFIF" };
+    }
+    const x = exifIfd0(b);
+    if (x) {
+      let res = null, unit = 2;
+      for (const e of x.entries) {
+        if (e.tag === 0x011a && e.type === 5) {
+          const at = x.tiff + x.u32(e.valueAt);
+          const den = x.u32(at + 4);
+          if (den) res = x.u32(at) / den;
+        } else if (e.tag === 0x0128 && e.type === 3) unit = x.u16(e.valueAt);
+      }
+      if (res) return { dpi: Math.round(unit === 3 ? res * 2.54 : res), source: "EXIF" };
+    }
+    return { dpi: null };
+  }
+  if (b[0] === 0x89 && b[1] === 0x50) {
+    const dv = new DataView(b.buffer, b.byteOffset);
+    let pos = 8;
+    while (pos + 8 <= b.length) {
+      const len = dv.getUint32(pos);
+      const type = String.fromCharCode(...b.slice(pos + 4, pos + 8));
+      if (type === "pHYs" && b[pos + 16] === 1) return { dpi: Math.round(dv.getUint32(pos + 8) * 0.0254), source: "pHYs" };
+      if (type === "IDAT") break;
+      pos += 12 + len;
+    }
+  }
+  return { dpi: null };
 }

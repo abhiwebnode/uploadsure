@@ -56,6 +56,11 @@ const SEARCH_INDEX = [
   { title: "Fix from error message",    page: "fix-rejection.html",         category: "Portal", keywords: "rejection error message fix file size kb limit exceeds dimensions pixels portal rejected" },
   { title: "Photo with name and date",  page: "photo-with-name-and-date.html", category: "Portal", keywords: "photo with name and date upsc tnpsc appsc name date below photo editor print name on photo date of photograph" },
   { title: "Image to text (OCR) — English & Hindi", page: "image-to-text.html", category: "AI", keywords: "ocr image to text photo to text copy text from image scanned pdf to text hindi ocr devanagari english extract text picture to text offline aadhaar text" },
+  { title: "HEIC to JPG (iPhone photos)", page: "heic-to-jpg.html", category: "Image", keywords: "heic to jpg heif iphone photo convert apple ipad jpeg batch heic converter offline open heic windows" },
+  { title: "Change photo DPI (200 / 300)", page: "change-photo-dpi.html", category: "Image", keywords: "change dpi 300 dpi 200 dpi 72 dpi ppi resolution photo dpi converter print size without changing photo metadata" },
+  { title: "Signature maker (draw or type)", page: "signature-maker.html", category: "Portal", keywords: "signature maker draw signature online type signature create make signature jpg exam size kb ssc ibps neet digital signature hindi signature generator" },
+  { title: "Photo + signature in one image", page: "photo-signature-joiner.html", category: "Portal", keywords: "photo and signature in one image join combine merge signature below photo single jpg recruitment form photo with signature" },
+  { title: "Aadhaar / PAN / Voter ID print", page: "id-card-print.html", category: "PDF", keywords: "aadhaar print pan card print voter id print e-aadhaar pdf a4 front back pvc card size 85.6 x 54 mm crop aadhaar card cut e-pan epic print aadhaar both sides one page" },
   { title: "Passport photo print sheet", page: "passport-photo-print-sheet.html", category: "Image", keywords: "passport size photo print sheet 4x6 a4 8 photos 30 photos print at home photo shop 3.5x4.5 cm 2x2 inch stamp size multiple copies layout" },
 
   /* ── APPLICATION PACK — PORTALS ───────────────────────────── */

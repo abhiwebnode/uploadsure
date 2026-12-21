@@ -30,11 +30,16 @@
     kb: "kb kbs mb केबी एमबी",
     size: "size sizes saiz साइज आकार",
     resize: "resize resizing dimension dimensions pixel pixels px cm mm inch inches width height रिसाइज पिक्सेल चौड़ाई ऊंचाई",
-    merge: "merge combine join jod jodo jodna jodni milao mila ek जोड़ जोड़ना जोड़ें जोड़ो मिलाएं मिलाना",
+    merge: "merge combine together join jod jodo jodna jodni milao mila ek जोड़ जोड़ना जोड़ें जोड़ो मिलाएं मिलाना",
     split: "split extract separate alag nikalo nikalna अलग निकाल निकालें निकालना",
     jpg: "jpg jpeg",
-    convert: "convert conversion format change badlo badalna heic फॉर्मेट बदलें बदलना बदलो",
+    convert: "convert conversion format change badlo badalna फॉर्मेट बदलें बदलना बदलो",
     heic: "heic heif iphone",
+    dpi: "dpi ppi डीपीआई",
+    pvc: "pvc",
+    card: "card cards voter epic कार्ड वोटर",
+    draw: "draw drawing maker generator create banao banana बनाएं बनाओ बनाना",
+    below: "below under neeche niche नीचे",
     password: "password passwords unlock locked lock protected decrypt pasword passward पासवर्ड ताला लॉक",
     bg: "background backgroud bg backdrop baground बैकग्राउंड पृष्ठभूमि",
     white: "white safed सफेद",
@@ -89,7 +94,17 @@
       say: ["Set exact pixels, cm, mm or inches, with an optional KB limit.", "सही पिक्सेल, cm, mm या इंच सेट करें, साथ में KB सीमा भी।"] },
     { id: "crop", page: "image-tools.html#t-crop", en: "Crop Image", hi: "फोटो क्रॉप करें", need: [["crop"]], plus: ["photo"], not: ["pdf"],
       say: ["Drag a box over the part to keep, at the size you choose.", "जो हिस्सा रखना है उस पर बॉक्स खींचें, अपने चुने साइज में।"] },
-    { id: "convert", page: "image-tools.html#t-convert", en: "Convert Format (JPG, PNG, WebP…)", hi: "फ़ॉर्मेट बदलें (JPG, PNG, WebP…)", need: [["convert"], ["heic"], ["jpg", "to"]], plus: ["photo", "jpg"], not: ["pdf"],
+    { id: "heic2jpg", page: "heic-to-jpg.html", en: "HEIC to JPG (iPhone photos)", hi: "HEIC से JPG (iPhone फोटो)", need: [["heic"]], plus: ["jpg", "convert", "photo"],
+      say: ["Turns iPhone HEIC photos into JPG, many at once, on your phone.", "iPhone की HEIC फोटो को JPG बनाता है, एक साथ कई, आपके फ़ोन पर ही।"] },
+    { id: "dpi", page: "change-photo-dpi.html", en: "Change Photo DPI", hi: "फोटो का DPI बदलें", need: [["dpi"]], plus: ["photo", "jpg"], not: ["pdf"],
+      say: ["Sets 200 or 300 DPI without touching a single pixel of the photo.", "फोटो का एक भी पिक्सेल बदले बिना 200 या 300 DPI सेट करता है।"] },
+    { id: "signmaker", page: "signature-maker.html", en: "Signature Maker (draw or type)", hi: "सिग्नेचर मेकर (बनाएँ या टाइप करें)", need: [["sign", "draw"], ["sign", "text"]], plus: ["sign", "exam", "kb", "size"], not: ["pdf", "clean"],
+      say: ["Draw or type your signature and save a JPG at the exam's size and KB.", "सिग्नेचर बनाएँ या टाइप करें और परीक्षा के साइज और KB में JPG सेव करें।"] },
+    { id: "photosign", page: "photo-signature-joiner.html", en: "Photo + Signature in One Image", hi: "फोटो और सिग्नेचर एक इमेज में", need: [["photo", "sign", "merge"], ["photo", "sign", "below"]], plus: ["exam", "kb", "size"],
+      say: ["Puts your signature below your photo in one JPG, at the size the form asks for.", "फोटो के नीचे सिग्नेचर लगाकर एक JPG बनाता है, फ़ॉर्म के साइज में।"] },
+    { id: "idprint", page: "id-card-print.html", en: "Aadhaar / PAN / Voter ID Print", hi: "आधार / PAN / वोटर ID प्रिंट", need: [["card", "print"], ["doc", "print"], ["pvc"], ["card", "pdf"]], plus: ["doc", "card", "pdf", "print"], not: ["password", "hide", "scan", "passport"],
+      say: ["Front and back of your e-Aadhaar or e-PAN on one A4 page at real size, or cut to PVC card size.", "e-Aadhaar या e-PAN के आगे-पीछे को A4 पर असली साइज में, या PVC कार्ड साइज में।"] },
+    { id: "convert", page: "image-tools.html#t-convert", en: "Convert Format (JPG, PNG, WebP…)", hi: "फ़ॉर्मेट बदलें (JPG, PNG, WebP…)", need: [["convert"], ["jpg", "to"]], plus: ["photo", "jpg"], not: ["pdf"],
       say: ["Turns PNG, WebP or iPhone photos into the JPG most portals want.", "PNG, WebP या iPhone की फोटो को JPG बनाता है, जो ज़्यादातर पोर्टल माँगते हैं।"] },
     { id: "rotate", page: "image-tools.html#t-rotate", en: "Rotate / Flip Image", hi: "फोटो घुमाएँ / पलटें", need: [["rotate"]], plus: ["photo"], not: ["pdf"],
       say: ["Turn a sideways photo upright or flip it.", "तिरछी फोटो सीधी करें या पलटें।"] },
@@ -246,6 +261,7 @@
       if (t.id === "pdf2jpg" && img != null && has("pdf") && pos("pdf") < img) score += 12;
       if (t.id === "merge" && has("photo") && !has("pdf")) score -= 15;
       if (t.id === "pack" && q.exam) score += 5;
+      if (t.id === "signmaker" && has("draw")) score += 6;   // "signature maker for ssc" beats the exam pack
       if (t.id === "resize" && has("reduce") && !has("resize")) score -= 8; // "size kam karna" means fewer KB
       out.push({ t, score });
     }

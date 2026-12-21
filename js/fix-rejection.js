@@ -49,7 +49,7 @@
       patterns: [/only\s+jpe?g/i, /must\s+be\s+jpe?g/i, /format.*not\s+(supported|accepted|allowed)/i, /invalid\s+(file\s+)?format/i, /file\s+type.*not/i, /jpe?g\s+only/i, /png.*not\s+(accepted|supported|allowed)/i, /heic/i, /webp.*not/i],
       title: "Wrong file format",
       cause: "You uploaded a PNG, WebP, or HEIC (iPhone default) file. Most Indian government portals only accept JPG/JPEG.",
-      fix: "Convert to JPG. HEIC is especially tricky — iPhone photos are HEIC by default and portals silently reject them without a clear error.",
+      fix: "Convert to JPG. HEIC is especially tricky — iPhone photos are HEIC by default and portals silently reject them without a clear error. Use HEIC to JPG for iPhone photos.",
       tool: { href: "image-tools.html#t-convert", label: "Open Convert Format" },
       confidence: 3,
     },

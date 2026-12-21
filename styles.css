@@ -1893,3 +1893,65 @@ html[lang="hi"] .exam-crumbs, html[lang="hi"] .spec-table th, html[lang="hi"] .p
   .sureai-panel { max-height: calc(100vh - 90px); }
 }
 @media print { .sureai { display: none; } }
+
+/* ═══════════════════════════════════════════════
+   FILE LISTS — HEIC to JPG, Change DPI
+═══════════════════════════════════════════════ */
+.hc-body .pack-item[hidden] { display: none; }
+.hc-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.hc-row { display: grid; grid-template-columns: 48px 1fr auto auto; gap: 12px; align-items: center; padding: 8px 10px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 14px; }
+.hc-row.err { grid-template-columns: 1fr; color: var(--fail); }
+.hc-thumb { width: 48px; height: 48px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); background: #fff; }
+.hc-name { min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+.hc-name small, .hc-size small { display: block; font-weight: 400; color: var(--text-muted); font-size: 12px; }
+.hc-size { color: var(--text-muted); white-space: nowrap; text-align: right; }
+.hc-size b { color: var(--text); }
+@media (max-width: 560px) {
+  .hc-row { grid-template-columns: 44px 1fr; }
+  .hc-size { grid-column: 2; text-align: left; white-space: normal; }
+  .hc-row .dl { grid-column: 1 / -1; }
+}
+
+/* ═══════════════════════════════════════════════
+   SIGNATURE MAKER + PHOTO/SIGNATURE JOINER
+═══════════════════════════════════════════════ */
+.sm-tabs { margin: 4px 0 14px; }
+.sm-pad-wrap { position: relative; }
+#smPad { display: block; width: 100%; height: 220px; background: #fff; border: 1px dashed var(--border-strong); border-radius: var(--radius-sm); cursor: crosshair; touch-action: none; }
+.sm-pad-hint { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: #8a93a6; font-size: 14px; pointer-events: none; }
+.sm-pad-hint[hidden] { display: none; }
+#smDrawWrap[hidden], #smTypeWrap[hidden] { display: none; }
+.sm-fonts { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; margin: 6px 0 4px; }
+.sm-font { font-size: 30px; line-height: 1.2; padding: 10px 12px; min-height: 64px; background: #fff; border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; text-align: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.sm-font.on { border-color: var(--ink); box-shadow: 0 0 0 3px var(--ink-soft); }
+.sm-stage canvas { width: 100%; max-width: 360px; }
+.sm-thumb img { object-fit: contain; background: #fff; }
+.pj-gap { margin-top: 18px; }
+@media (max-width: 560px) { #smPad { height: 180px; } .sm-font { font-size: 26px; } }
+
+/* ═══════════════════════════════════════════════
+   AADHAAR / PAN / VOTER ID PRINT (id-card-print.html)
+═══════════════════════════════════════════════ */
+.ic-pwd { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin: 10px 0; }
+.ic-pwd .field { flex: 1 1 200px; margin: 0; }
+.ic-pwd .note-inline { flex-basis: 100%; margin: 0; }
+.ic-canvas-wrap { border: 1px solid var(--line, #d7dee6); border-radius: 10px; overflow: hidden; background: #f3f5f8; margin: 8px 0 12px; }
+#icCanvas { display: block; width: 100%; height: auto; cursor: move; }
+.ic-photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 8px 0 12px; }
+.ic-edit { display: block; width: 100%; height: auto; margin-top: 8px; border-radius: 8px; touch-action: none; }
+.ic-thumbs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+.ic-thumbs img { width: calc(50% - 5px); max-width: 260px; aspect-ratio: 85.6 / 54; object-fit: cover; border-radius: 8px; border: 1px solid var(--line, #d7dee6); }
+.ic-note { font-size: 14px; margin: 0 0 10px; }
+@media (max-width: 640px) {
+  .ic-photo-grid { grid-template-columns: 1fr; }
+}
+.ic-pwd[hidden], #icPageField[hidden], #icEditor[hidden], #icEmpty[hidden] { display: none; }
+#icEmpty { margin: 24px auto; }
+.ic-opts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 12px; }
+.ic-opts select { width: 100%; min-width: 0; }
+.ic-opts .field { margin-bottom: 12px; }
+
+/* Long menus (more than 10 items) show in two columns on desktop. */
+@media (min-width: 681px) {
+  .nav-panel.two-col { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4px; min-width: 600px; }
+}
