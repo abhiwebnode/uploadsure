@@ -1,14 +1,13 @@
 /*
   cookie-consent.js
   ------------------
-  Google Analytics with Consent Mode v2.
+  Google Analytics, counting visits by default (opt-out).
 
-  - GA loads on every visit, so every visit is measured.
-  - Until the visitor clicks Accept, analytics_storage is "denied": GA sets
-    no cookies and sends only anonymous, cookieless pings, which Google
-    uses to estimate (model) those visits in reports.
-  - Accept  -> analytics_storage "granted": normal GA with cookies.
-  - Decline -> stays "denied" (cookieless pings only), banner hidden.
+  - Every visit is counted from the first page view, with GA cookies,
+    unless the visitor has clicked Decline.
+  - A short notice tells new visitors and offers OK / Decline.
+  - Decline -> GA is switched off completely (ga-disable flag), its
+    cookies are deleted and the choice is remembered.
   - Ads storage and personalisation are always "denied".
   - GA only runs on uploadsure.in, so local testing never reaches the
     real property.
@@ -24,14 +23,18 @@ const CONSENT_DECLINED = "declined";
 (function () {
   "use strict";
 
-  const saved = localStorage.getItem(CONSENT_KEY);
-  const granted = saved === CONSENT_ACCEPTED;
+  let saved = null;
+  try { saved = localStorage.getItem(CONSENT_KEY); } catch (e) {}
+  const declined = saved === CONSENT_DECLINED;
+
+  // Official GA switch: when true, gtag sends nothing at all.
+  window["ga-disable-" + GA_ID] = declined;
 
   /* ── gtag exists from the first moment, so events are never lost ── */
   window.dataLayer = window.dataLayer || [];
   window.gtag = function gtag() { dataLayer.push(arguments); };
   gtag("consent", "default", {
-    analytics_storage: granted ? "granted" : "denied",
+    analytics_storage: declined ? "denied" : "granted",
     ad_storage: "denied",
     ad_user_data: "denied",
     ad_personalization: "denied",
@@ -40,16 +43,16 @@ const CONSENT_DECLINED = "declined";
   gtag("config", GA_ID, { cookie_flags: "SameSite=None;Secure" });
 
   // Real site only: keeps local servers and test runs out of the reports.
-  if (/(^|\.)uploadsure\.in$/.test(location.hostname)) {
+  if (!declined && /(^|\.)uploadsure\.in$/.test(location.hostname)) {
     const script = document.createElement("script");
     script.async = true;
     script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
     document.head.appendChild(script);
   }
 
-  if (saved === CONSENT_ACCEPTED || saved === CONSENT_DECLINED) return; // choice made
+  if (saved === CONSENT_ACCEPTED || declined) return; // choice made
 
-  /* ── No saved choice — show banner on DOMContentLoaded ── */
+  /* ── No saved choice — show the notice on DOMContentLoaded ── */
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", showBanner);
   } else {
@@ -60,7 +63,7 @@ const CONSENT_DECLINED = "declined";
     const banner = document.createElement("div");
     banner.id = "cookieBanner";
     banner.setAttribute("role", "dialog");
-    banner.setAttribute("aria-label", "Cookie consent");
+    banner.setAttribute("aria-label", "Cookie notice");
     banner.setAttribute("aria-live", "polite");
     banner.innerHTML = `
       <div class="cookie-inner">
@@ -70,15 +73,15 @@ const CONSENT_DECLINED = "declined";
             <path d="M8.5 8.5v.01"/><path d="M16 15.5v.01"/><path d="M12 12v.01"/>
           </svg>
           <p>
-            We use <strong>Google Analytics</strong> to count visits. Accept to allow its cookies;
-            if you decline, we only count the visit anonymously, with no cookies.
+            We count visits with <strong>Google Analytics</strong>, which uses cookies.
+            Click Decline to turn it off.
             Your files are never uploaded anywhere —
             <a href="privacy.html">read our privacy policy</a>.
           </p>
         </div>
         <div class="cookie-actions">
           <button class="cookie-btn cookie-decline" id="cookieDecline">Decline</button>
-          <button class="cookie-btn cookie-accept" id="cookieAccept">Accept Analytics</button>
+          <button class="cookie-btn cookie-accept" id="cookieAccept">OK</button>
         </div>
       </div>`;
 
@@ -90,13 +93,15 @@ const CONSENT_DECLINED = "declined";
     });
 
     document.getElementById("cookieAccept").onclick = () => {
-      localStorage.setItem(CONSENT_KEY, CONSENT_ACCEPTED);
-      gtag("consent", "update", { analytics_storage: "granted" });
+      try { localStorage.setItem(CONSENT_KEY, CONSENT_ACCEPTED); } catch (e) {}
       hideBanner(banner);
     };
 
     document.getElementById("cookieDecline").onclick = () => {
-      localStorage.setItem(CONSENT_KEY, CONSENT_DECLINED);
+      try { localStorage.setItem(CONSENT_KEY, CONSENT_DECLINED); } catch (e) {}
+      window["ga-disable-" + GA_ID] = true;
+      gtag("consent", "update", { analytics_storage: "denied" });
+      deleteGaCookies();
       hideBanner(banner);
     };
   }
@@ -109,11 +114,8 @@ const CONSENT_DECLINED = "declined";
 
 })();
 
-/* ── Public helper: let users withdraw consent from privacy page ── */
-function withdrawCookieConsent() {
-  localStorage.removeItem("uploadsure_cookie_consent");
-  if (typeof gtag === "function") gtag("consent", "update", { analytics_storage: "denied" });
-  // Remove GA cookies already set on this site.
+/* ── Remove GA cookies already set on this site ── */
+function deleteGaCookies() {
   for (const c of document.cookie.split(";")) {
     const name = c.split("=")[0].trim();
     if (name.startsWith("_ga")) {
@@ -122,5 +124,11 @@ function withdrawCookieConsent() {
       document.cookie = `${name}=; Max-Age=0; path=/`;
     }
   }
+}
+
+/* ── Public helper: privacy page "Change cookie choice" button ── */
+function withdrawCookieConsent() {
+  try { localStorage.removeItem(CONSENT_KEY); } catch (e) {}
+  deleteGaCookies();
   location.reload();
 }
