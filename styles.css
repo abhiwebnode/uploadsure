@@ -1955,3 +1955,14 @@ html[lang="hi"] .exam-crumbs, html[lang="hi"] .spec-table th, html[lang="hi"] .p
 @media (min-width: 681px) {
   .nav-panel.two-col { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4px; min-width: 600px; }
 }
+
+/* ═══════════════════════════════════════════════
+   SINGLE-TOOL LANDING PAGES (compress-image-to-20kb.html, merge-pdf.html, …)
+═══════════════════════════════════════════════ */
+.tools.tools-one { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
+.lp-body h2 { margin-top: 28px; }
+.lp-exams { padding-left: 20px; line-height: 1.9; }
+.lp-exams .lp-spec { color: var(--muted, #5b6b7b); font-size: 14px; }
+.lp-links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.lp-links a { display: inline-block; padding: 7px 14px; border: 1px solid var(--border); border-radius: 999px; text-decoration: none; font-size: 14px; background: var(--surface); }
+.lp-links a:hover { border-color: var(--ink); }

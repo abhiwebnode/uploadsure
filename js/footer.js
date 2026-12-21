@@ -27,29 +27,29 @@
   ];
 
   const PDF_LINKS = [
-    { href: "pdf-tools.html#t-merge",         label: "Merge PDF" },
+    { href: "merge-pdf.html",                 label: "Merge PDF" },
     { href: "pdf-tools.html#t-split",         label: "Split PDF" },
-    { href: "pdf-tools.html#t-pdfcompress",   label: "Compress PDF" },
-    { href: "pdf-tools.html#t-rotate-pdf",    label: "Rotate PDF" },
+    { href: "compress-pdf-to-200kb.html",     label: "Compress PDF" },
+    { href: "remove-pdf-password.html",       label: "Remove PDF Password" },
+    { href: "jpg-to-pdf.html",                label: "JPG to PDF" },
     { href: "pdf-tools.html#t-organize",      label: "Organize Pages" },
-    { href: "pdf-tools.html#t-pdf2jpg",       label: "PDF to JPG" },
+    { href: "pdf-to-jpg.html",                label: "PDF to JPG" },
     { href: "pdf-tools.html#t-sign-pdf",      label: "Sign PDF" },
-    { href: "pdf-tools.html#t-watermark-pdf", label: "Watermark PDF" },
   ];
 
   const IMAGE_LINKS = [
     { href: "image-tools.html#t-smartcompress", label: "Smart Compress" },
-    { href: "image-tools.html#t-compress",      label: "Compress Image" },
-    { href: "image-tools.html#t-resize",        label: "Resize Image" },
+    { href: "compress-image-to-20kb.html",     label: "Compress Image to 20 KB" },
+    { href: "compress-image-to-50kb.html",     label: "Compress Image to 50 KB" },
+    { href: "compress-image-to-100kb.html",    label: "Compress Image to 100 KB" },
+    { href: "resize-photo-3-5x4-5-cm.html",    label: "Resize Photo 3.5 × 4.5 cm" },
     { href: "image-tools.html#t-crop",          label: "Crop Image" },
+    { href: "heic-to-jpg.html",                label: "HEIC to JPG" },
     { href: "image-tools.html#t-convert",       label: "Convert Format" },
-    { href: "image-tools.html#t-watermark",     label: "Add Watermark" },
-    { href: "image-tools.html#t-device",        label: "Screenshot Studio" },
-    { href: "image-tools.html#t-og",            label: "OG Image" },
   ];
 
   const AI_LINKS = [
-    { href: "ai-tools.html#t-ai-bg",      label: "Background Remover" },
+    { href: "remove-background.html",    label: "Background Remover" },
     { href: "ai-tools.html#t-ai-face",    label: "Face Blur" },
     { href: "ai-tools.html#t-passport",   label: "Passport Photo" },
     { href: "ai-tools.html#t-obj-remove", label: "Object Remover" },
