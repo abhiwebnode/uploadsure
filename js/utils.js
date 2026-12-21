@@ -688,3 +688,66 @@ async function readImageDpi(blob) {
   }
   return { dpi: null };
 }
+
+/* ---------- "Take a photo" button on phones ----------
+   On a touch device, every drop zone that takes images gets a "Take a
+   photo" button under it that opens the camera (capture="environment"),
+   instead of only the gallery. The photo is handed to the tool's own file
+   input as if it had been chosen there, so every tool works unchanged.
+   Skipped where a tool already has its own camera button. */
+(function () {
+  if (typeof window === "undefined" || !window.matchMedia || !window.matchMedia("(pointer: coarse)").matches) return;
+  const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>';
+
+  function addCamera(input) {
+    if (input.dataset.camera || input.hasAttribute("capture")) return;
+    input.dataset.camera = "1";
+    const accept = (input.getAttribute("accept") || "").toLowerCase();
+    if (!/image/.test(accept)) return;
+    const zone = input.closest("label") || input.parentElement;
+    if (!zone) return;
+    const box = zone.closest(".tool, .pack-item, .card") || zone.parentElement;
+    if (box && box.querySelector("input[capture]:not(.cam-input)")) return;   // has its own camera button
+
+    const btn = document.createElement("label");
+    btn.className = "btn cam-btn";
+    btn.innerHTML = ICON + "<span>Take a photo</span>";
+    const cam = document.createElement("input");
+    cam.type = "file";
+    cam.accept = "image/*";
+    cam.setAttribute("capture", "environment");
+    cam.hidden = true;
+    cam.className = "cam-input";
+    btn.appendChild(cam);
+    btn.addEventListener("click", (e) => e.stopPropagation());
+    cam.addEventListener("change", () => {
+      const file = cam.files && cam.files[0];
+      if (!file) return;
+      try {
+        const dt = new DataTransfer();
+        dt.items.add(file);
+        input.files = dt.files;
+        input.dispatchEvent(new Event("change", { bubbles: true }));
+      } catch (e) {
+        if (typeof showToast === "function") showToast("Could not use the camera here — choose the photo from your gallery");
+      }
+      cam.value = "";
+    });
+    zone.insertAdjacentElement("afterend", btn);
+  }
+
+  function scan(root) {
+    (root.querySelectorAll ? root : document).querySelectorAll('input[type="file"]').forEach(addCamera);
+  }
+  function start() {
+    scan(document);
+    let queued = false;
+    new MutationObserver(() => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; scan(document); });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
