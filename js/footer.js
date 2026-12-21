@@ -43,7 +43,7 @@
     { href: "compress-image-to-50kb.html",     label: "Compress Image to 50 KB" },
     { href: "compress-image-to-100kb.html",    label: "Compress Image to 100 KB" },
     { href: "resize-photo-3-5x4-5-cm.html",    label: "Resize Photo 3.5 × 4.5 cm" },
-    { href: "image-tools.html#t-crop",          label: "Crop Image" },
+    { href: "increase-image-size-in-kb.html",  label: "Increase Image Size in KB" },
     { href: "heic-to-jpg.html",                label: "HEIC to JPG" },
     { href: "image-tools.html#t-convert",       label: "Convert Format" },
   ];
@@ -68,6 +68,8 @@
     { href: "application-pack.html?portal=passport", label: "Passport Photo" },
     { href: "application-pack.html?portal=pan",      label: "PAN Card Photo" },
     { href: "application-pack.html?portal=kyc",      label: "Bank KYC Photo" },
+    { href: "thumb-impression-maker.html",          label: "Thumb Impression Maker" },
+    { href: "handwritten-declaration.html",         label: "Handwritten Declaration" },
     { href: "exam-photo-size.html",                  label: "All Exam Sizes →" },
   ];
 

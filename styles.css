@@ -1966,3 +1966,10 @@ html[lang="hi"] .exam-crumbs, html[lang="hi"] .spec-table th, html[lang="hi"] .p
 .lp-links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 10px; }
 .lp-links a { display: inline-block; padding: 7px 14px; border: 1px solid var(--border); border-radius: 999px; text-decoration: none; font-size: 14px; background: var(--surface); }
 .lp-links a:hover { border-color: var(--ink); }
+/* Thumb impression / handwritten declaration makers */
+.ik-cam { margin-top: 10px; width: 100%; justify-content: center; }
+.ik-custom[hidden], #ikWarn:empty { display: none; }
+.decl-text { margin: 0 0 20px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.decl-text h2 { margin: 0 0 8px; font-size: 18px; }
+.decl-text blockquote { margin: 0 0 8px; font-size: 17px; line-height: 1.7; font-style: italic; }
+.nd-stage #ikPreview { width: auto; max-width: 100%; max-height: 300px; }
