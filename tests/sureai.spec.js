@@ -68,7 +68,7 @@ test("ask, get tool cards, open the tool with the KB filled in", async ({ page }
   const card = page.locator(".sureai-msg.bot .sureai-tool").first();
   await expect(card).toContainText("Compress Image");
   await card.click();
-  await expect(page).toHaveURL(/image-tools\.html\?kb=20#t-compress$/);
+  await expect(page).toHaveURL(/compress-image-to-20kb\.html$/);
   await expect(page.locator("#cKB")).toHaveValue("20");
 });
 
@@ -105,4 +105,20 @@ test("SureAI panel passes axe (light and dark)", async ({ page }) => {
     const bad = r.violations.filter((v) => ["critical", "serious"].includes(v.impact)).map((v) => `${theme}: ${v.id} ${v.nodes[0].target.join(" ")} ${(v.nodes[0].any[0] || {}).message || ""}`);
     expect(bad, bad.join("\n")).toEqual([]);
   }
+});
+
+test("SureAI opens the page made for that size, or the tool with the size filled in", async ({ page }) => {
+  await page.goto("/index.html");
+  await page.waitForFunction(() => window.SureAI);
+  const pages = await page.evaluate(() => [
+    "photo under 50 kb", "photo 25 kb", "compress pdf to 1 mb", "pdf 300 kb", "resize photo 3.5 x 4.5 cm",
+    "photo 200x230", "signature 6x2 cm", "merge pdf", "remove pdf password", "remove background", "jpg to pdf", "pdf to jpg",
+    "change background of my photo", "svg to png", "compress photo without losing quality",
+  ].map((q) => window.SureAI.answer(q).cards[0].page));
+  expect(pages).toEqual([
+    "compress-image-to-50kb.html", "image-tools.html?kb=25#t-compress", "compress-pdf-to-1mb.html", "compress-pdf-to-200kb.html?kb=300",
+    "resize-photo-3-5x4-5-cm.html", "resize-photo-200x230.html", "resize-signature-6x2-cm.html", "merge-pdf.html", "remove-pdf-password.html",
+    "remove-background.html", "jpg-to-pdf.html", "pdf-to-jpg.html", "ai-tools.html#t-composite", "image-tools.html#t-svg-png",
+    "image-tools.html#t-smartcompress",
+  ]);
 });

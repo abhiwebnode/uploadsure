@@ -256,7 +256,7 @@ initThemeToggle();
 initPwaInstall();
 initScrollToTop();
 initCompressPdfTool();
-(function () { document.querySelector('#pcSeg [data-lvl="target"]').click(); document.getElementById("pcTargetKB").value = 100; })();
+(function () { document.querySelector('#pcSeg [data-lvl="target"]').click(); var k = +new URLSearchParams(location.search).get("kb"); document.getElementById("pcTargetKB").value = k >= 10 && k <= 20000 ? Math.round(k) : 100; })();
 </script>
 <script src="js/search.js"></script>
 <script src="js/sticky-header.js"></script>

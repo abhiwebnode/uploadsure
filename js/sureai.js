@@ -37,6 +37,8 @@
     heic: "heic heif iphone",
     dpi: "dpi ppi डीपीआई",
     pvc: "pvc",
+    svg: "svg vector",
+    composite: "composite scene",
     card: "card cards voter epic कार्ड वोटर",
     draw: "draw drawing maker generator create banao banana बनाएं बनाओ बनाना",
     below: "below under neeche niche नीचे",
@@ -118,9 +120,15 @@
       say: ["Gives the declaration text and turns a photo of it into an 800 × 400 px JPG, 50–100 KB.", "घोषणा का टेक्स्ट देता है और उसकी फोटो को 800 × 400 px, 50–100 KB की JPG बनाता है।"] },
     { id: "increase", page: "increase-image-size-in-kb.html", en: "Increase Image Size in KB", hi: "इमेज का साइज KB में बढ़ाएँ", need: [["increase", "kb"], ["increase", "size"], ["upscale", "kb"], ["reject", "kb", "upscale"]], plus: ["photo", "sign", "kb"],
       say: ["Makes a photo or signature bigger in KB for forms with a minimum size; the picture stays the same.", "न्यूनतम साइज वाले फ़ॉर्म के लिए फोटो या सिग्नेचर का KB बढ़ाता है; तस्वीर वैसी ही रहती है।"] },
+    { id: "smartcompress", page: "image-tools.html#t-smartcompress", en: "Smart Compress (keep quality)", hi: "स्मार्ट कंप्रेस (क्वालिटी बनी रहे)", need: [["reduce", "quality"]], plus: ["photo"], not: ["pdf"],
+      say: ["Makes photos lighter while you choose how much quality to keep; no KB target needed.", "फोटो हल्की करता है और आप तय करते हैं कितनी क्वालिटी रखनी है; KB लक्ष्य की ज़रूरत नहीं।"] },
+    { id: "svgpng", page: "image-tools.html#t-svg-png", en: "SVG ↔ PNG", hi: "SVG ↔ PNG", need: [["svg"]], plus: ["convert"],
+      say: ["Turns an SVG into a PNG at 1×, 2× or 3× size.", "SVG को 1×, 2× या 3× साइज की PNG बनाता है।"] },
+    { id: "composite", page: "ai-tools.html#t-composite", en: "Photo Composite (change background)", hi: "फोटो कंपोज़िट (बैकग्राउंड बदलें)", need: [["bg", "convert"], ["composite"]], plus: ["photo"],
+      say: ["Cuts you out of a photo and places you on any background you choose.", "फोटो से आपको अलग करके आपके चुने किसी भी बैकग्राउंड पर रखता है।"] },
     { id: "upscale", page: "image-tools.html#t-upscale", en: "Upscale Image", hi: "फोटो बड़ी करें", need: [["upscale"], ["quality", "photo"]], plus: ["photo"],
       say: ["Enlarges a small photo with clean sharpening.", "छोटी फोटो को साफ़ करके बड़ा करता है।"] },
-    { id: "aibg", page: "ai-tools.html#t-ai-bg", en: "AI Background Remover", hi: "AI बैकग्राउंड रिमूवर", need: [["bg"]], plus: ["remove", "white", "photo"],
+    { id: "aibg", page: "remove-background.html", en: "AI Background Remover", hi: "AI बैकग्राउंड रिमूवर", need: [["bg"]], plus: ["remove", "white", "photo"],
       say: ["Removes the background from any photo; then add plain white for forms.", "किसी भी फोटो का बैकग्राउंड हटाता है; फ़ॉर्म के लिए फिर सादा सफ़ेद लगाएँ।"] },
     { id: "faceblur", page: "ai-tools.html#t-ai-face", en: "Face Blur", hi: "चेहरा धुंधला करें", need: [["blur"], ["face", "hide"]], plus: ["face"],
       say: ["Finds every face in a photo and blurs it.", "फोटो में हर चेहरा ढूँढकर धुंधला करता है।"] },
@@ -144,11 +152,11 @@
       say: ["Prints your name and the photo date under the photo, at the UPSC or TNPSC size.", "फोटो के नीचे नाम और तारीख़ छापता है, UPSC या TNPSC साइज में।"] },
     { id: "ocr", page: "image-to-text.html", en: "Image to Text (OCR)", hi: "फोटो से टेक्स्ट (OCR)", need: [["text"]], plus: ["photo", "pdf", "doc"],
       say: ["Copies the text from a photo, scan or PDF, in English or Hindi.", "फोटो, स्कैन या PDF से टेक्स्ट कॉपी करता है, अंग्रेज़ी या हिन्दी में।"] },
-    { id: "merge", page: "pdf-tools.html#t-merge", en: "Merge PDF", hi: "PDF जोड़ें", need: [["merge", "pdf"], ["merge"]], plus: ["pdf"],
+    { id: "merge", page: "merge-pdf.html", en: "Merge PDF", hi: "PDF जोड़ें", need: [["merge", "pdf"], ["merge"]], plus: ["pdf"],
       say: ["Joins several PDFs into one, in the order you set.", "कई PDF को आपके तय क्रम में एक में जोड़ता है।"] },
-    { id: "img2pdf", page: "image-tools.html#t-i2pdf", en: "Images to PDF", hi: "फोटो से PDF", need: [["photo", "pdf"]], plus: ["merge", "kb", "doc"],
+    { id: "img2pdf", page: "jpg-to-pdf.html", en: "Images to PDF", hi: "फोटो से PDF", need: [["photo", "pdf"]], plus: ["merge", "kb", "doc"],
       say: ["Puts photos or scans into one PDF, under a KB limit if you need.", "फोटो या स्कैन को एक PDF में रखता है, चाहें तो KB सीमा में।"] },
-    { id: "pdf2jpg", page: "pdf-tools.html#t-pdf2jpg", en: "PDF to JPG", hi: "PDF से JPG", need: [["pdf", "jpg"], ["pdf", "photo"]], plus: ["convert"],
+    { id: "pdf2jpg", page: "pdf-to-jpg.html", en: "PDF to JPG", hi: "PDF से JPG", need: [["pdf", "jpg"], ["pdf", "photo"]], plus: ["convert"],
       say: ["Saves every page of a PDF as a JPG.", "PDF का हर पेज JPG में सेव करता है।"] },
     { id: "split", page: "pdf-tools.html#t-split", en: "Split PDF", hi: "PDF अलग करें", need: [["split"]], plus: ["pdf", "page"],
       say: ["Takes the pages you want out into a new PDF.", "चुने हुए पेज नए PDF में निकालता है।"] },
@@ -166,7 +174,7 @@
       say: ["Places your signature image on a PDF page.", "PDF पेज पर आपके सिग्नेचर की फोटो लगाता है।"] },
     { id: "redact", page: "pdf-tools.html#t-redact", en: "Hide details (Redact)", hi: "जानकारी छिपाएँ", need: [["hide"]], plus: ["doc", "pdf", "photo", "number"],
       say: ["Blacks out Aadhaar digits, phone numbers or addresses so they can't be recovered.", "आधार के अंक, फ़ोन नंबर या पता इस तरह काला करता है कि वापस न मिले।"] },
-    { id: "unlock", page: "pdf-tools.html#t-unlock", en: "Remove PDF Password", hi: "PDF से पासवर्ड हटाएँ", need: [["password"]], plus: ["pdf", "doc", "remove"],
+    { id: "unlock", page: "remove-pdf-password.html", en: "Remove PDF Password", hi: "PDF से पासवर्ड हटाएँ", need: [["password"]], plus: ["pdf", "doc", "remove"],
       say: ["Saves a copy of your e-Aadhaar, bank statement or e-PAN that opens without the password. You need to know it.", "e-आधार, बैंक स्टेटमेंट या e-PAN की ऐसी कॉपी बनाता है जो बिना पासवर्ड खुले। पासवर्ड आपको पता होना चाहिए।"] },
     { id: "social", page: "image-tools.html#t-smr", en: "Social Media Resizer", hi: "सोशल मीडिया रिसाइज़र", need: [["social"]],
       say: ["One photo in every Instagram, WhatsApp, YouTube and Facebook size.", "एक फोटो, Instagram, WhatsApp, YouTube और Facebook के हर साइज में।"] },
@@ -251,7 +259,10 @@
     const kb = kbMatch ? Math.round(parseFloat(kbMatch[1]) * (kbMatch[2] === "mb" ? 1024 : 1)) : null;
     if (kb) seen.set("kb", seen.get("kb") ?? words.length);
     const exam = EXAMS.find((e) => e.alias.some((a) => flat.includes(" " + fold(a) + " ")));
-    return { seen, kb, exam, words };
+    const d = fold(text).match(/(\d+(?:\.\d+)?)\s*(?:x|×|\*|by)\s*(\d+(?:\.\d+)?)/);
+    const dims = d ? `${+d[1]}x${+d[2]}` : null;
+    if (dims && !seen.has("resize")) seen.set("resize", words.length); // "photo 200x230" is a resize
+    return { seen, kb, exam, words, dims };
   }
 
   function rank(q) {
@@ -307,9 +318,17 @@
     return { say, cards };
   }
 
+  // Sizes that have their own landing page; any other size opens the general tool with it filled in.
+  const KB_PAGES = [10, 20, 30, 50, 100, 200, 500];
+  const PDF_PAGES = { 100: "100kb", 200: "200kb", 500: "500kb", 1000: "1mb", 1024: "1mb" };
+  const DIM_PAGES = { "3.5x4.5": "resize-photo-3-5x4-5-cm.html", "35x45": "resize-photo-3-5x4-5-cm.html", "413x531": "resize-photo-413x531.html",
+                      "200x230": "resize-photo-200x230.html", "6x2": "resize-signature-6x2-cm.html", "472x157": "resize-signature-6x2-cm.html" };
+
   function toolCard(t, q) {
     let page = t.page;
-    if (q.kb && t.id === "compress") page = page.replace("#", `?kb=${q.kb}#`);
+    if (t.id === "compress" && q.kb) page = KB_PAGES.includes(q.kb) ? `compress-image-to-${q.kb}kb.html` : page.replace("#", `?kb=${q.kb}#`);
+    if (t.id === "pdfcompress" && q.kb) page = PDF_PAGES[q.kb] ? `compress-pdf-to-${PDF_PAGES[q.kb]}.html` : `compress-pdf-to-200kb.html?kb=${q.kb}`;
+    if (t.id === "resize" && q.dims && DIM_PAGES[q.dims]) page = DIM_PAGES[q.dims];
     return { id: t.id, page, title: HI ? t.hi : t.en, note: (HI ? t.say[1] : t.say[0]).split(/(?<=[.।])\s/)[0] };
   }
 

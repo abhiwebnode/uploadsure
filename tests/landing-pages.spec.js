@@ -177,3 +177,8 @@ test("increase size: a small JPG padded to the KB asked for, pixels unchanged", 
   await page.setInputFiles("#isFile", await imageFile(page, { name: "big.jpg", w: 1600, h: 1200 }));
   await expect(page.locator("#isList")).toContainText("already over 1 KB");
 });
+
+test("compress PDF page takes another size from ?kb=", async ({ page }) => {
+  await page.goto("/compress-pdf-to-200kb.html?kb=300");
+  await expect(page.locator("#pcTargetKB")).toHaveValue("300");
+});
