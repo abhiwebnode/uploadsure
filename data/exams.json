@@ -164,6 +164,7 @@
       "name": "UPSC NDA / CDS / CAPF",
       "category": "UPSC",
       "portal": "upsconline.nic.in",
+      "checked": "2026-12-19",
       "livePhoto": true,
       "docs": {
         "photo": {
@@ -173,7 +174,9 @@
           "targetKB": 80,
           "width": 413,
           "height": 531,
-          "mode": "none"
+          "mode": "none",
+          "notes": "Colour photo on a plain white background, face about 3/4 of the frame, eyes open, file named photo.jpg. A live photo is also captured during the form.",
+          "notesHi": "सादे सफ़ेद बैकग्राउंड पर रंगीन फोटो, चेहरा फ्रेम का लगभग 3/4, आँखें खुली, फ़ाइल का नाम photo.jpg। फ़ॉर्म भरते समय लाइव फोटो भी ली जाती है।"
         },
         "signature": {
           "format": "jpg",
@@ -187,8 +190,8 @@
             350,
             500
           ],
-          "notes": "Three signatures, same as CSE.",
-          "notesHi": "तीन सिग्नेचर, CSE की तरह।"
+          "notes": "THREE signatures one below the other on one plain white sheet, black ink, scanned as one image named signature.jpg.",
+          "notesHi": "एक सादे सफ़ेद काग़ज़ पर ऊपर-नीचे तीन सिग्नेचर, काली स्याही, एक ही इमेज में स्कैन, फ़ाइल का नाम signature.jpg।"
         }
       },
       "confidence": "high",
