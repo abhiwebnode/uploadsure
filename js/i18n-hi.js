@@ -1907,7 +1907,40 @@ window.I18N_HI = {
 "Fix “file too small”": "“फ़ाइल बहुत छोटी” ठीक करें",
 "converted to JPG": "JPG में बदली गई",
 "Could not read this file.": "यह फ़ाइल पढ़ी नहीं जा सकी।",
-"Ink": "स्याही"
+"Ink": "स्याही",
+"Document Helper": "डॉक्यूमेंट हेल्पर",
+"Answer 3 questions, get every file": "3 सवालों के जवाब दें, हर फ़ाइल पाएँ",
+"Get your files ready": "अपनी फ़ाइलें तैयार करें",
+"Close": "बंद करें",
+"What are you preparing for?": "आप किसके लिए तैयारी कर रहे हैं?",
+"Government job or recruitment exam": "सरकारी नौकरी या भर्ती परीक्षा",
+"SSC, UPSC, Banking, Railway, State PSC, Post Office…": "SSC, UPSC, बैंकिंग, रेलवे, राज्य PSC, डाक विभाग…",
+"Entrance exam or admission": "प्रवेश परीक्षा या दाख़िला",
+"NEET, JEE, CUET, GATE…": "NEET, JEE, CUET, GATE…",
+"Passport or PAN card": "पासपोर्ट या PAN कार्ड",
+"Passport Seva, PAN (NSDL / UTIITSL)": "पासपोर्ट सेवा, PAN (NSDL / UTIITSL)",
+"Something else, or my exam isn't listed": "कुछ और, या मेरी परीक्षा सूची में नहीं है",
+"Enter the size your form asks for": "फ़ॉर्म में माँगा साइज डालें",
+"← Back": "← पीछे",
+"Which one?": "कौन-सी?",
+"Type to search, e.g. SSC, IBPS, NEET": "खोजने के लिए लिखें, जैसे SSC, IBPS, NEET",
+"Search exams": "परीक्षा खोजें",
+"My exam isn't in the list": "मेरी परीक्षा सूची में नहीं है",
+"Enter the size from your notification": "अपने नोटिफ़िकेशन से साइज डालें",
+"Drop the file below. It comes out at the exact size and KB the form accepts.": "नीचे फ़ाइल डालें। वह उसी साइज और KB में बनेगी जो फ़ॉर्म लेता है।",
+"What do you need to prepare?": "आपको क्या तैयार करना है?",
+"Document as PDF": "PDF दस्तावेज़",
+"What size does your form ask for?": "आपका फ़ॉर्म कौन-सा साइज माँगता है?",
+"Tap a common size, or type the numbers from your notification.": "कोई आम साइज चुनें, या नोटिफ़िकेशन के नंबर लिखें।",
+"200 × 230 px (IBPS, SBI)": "200 × 230 px (IBPS, SBI)",
+"Width": "चौड़ाई",
+"Height": "ऊँचाई",
+"Continue": "आगे बढ़ें",
+"+ Prepare another file": "+ एक और फ़ाइल तैयार करें",
+"What is the largest PDF the form accepts?": "फ़ॉर्म सबसे बड़ी कितनी PDF लेता है?",
+"Open the PDF compressor": "PDF कंप्रेसर खोलें",
+"Photos of documents? Make them one PDF with <a href=\"jpg-to-pdf.html\">JPG to PDF</a> or the <a href=\"ai-tools.html#t-doc-scan\">Document Scanner</a> first. Several PDFs? <a href=\"merge-pdf.html\">Merge them</a>.": "दस्तावेज़ों की फोटो हैं? पहले <a href=\"jpg-to-pdf.html\">JPG से PDF</a> या <a href=\"ai-tools.html#t-doc-scan\">डॉक्यूमेंट स्कैनर</a> से एक PDF बनाएँ। कई PDF हैं? <a href=\"merge-pdf.html\">उन्हें जोड़ें</a>।",
+"Enter a width and height first": "पहले चौड़ाई और ऊँचाई डालें"
 },
 "p": [
 [
@@ -2389,6 +2422,46 @@ window.I18N_HI = {
 [
 "^([\\d.]+)–([\\d.]+) KB$",
 "$1–$2 KB"
+],
+[
+"^Drop each of the (\\d+) files below\\. Each comes out at the exact size and KB the form accepts\\.$",
+"नीचे सभी $1 फ़ाइलें डालें। हर फ़ाइल उसी साइज और KB में बनेगी जो फ़ॉर्म लेता है।"
+],
+[
+"^Full (.+) page: sizes, rules and FAQ →$",
+"$1 का पूरा पेज: साइज, नियम और सवाल-जवाब →"
+],
+[
+"^= (\\d+) × (\\d+) pixels at (\\d+) DPI$",
+"= $3 DPI पर $1 × $2 पिक्सेल"
+],
+[
+"^= (\\d+) × (\\d+) pixels$",
+"= $1 × $2 पिक्सेल"
+],
+[
+"^Photo: (.+)$",
+"फोटो: $1"
+],
+[
+"^Signature: (.+)$",
+"सिग्नेचर: $1"
+],
+[
+"^Thumb impression: (.+)$",
+"अँगूठे का निशान: $1"
+],
+[
+"^Handwritten declaration: (.+)$",
+"हस्तलिखित घोषणा: $1"
+],
+[
+"^([\\d.]+) × ([\\d.]+) cm \\(SSC\\)$",
+"$1 × $2 cm (SSC)"
+],
+[
+"^(\\d+) MB$",
+"$1 MB"
 ]
 ]
 };

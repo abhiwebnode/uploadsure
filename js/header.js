@@ -17,6 +17,7 @@
     "application-pack.html": {
       label: "Application",
       items: [
+        { href: "?wizard=1", icon: icon('<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"/>'), title: "Document Helper", desc: "Answer 3 questions, get every file" },
         { href: "application-pack.html?portal=ssc",      icon: icon('<path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/>'),                                                                   title: "SSC",            desc: "CGL, CHSL, MTS, GD photo & signature" },
         { href: "application-pack.html?portal=upsc",     icon: icon('<rect x="3" y="2" width="18" height="20" rx="2"/><circle cx="12" cy="9" r="3"/><path d="M6 20c0-3 2.7-5 6-5s6 2 6 5"/>'), title: "UPSC",           desc: "Civil Services, NDA, CDS" },
         { href: "application-pack.html?portal=ibps",     icon: icon('<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 12h.01"/>'),                                                   title: "IBPS / SBI",     desc: "Banking PO & Clerk" },
@@ -362,4 +363,52 @@
     (document.readyState === "complete" ? document.head.appendChild(s) : window.addEventListener("load", () => document.head.appendChild(s), { once: true }));
   }
 
+
+  /* ── Document helper (form-wizard.js), loaded only when it is opened ── */
+  const WIZARD_SEEN = "uploadsure-wizard-seen";
+  function loadScript(src) {
+    return new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = src; s.onload = resolve; s.onerror = () => reject(new Error(src));
+      document.body.appendChild(s);
+    });
+  }
+  async function openWizard(opts) {
+    try {
+      if (typeof bindDropZone !== "function") await loadScript("js/utils.js");
+      if (typeof workerCompressFixedDimensions !== "function") await loadScript("js/worker-client.js");
+      if (!window.EXAM_SPECS) await loadScript("js/exam-specs.js");
+      if (typeof renderExamDocs !== "function") await loadScript("js/exam-page.js");
+      if (!window.UploadSureWizard) await loadScript("js/form-wizard.js");
+      try { localStorage.setItem(WIZARD_SEEN, "1"); } catch (e) {}
+      window.UploadSureWizard.open(opts || {});
+    } catch (e) {
+      location.href = "application-pack.html";
+    }
+  }
+  window.openDocumentHelper = openWizard;
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href="?wizard=1"], [data-wizard]');
+    if (!a) return;
+    e.preventDefault();
+    openWizard({ exam: a.dataset && a.dataset.wizard });
+  });
+  const params = new URLSearchParams(location.search);
+  // Wait for the page's own scripts (utils.js etc.) so nothing is loaded twice.
+  const whenReady = (fn) => (document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", fn) : fn());
+  if (params.get("wizard") === "1") whenReady(() => openWizard({ exam: params.get("exam") || "" }));
+  else {
+    // First visit to the home page: open it once, after the cookie notice has been answered.
+    const home = /^\/(index\.html|hindi\.html)?$/.test(location.pathname);
+    let seen = true, consent = true;
+    try { seen = !!localStorage.getItem(WIZARD_SEEN); consent = !!localStorage.getItem("uploadsure_cookie_consent"); } catch (e) {}
+    if (home && !seen) {
+      let tries = 0;
+      const wait = setInterval(() => {
+        try { consent = !!localStorage.getItem("uploadsure_cookie_consent"); } catch (e) {}
+        if (consent) { clearInterval(wait); setTimeout(() => openWizard({ auto: true }), 800); }
+        else if (++tries > 120) clearInterval(wait);
+      }, 1000);
+    }
+  }
 })();

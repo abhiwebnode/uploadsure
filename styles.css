@@ -1976,3 +1976,47 @@ html[lang="hi"] .exam-crumbs, html[lang="hi"] .spec-table th, html[lang="hi"] .p
 /* "Take a photo" button under image drop zones (phones only, added by utils.js) */
 .cam-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 10px; cursor: pointer; }
 .cam-btn[hidden] { display: none; }
+
+/* ═══════════════════════════════════════════════
+   DOCUMENT HELPER (form-wizard.js)
+═══════════════════════════════════════════════ */
+html.fw-open { overflow: hidden; }
+.fw-overlay { position: fixed; inset: 0; z-index: 1000; background: rgba(8, 20, 35, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.fw-overlay[hidden] { display: none; }
+.fw-box { width: 100%; max-width: 720px; max-height: calc(100vh - 32px); display: flex; flex-direction: column; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow-lg); overflow: hidden; }
+.fw-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--border); }
+.fw-head h2 { margin: 0; font-size: 19px; }
+.fw-close { border: 0; background: none; font-size: 28px; line-height: 1; cursor: pointer; color: inherit; padding: 0 4px; }
+.fw-body { padding: 18px 20px; overflow-y: auto; overscroll-behavior: contain; }
+.fw-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 20px; border-top: 1px solid var(--border); font-size: 13px; }
+.fw-back[hidden] { display: none; }
+.fw-privacy { color: var(--muted, #5b6b7b); margin-left: auto; }
+.fw-q { font-size: 18px; font-weight: 700; margin: 0 0 12px; }
+.fw-sub, .fw-note { margin: 0 0 12px; font-size: 14px; }
+.fw-note { padding: 8px 12px; border-left: 3px solid var(--ink); background: var(--surface-2); }
+.fw-opts { display: grid; gap: 10px; }
+.fw-grid { grid-template-columns: 1fr 1fr; }
+.fw-list { max-height: 46vh; overflow-y: auto; }
+.fw-opt { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: inherit; font: inherit; cursor: pointer; }
+.fw-opt:hover, .fw-opt:focus-visible { border-color: var(--ink); }
+.fw-opt-t { display: flex; flex-direction: column; gap: 2px; }
+.fw-opt-t small { color: var(--muted, #5b6b7b); font-size: 13px; }
+.fw-ic { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 10px; background: var(--surface-2); }
+.fw-ic svg { width: 22px; height: 22px; }
+.fw-search { width: 100%; margin-bottom: 10px; }
+.fw-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.fw-chip { padding: 7px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: inherit; font: inherit; font-size: 14px; cursor: pointer; }
+.fw-chip.on { border-color: var(--ink); background: var(--surface-2); font-weight: 600; }
+.fw-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 12px; }
+.fw-fields input, .fw-fields select { width: 100%; min-width: 0; }
+.fw-px { font-size: 14px; min-height: 1.2em; }
+.fw-docs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.fw-more { font-size: 14px; margin: 12px 0 0; }
+@media (max-width: 640px) {
+  .fw-overlay { padding: 0; align-items: flex-end; }
+  .fw-box { max-width: none; max-height: 92vh; border-radius: var(--radius) var(--radius) 0 0; }
+  .fw-grid { grid-template-columns: 1fr; }
+  .fw-fields { grid-template-columns: 1fr 1fr; }
+}
+.fw-search { padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); font: inherit; background: var(--surface); color: inherit; }
+.fw-all[hidden] { display: none; }

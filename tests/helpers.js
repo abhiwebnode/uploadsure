@@ -110,6 +110,6 @@ export function watchErrors(page) {
 /** Decline analytics so the consent dialog never covers controls. */
 export async function dismissConsent(page) {
   await page.addInitScript(() => {
-    try { localStorage.setItem("uploadsure_cookie_consent", "declined"); localStorage.setItem("uploadsure-install-dismissed", String(Date.now())); } catch (e) {}
+    try { localStorage.setItem("uploadsure_cookie_consent", "declined"); localStorage.setItem("uploadsure-install-dismissed", String(Date.now())); localStorage.setItem("uploadsure-wizard-seen", "1"); } catch (e) {}
   });
 }

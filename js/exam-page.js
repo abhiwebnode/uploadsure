@@ -73,9 +73,10 @@ async function fixToSpec(image, doc, clean) {
   let { blob } = await workerCompressFixedDimensions(bitmap, "image/jpeg", capKB);
 
   if (blob.size < doc.minKB * KB * 1.03) {
-    const target = Math.min(doc.targetKB * KB, capKB * KB);
+    const target = Math.min((doc.targetKB || doc.minKB) * KB, capKB * KB);
     blob = await padJpegToSize(blob, Math.max(target, doc.minKB * KB * 1.05));
   }
+  if (doc.dpi) blob = await setImageDpi(blob, doc.dpi);
   return { blob, canvas, cleaned };
 }
 
@@ -141,8 +142,13 @@ function initExamPage() {
   const specEl = document.getElementById("exam-spec");
   const body = document.getElementById("examBody");
   if (!specEl || !body) return;
-  const exam = JSON.parse(specEl.textContent);
+  renderExamDocs(JSON.parse(specEl.textContent), body);
+}
 
+/* One drop zone per document of `exam`, appended to `body`. Also used by the
+   document helper (form-wizard.js). opts.onReady(key, blob, filename) is
+   called each time a document is fixed. */
+function renderExamDocs(exam, body, opts = {}) {
   Object.entries(exam.docs).forEach(([key, doc]) => {
     if (!doc.width) return; // e.g. UPSC photo ID: listed in table only
 
@@ -199,6 +205,7 @@ function initExamPage() {
         }
         const allOk = checks.every((c) => c.ok);
         const filename = `${exam.fileBase}_${key}_${doc.width}x${doc.height}.jpg`;
+        if (opts.onReady) opts.onReady(key, blob, filename);
         const url = URL.createObjectURL(blob);
 
         result.innerHTML = `
