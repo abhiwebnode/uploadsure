@@ -55,3 +55,85 @@ for (const [file, key] of [["tnpsc-photo-signature.html", "photo"], ["dsssb-phot
     expect(out.bytes.length).toBeLessThanOrEqual(spec.maxKB * 1000);
   });
 }
+
+/** A phone photo of a pen signature on slightly shaded paper. */
+async function signaturePhoto(page) {
+  const b64 = await page.evaluate(() => {
+    const c = document.createElement("canvas");
+    c.width = 1200; c.height = 600;
+    const x = c.getContext("2d");
+    const g = x.createLinearGradient(0, 0, 1200, 600);
+    g.addColorStop(0, "#efece4"); g.addColorStop(1, "#b9b6ae");
+    x.fillStyle = g; x.fillRect(0, 0, 1200, 600);
+    x.strokeStyle = "#1b1b22"; x.lineWidth = 9; x.lineCap = "round";
+    x.beginPath(); x.moveTo(220, 380);
+    for (let i = 1; i <= 160; i++) x.lineTo(220 + i * 4.6, 310 + Math.sin(i / 6) * 90 * Math.cos(i / 50));
+    x.stroke();
+    return c.toDataURL("image/jpeg", 0.9).split(",")[1];
+  });
+  return { name: "sign.jpg", mimeType: "image/jpeg", buffer: Buffer.from(b64, "base64") };
+}
+
+// Signature & Thumb Cleaner: each preset lands inside its form's KB range.
+for (const [preset, w, h, minKB, maxKB] of [
+  ["sig-140x60", 140, 60, 10, 20],
+  ["sig-472x157", 472, 157, 10, 20],
+  ["sig-280x120", 280, 120, 30, 49],
+  ["sig-400x500", 400, 500, 20, 100],
+  ["thumb-240", 240, 240, 20, 50],
+]) {
+  test(`signature cleaner makes ${minKB}-${maxKB} KB (${preset})`, async ({ page }) => {
+    await page.goto("/ai-tools.html");
+    await page.selectOption("#sigCleanPreset", preset);
+    await page.setInputFiles("#sigCleanFile", await signaturePhoto(page));
+    const out = await download(page, () => page.locator("#sigCleanOut .act-row button").click());
+    expect(imageSize(out.bytes)).toMatchObject({ w, h, type: "jpeg" });
+    expect(out.bytes.length).toBeGreaterThanOrEqual(minKB * 1024);
+    expect(out.bytes.length).toBeLessThanOrEqual(maxKB * 1000);
+  });
+}
+
+// Quick background check: a plain wall passes even with shoulders at the
+// edges, uneven light and camera noise; a real background does not.
+for (const [scene, plain, light] of [
+  ["wall", true, true],
+  ["unevenWall", true, true],
+  ["darkWall", true, false],
+  ["shelf", false, null],
+  ["curtain", false, null],
+  ["window", false, null],
+]) {
+  test(`background check: ${scene}`, async ({ page }) => {
+    await page.goto("/ibps-po-photo-signature.html");
+    const results = await page.evaluate((scene) => [[200, 230], [110, 140], [413, 531]].map(([w, h]) => {
+      const c = document.createElement("canvas");
+      c.width = w; c.height = h;
+      const x = c.getContext("2d");
+      const g = x.createLinearGradient(0, 0, w, h * 0.5);
+      const [a, b] = { unevenWall: ["#f4efe6", "#bdb8b0"], darkWall: ["#6a6a6a", "#5c5c5c"] }[scene] || ["#f1efea", "#e2e0da"];
+      g.addColorStop(0, a); g.addColorStop(1, b);
+      x.fillStyle = g; x.fillRect(0, 0, w, h);
+      if (scene === "shelf") for (let i = 0; i < 12; i++) {
+        x.fillStyle = ["#7a3b2e", "#2f5d8a", "#d9b44a", "#3d6b4f"][i % 4];
+        x.fillRect((i * w) / 12, 0, w / 14, h * 0.6);
+      }
+      if (scene === "curtain") for (let i = 0; i < 10; i++) {
+        x.fillStyle = i % 2 ? "#e8d8c0" : "#a8845c";
+        x.fillRect((i * w) / 10, 0, w / 10 + 1, h);
+      }
+      if (scene === "window") { x.fillStyle = "#4b5a48"; x.fillRect(w * 0.6, 0, w * 0.4, h * 0.6); }
+      x.fillStyle = "#241c18"; x.beginPath(); x.ellipse(w / 2, h * 0.36, w * 0.25, h * 0.29, 0, 0, 7); x.fill();
+      x.fillStyle = "#c98f6b"; x.beginPath(); x.ellipse(w / 2, h * 0.42, w * 0.19, h * 0.25, 0, 0, 7); x.fill();
+      x.fillStyle = "#23304f"; x.beginPath(); x.ellipse(w / 2, h, w * 0.62, h * 0.3, 0, 0, 7); x.fill();
+      const d = x.getImageData(0, 0, w, h);
+      let n = 11;
+      for (let i = 0; i < d.data.length; i++) if (i % 4 !== 3) { n = (n * 16807) % 2147483647; d.data[i] += (n / 2147483647 - 0.5) * 16; }
+      x.putImageData(d, 0, 0);
+      return sampleBorderForPlainBackground(c);
+    }), scene);
+    for (const r of results) {
+      expect(r.isPlain).toBe(plain);
+      if (light !== null) expect(r.isLight).toBe(light);
+    }
+  });
+}

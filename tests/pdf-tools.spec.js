@@ -12,6 +12,24 @@ test.afterEach(() => expect(errors).toEqual([]));
 
 const pageCount = async (bytes) => (await PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true })).getPageCount();
 
+/** A detailed "scan" that lossless compression can't shrink. */
+async function noisyJpeg(page, w, h, seed) {
+  const b64 = await page.evaluate(({ w, h, seed }) => {
+    const c = document.createElement("canvas");
+    c.width = w; c.height = h;
+    const x = c.getContext("2d");
+    x.fillStyle = "#fff"; x.fillRect(0, 0, w, h);
+    let n = 7 + seed;
+    const rnd = () => (n = (n * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 9000; i++) {
+      x.fillStyle = `hsl(${rnd() * 360} 40% ${30 + rnd() * 60}%)`;
+      x.fillRect(rnd() * w, rnd() * h, 4 + rnd() * 30, 2 + rnd() * 8);
+    }
+    return c.toDataURL("image/jpeg", 0.92).split(",")[1];
+  }, { w, h, seed });
+  return Buffer.from(b64, "base64");
+}
+
 test("merge", async ({ page }) => {
   await page.setInputFiles("#mFile", [pdfFile("a.pdf", 2), pdfFile("b.pdf", 3)]);
   await page.click("#mMake");
@@ -41,6 +59,24 @@ test("compress never returns a bigger file", async ({ page }) => {
   await expect(page.locator("#pcOut")).toContainText("already compact", { timeout: 30_000 });
   const out = await download(page, () => page.locator("#pcOut button").click());
   expect(out.bytes.length).toBe(input.buffer.length);
+});
+
+// The target search rebuilds the PDF several times from the same bytes.
+test("compress to a custom size works on a PDF that needs several tries", async ({ page }) => {
+  const doc = await PDFLib.PDFDocument.create();
+  for (let i = 0; i < 2; i++) {
+    const photo = await noisyJpeg(page, 1400, 1900, i);
+    doc.addPage([595, 842]).drawImage(await doc.embedJpg(photo), { x: 0, y: 0, width: 595, height: 842 });
+  }
+  const buffer = Buffer.from(await doc.save());
+  expect(buffer.length).toBeGreaterThan(600 * 1024);
+  await page.click('#pcSeg [data-lvl="target"]');
+  await page.fill("#pcTargetKB", "300");
+  await page.setInputFiles("#pcFile", { name: "scan.pdf", mimeType: "application/pdf", buffer });
+  await expect(page.locator("#pcOut")).toContainText("Hit your target", { timeout: 45_000 });
+  const out = await download(page, () => page.locator("#pcOut button").click());
+  expect(out.bytes.length).toBeLessThanOrEqual(300 * 1024);
+  expect(await pageCount(out.bytes)).toBe(2);
 });
 
 test("rotate", async ({ page }) => {

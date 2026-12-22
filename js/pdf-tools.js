@@ -309,7 +309,9 @@ async function compressByRasterizing(originalFile, originalBytes, level, outputE
  * attempts map this one rebuild onto its own slice of the progress bar.
  */
 async function rebuildAsRasterizedPdf(originalBytes, scale, quality, progressEl, progressFrom, progressTo) {
-  const loadingTask = pdfjsLib.getDocument({ data: originalBytes });
+  // pdf.js hands its buffer to a worker, which empties it. Pass a copy, because
+  // the target-size search calls this again with the same bytes.
+  const loadingTask = pdfjsLib.getDocument({ data: originalBytes.slice(0) });
   const pdfDocument = await loadingTask.promise;
   const { jsPDF } = window.jspdf;
   const outputDoc = new jsPDF({ unit: "pt", format: "a4" });

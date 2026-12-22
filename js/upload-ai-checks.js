@@ -685,10 +685,13 @@
     });
   }
 
+  // Sizes and KB ranges match data/exams.json.
   const SIG_PRESETS = {
-    "sig-140x60": { w: 140, h: 60, label: "signature" },
-    "sig-400x500": { w: 400, h: 500, label: "signature" },
-    "thumb-240": { w: 240, h: 240, label: "thumb" },
+    "sig-140x60": { w: 140, h: 60, minKB: 10, maxKB: 20, label: "signature" },
+    "sig-472x157": { w: 472, h: 157, minKB: 10, maxKB: 20, label: "signature" },
+    "sig-280x120": { w: 280, h: 120, minKB: 30, maxKB: 49, dpi: 100, label: "signature" },
+    "sig-400x500": { w: 400, h: 500, minKB: 20, maxKB: 100, label: "signature" },
+    "thumb-240": { w: 240, h: 240, minKB: 20, maxKB: 50, label: "thumb" },
     "tight": null,
   };
 
@@ -731,7 +734,11 @@
           fctx.imageSmoothingQuality = "high";
           fctx.drawImage(res.canvas, 0, 0, p.w, p.h);
         }
-        const blob = await canvasToBlob(final, "image/jpeg", 0.92);
+        // A clean signature compresses to about 3 KB, under what forms accept.
+        let blob = p
+          ? await encodeJpegInBand(final, p.minKB, p.maxKB)
+          : await canvasToBlob(final, "image/jpeg", 0.92);
+        if (p && p.dpi) blob = await setImageDpi(blob, p.dpi);
         const url = URL.createObjectURL(blob);
         const name = (p ? p.label : "signature") + "_clean" + (p ? `_${p.w}x${p.h}` : "") + ".jpg";
         out.className = "ai-check-out";

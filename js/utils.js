@@ -136,28 +136,41 @@ function canvasToBlob(canvas, mimeType, quality) {
   return new Promise((resolve) => canvas.toBlob(resolve, mimeType, quality));
 }
 
-/** Best-effort read of the border pixels to guess whether a background
-    is plain and light — used by the Application Pack's photo checklist.
-    This is intentionally simple; it is not real background segmentation. */
+/** Best-effort guess whether a photo's background is plain and light, used
+    by the exam pages and the Application Pack. Looks only at the top strip
+    and the upper part of both sides: lower down, shoulders and clothes reach
+    the edge. Works on small blocks, so camera noise, soft shadows and uneven
+    room light don't count against a plain wall, while objects, patterns and
+    a second colour do. It is not real background segmentation. */
 function sampleBorderForPlainBackground(canvas) {
-  const ctx = canvas.getContext("2d");
-  const width = canvas.width;
-  const height = canvas.height;
-  const samplePoints = [
-    [2, 2], [width - 3, 2], [2, height - 3], [width - 3, height - 3],
-    [width >> 1, 2], [width >> 1, height - 3], [2, height >> 1], [width - 3, height >> 1],
-  ];
-  const reds = [], greens = [], blues = [];
-  for (const [x, y] of samplePoints) {
-    const pixel = ctx.getImageData(x, y, 1, 1).data;
-    reds.push(pixel[0]);
-    greens.push(pixel[1]);
-    blues.push(pixel[2]);
+  const { width, height } = canvas;
+  const { data } = canvas.getContext("2d").getImageData(0, 0, width, height);
+  const cell = Math.max(4, Math.round(width / 28));
+  const blocks = [];
+  for (let y = 0; y + cell <= height * 0.4; y += cell) {
+    for (let x = 0; x + cell <= width; x += cell) {
+      const inTop = y + cell <= Math.max(cell, height * 0.08);
+      const inSides = x + cell <= width * 0.1 || x >= width * 0.9 - cell / 2;
+      if (!inTop && !inSides) continue;
+      const sum = [0, 0, 0];
+      let sumSquares = 0;
+      for (let py = y; py < y + cell; py++) {
+        for (let px = x; px < x + cell; px++) {
+          const i = (py * width + px) * 4;
+          sum[0] += data[i]; sum[1] += data[i + 1]; sum[2] += data[i + 2];
+          sumSquares += data[i + 1] * data[i + 1];
+        }
+      }
+      const n = cell * cell;
+      const mean = sum.map((v) => v / n);
+      blocks.push({ mean, spread: Math.sqrt(Math.max(0, sumSquares / n - mean[1] * mean[1])) });
+    }
   }
-  const spreadOf = (values) => Math.max(...values) - Math.min(...values);
-  const averageSpread = (spreadOf(reds) + spreadOf(greens) + spreadOf(blues)) / 3;
-  const averageBrightness = reds.reduce((sum, v) => sum + v, 0) / reds.length;
-  return { isPlain: averageSpread < 26, isLight: averageBrightness > 150 };
+  const median = (values) => values.sort((a, b) => a - b)[values.length >> 1];
+  const typical = [0, 1, 2].map((ch) => median(blocks.map((b) => b.mean[ch])));
+  const odd = blocks.filter((b) =>
+    b.spread > 14 || b.mean.some((v, ch) => Math.abs(v - typical[ch]) > 42));
+  return { isPlain: odd.length / blocks.length < 0.2, isLight: typical[0] > 150 };
 }
 
 /* ---------- icons used inline in status messages ---------- */
