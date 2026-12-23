@@ -28,13 +28,13 @@
 
   const PDF_LINKS = [
     { href: "merge-pdf.html",                 label: "Merge PDF" },
-    { href: "pdf-tools.html#t-split",         label: "Split PDF" },
+    { href: "split-pdf.html",         label: "Split PDF" },
     { href: "compress-pdf-to-200kb.html",     label: "Compress PDF" },
     { href: "remove-pdf-password.html",       label: "Remove PDF Password" },
     { href: "jpg-to-pdf.html",                label: "JPG to PDF" },
-    { href: "pdf-tools.html#t-organize",      label: "Organize Pages" },
+    { href: "organize-pdf-pages.html",      label: "Organize Pages" },
     { href: "pdf-to-jpg.html",                label: "PDF to JPG" },
-    { href: "pdf-tools.html#t-sign-pdf",      label: "Sign PDF" },
+    { href: "sign-pdf.html",      label: "Sign PDF" },
   ];
 
   const IMAGE_LINKS = [

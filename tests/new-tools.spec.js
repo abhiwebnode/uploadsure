@@ -307,6 +307,7 @@ test("ID card print: A4 fold PDF is one A4 page; PVC PDF is two 85.6 × 54 mm pa
   expect(Math.round(a4.width)).toBe(595); expect(Math.round(a4.height)).toBe(842);
 
   await page.selectOption("#icOutput", "pvc-pdf");
+  await page.evaluate(() => document.getElementById("icOut").replaceChildren()); // don't click the A4 button again
   await page.click("#icMake");
   f = await download(page, () => page.click("#icOut .dl"));
   doc = await PDFLib.PDFDocument.load(f.bytes);

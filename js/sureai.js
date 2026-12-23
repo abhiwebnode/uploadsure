@@ -96,7 +96,7 @@
       say: ["Every exam's photo and signature size, with a resizer on each page.", "हर परीक्षा का फोटो और सिग्नेचर साइज, हर पेज पर रिसाइज़र के साथ।"] },
     { id: "resize", page: "image-tools.html#t-resize", en: "Resize Image", hi: "फोटो का साइज बदलें", need: [["resize"], ["size", "photo"]], plus: ["photo"], not: ["pdf", "passport"],
       say: ["Set exact pixels, cm, mm or inches, with an optional KB limit.", "सही पिक्सेल, cm, mm या इंच सेट करें, साथ में KB सीमा भी।"] },
-    { id: "crop", page: "image-tools.html#t-crop", en: "Crop Image", hi: "फोटो क्रॉप करें", need: [["crop"]], plus: ["photo"], not: ["pdf"],
+    { id: "crop", page: "crop-image.html", en: "Crop Image", hi: "फोटो क्रॉप करें", need: [["crop"]], plus: ["photo"], not: ["pdf"],
       say: ["Drag a box over the part to keep, at the size you choose.", "जो हिस्सा रखना है उस पर बॉक्स खींचें, अपने चुने साइज में।"] },
     { id: "heic2jpg", page: "heic-to-jpg.html", en: "HEIC to JPG (iPhone photos)", hi: "HEIC से JPG (iPhone फोटो)", need: [["heic"]], plus: ["jpg", "convert", "photo"],
       say: ["Turns iPhone HEIC photos into JPG, many at once, on your phone.", "iPhone की HEIC फोटो को JPG बनाता है, एक साथ कई, आपके फ़ोन पर ही।"] },
@@ -110,6 +110,8 @@
       say: ["Front and back of your e-Aadhaar or e-PAN on one A4 page at real size, or cut to PVC card size.", "e-Aadhaar या e-PAN के आगे-पीछे को A4 पर असली साइज में, या PVC कार्ड साइज में।"] },
     { id: "convert", page: "image-tools.html#t-convert", en: "Convert Format (JPG, PNG, WebP…)", hi: "फ़ॉर्मेट बदलें (JPG, PNG, WebP…)", need: [["convert"], ["jpg", "to"]], plus: ["photo", "jpg"], not: ["pdf"],
       say: ["Turns PNG, WebP or iPhone photos into the JPG most portals want.", "PNG, WebP या iPhone की फोटो को JPG बनाता है, जो ज़्यादातर पोर्टल माँगते हैं।"] },
+    { id: "png2jpg", page: "png-to-jpg.html", en: "PNG to JPG", hi: "PNG से JPG", need: [["pngtojpg", "photo"]], plus: ["convert"], not: ["pdf", "svg"],
+      say: ["Turns PNG images and screenshots into real JPG files, many at once.", "PNG फोटो और स्क्रीनशॉट को असली JPG बनाता है, एक साथ कई।"] },
     { id: "rotate", page: "image-tools.html#t-rotate", en: "Rotate / Flip Image", hi: "फोटो घुमाएँ / पलटें", need: [["rotate"]], plus: ["photo"], not: ["pdf"],
       say: ["Turn a sideways photo upright or flip it.", "तिरछी फोटो सीधी करें या पलटें।"] },
     { id: "watermark", page: "image-tools.html#t-watermark", en: "Watermark Image", hi: "फोटो पर वॉटरमार्क", need: [["watermark"]], plus: ["photo"], not: ["pdf"],
@@ -158,21 +160,21 @@
       say: ["Puts photos or scans into one PDF, under a KB limit if you need.", "फोटो या स्कैन को एक PDF में रखता है, चाहें तो KB सीमा में।"] },
     { id: "pdf2jpg", page: "pdf-to-jpg.html", en: "PDF to JPG", hi: "PDF से JPG", need: [["pdf", "jpg"], ["pdf", "photo"]], plus: ["convert"],
       say: ["Saves every page of a PDF as a JPG.", "PDF का हर पेज JPG में सेव करता है।"] },
-    { id: "split", page: "pdf-tools.html#t-split", en: "Split PDF", hi: "PDF अलग करें", need: [["split"]], plus: ["pdf", "page"],
+    { id: "split", page: "split-pdf.html", en: "Split PDF", hi: "PDF अलग करें", need: [["split"]], plus: ["pdf", "page"],
       say: ["Takes the pages you want out into a new PDF.", "चुने हुए पेज नए PDF में निकालता है।"] },
-    { id: "organize", page: "pdf-tools.html#t-organize", en: "Organize PDF Pages", hi: "PDF पेज व्यवस्थित करें", need: [["organize"], ["page", "remove", "pdf"]], plus: ["pdf", "page"],
+    { id: "organize", page: "organize-pdf-pages.html", en: "Organize PDF Pages", hi: "PDF पेज व्यवस्थित करें", need: [["organize"], ["page", "remove", "pdf"]], plus: ["pdf", "page"],
       say: ["Drag pages into a new order or delete pages.", "पेज खींचकर क्रम बदलें या हटाएँ।"] },
-    { id: "rotatepdf", page: "pdf-tools.html#t-rotate-pdf", en: "Rotate PDF", hi: "PDF घुमाएँ", need: [["rotate", "pdf"]], plus: ["page"],
+    { id: "rotatepdf", page: "rotate-pdf.html", en: "Rotate PDF", hi: "PDF घुमाएँ", need: [["rotate", "pdf"]], plus: ["page"],
       say: ["Turns every page of a PDF.", "PDF का हर पेज घुमाता है।"] },
-    { id: "pagenum", page: "pdf-tools.html#t-pagenum", en: "Add Page Numbers", hi: "पेज नंबर लगाएँ", need: [["number", "page"], ["number", "pdf"]], plus: ["pdf"],
+    { id: "pagenum", page: "add-page-numbers-to-pdf.html", en: "Add Page Numbers", hi: "पेज नंबर लगाएँ", need: [["number", "page"], ["number", "pdf"]], plus: ["pdf"],
       say: ["Numbers every page of a PDF.", "PDF के हर पेज पर नंबर लगाता है।"] },
-    { id: "watermarkpdf", page: "pdf-tools.html#t-watermark-pdf", en: "Watermark PDF", hi: "PDF पर वॉटरमार्क", need: [["watermark", "pdf"]],
+    { id: "watermarkpdf", page: "watermark-pdf.html", en: "Watermark PDF", hi: "PDF पर वॉटरमार्क", need: [["watermark", "pdf"]],
       say: ["Stamps text across every page.", "हर पेज पर टेक्स्ट लगाता है।"] },
-    { id: "croppdf", page: "pdf-tools.html#t-crop-pdf", en: "Crop PDF Margins", hi: "PDF के किनारे काटें", need: [["crop", "pdf"]],
+    { id: "croppdf", page: "crop-pdf.html", en: "Crop PDF Margins", hi: "PDF के किनारे काटें", need: [["crop", "pdf"]],
       say: ["Trims white margins from every page.", "हर पेज के सफ़ेद किनारे काटता है।"] },
-    { id: "signpdf", page: "pdf-tools.html#t-sign-pdf", en: "Sign PDF", hi: "PDF पर सिग्नेचर", need: [["sign", "pdf"]], not: ["reduce", "kb"],
+    { id: "signpdf", page: "sign-pdf.html", en: "Sign PDF", hi: "PDF पर सिग्नेचर", need: [["sign", "pdf"]], not: ["reduce", "kb"],
       say: ["Places your signature image on a PDF page.", "PDF पेज पर आपके सिग्नेचर की फोटो लगाता है।"] },
-    { id: "redact", page: "pdf-tools.html#t-redact", en: "Hide details (Redact)", hi: "जानकारी छिपाएँ", need: [["hide"]], plus: ["doc", "pdf", "photo", "number"],
+    { id: "redact", page: "redact-pdf.html", en: "Hide details (Redact)", hi: "जानकारी छिपाएँ", need: [["hide"]], plus: ["doc", "pdf", "photo", "number"],
       say: ["Blacks out Aadhaar digits, phone numbers or addresses so they can't be recovered.", "आधार के अंक, फ़ोन नंबर या पता इस तरह काला करता है कि वापस न मिले।"] },
     { id: "unlock", page: "remove-pdf-password.html", en: "Remove PDF Password", hi: "PDF से पासवर्ड हटाएँ", need: [["password"]], plus: ["pdf", "doc", "remove"],
       say: ["Saves a copy of your e-Aadhaar, bank statement or e-PAN that opens without the password. You need to know it.", "e-आधार, बैंक स्टेटमेंट या e-PAN की ऐसी कॉपी बनाता है जो बिना पासवर्ड खुले। पासवर्ड आपको पता होना चाहिए।"] },
@@ -255,6 +257,9 @@
     const flat = " " + words.join(" ") + " ";
     const seen = new Map(); // concept → first position
     words.forEach((w, i) => { const c = conceptOf(w); if (c && !seen.has(c)) seen.set(c, i); });
+    // "png" and "jpg" are both just photo words, so this pair is spotted here.
+    const jpgAt = words.findIndex((w) => w === "jpg" || w === "jpeg");
+    if (words.includes("png") && words.indexOf("png") < jpgAt) seen.set("pngtojpg", jpgAt);
     const kbMatch = fold(text).match(/(\d+(?:\.\d+)?)\s*(kb|mb|केबी)/);
     const kb = kbMatch ? Math.round(parseFloat(kbMatch[1]) * (kbMatch[2] === "mb" ? 1024 : 1)) : null;
     if (kb) seen.set("kb", seen.get("kb") ?? words.length);

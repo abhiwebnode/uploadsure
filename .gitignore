@@ -3,6 +3,8 @@ tools/*
 data/
 !tools/build-sw.mjs
 !tools/serve.mjs
+!tools/build-tool-pages.mjs
+!tools/tool-pages/
 
 # Node / Playwright
 node_modules/
