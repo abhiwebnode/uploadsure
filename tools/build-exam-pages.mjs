@@ -102,7 +102,7 @@ function faqFor(e) {
   const n = e.name.replace(/\s*\(.*\)$/, "");
   for (const [k, d] of Object.entries(e.docs)) {
     if (!d.width && k !== "photoId") continue;
-    q.push([`What is the ${n} ${d.label.toLowerCase()} size?`,
+    q.push([`What is the ${n} ${d.label.charAt(0).toLowerCase() + d.label.slice(1)} size?`,
       `${d.label}: ${d.minKB}–${d.maxKB} KB, JPG format${d.width ? `, ${sizeLine(d)}` : ""}.${d.notes ? " " + d.notes : ""}`]);
   }
   if (e.livePhoto) q.unshift([`Do I need to upload a photo for ${n}?`, e.docs.photo
@@ -197,7 +197,7 @@ function examPage(e) {
   const mainSpec = `${fixedPx(main) ? `${main.width}×${main.height}, ` : ""}${main.minKB}–${main.maxKB} KB`;
   const title = `${e.seoName} ${kindWords} Size ${e.year}: ${mainSpec} – Resizer`;
   const docLine = ([, d]) => `${d.label.replace(/\s*\(.*\)$/, "")} ${fixedPx(d) ? `${d.width}×${d.height} px, ` : ""}${d.minKB}–${d.maxKB} KB`;
-  const description = `${e.seoName} ${kindWords.toLowerCase()} size ${e.year}: ${toolDocs.slice(0, 3).map(docLine).join("; ")}, JPG. Resize yours to the exact size free; works offline, files never leave your phone.`;
+  const description = `${e.seoName} ${kindWords.toLowerCase()} size ${e.year}: ${[...new Set(toolDocs.map(docLine))].slice(0, 3).join("; ")}, JPG. Resize yours to the exact size free; works offline, files never leave your phone.`;
   const faq = faqFor(e);
 
   const schema = {
@@ -291,7 +291,7 @@ ${e.nameDate ? `    <div class="exam-note"><b>Name and date on the photo.</b> ${
 function cardHtml(e) {
   const parts = Object.entries(e.docs).filter(([, d]) => d.width).slice(0, 2)
     .map(([, d]) => `${d.label.split(" ")[0]} ${d.minKB}–${d.maxKB} KB`);
-  return `<a class="exam-card" href="${e.file}"><span>${esc(e.category)}</span><strong>${esc(e.name)}</strong><small>${esc(parts.join(" · "))}</small></a>`;
+  return `<a class="exam-card" href="${e.file}"><span>${esc(e.category)}</span><strong>${esc(e.name)}</strong><small>${esc([...new Set(parts)].join(" · "))}</small></a>`;
 }
 
 /* ---------- hub page ---------- */
@@ -335,7 +335,7 @@ function examPageHi(e) {
   const mainSpec = `${fixedPx(main) ? `${main.width}×${main.height}, ` : ""}${main.minKB}–${main.maxKB} KB`;
   const title = `${e.seoName} ${e.kindHi} साइज ${e.year}: ${mainSpec} – रिसाइज़र`;
   const docLine = ([, d]) => `${d.labelHi.replace(/\s*\(.*\)$/, "")} ${fixedPx(d) ? `${d.width}×${d.height} px, ` : ""}${d.minKB}–${d.maxKB} KB`;
-  const description = `${e.seoName} ${e.kindHi} साइज ${e.year}: ${toolDocs.slice(0, 3).map(docLine).join("; ")}, JPG। अपनी फ़ाइल मुफ़्त में सही साइज में बदलें; ऑफ़लाइन चलता है, फ़ाइल आपके फ़ोन से बाहर नहीं जाती।`;
+  const description = `${e.seoName} ${e.kindHi} साइज ${e.year}: ${[...new Set(toolDocs.map(docLine))].slice(0, 3).join("; ")}, JPG। अपनी फ़ाइल मुफ़्त में सही साइज में बदलें; ऑफ़लाइन चलता है, फ़ाइल आपके फ़ोन से बाहर नहीं जाती।`;
   const faq = faqForHi(e);
   const schema = {
     "@context": "https://schema.org",
@@ -426,7 +426,7 @@ ${e.nameDate ? `    <div class="exam-note"><b>फोटो पर नाम औ�
 function cardHtmlHi(e) {
   const parts = Object.entries(e.docs).filter(([, d]) => d.width).slice(0, 2)
     .map(([, d]) => `${d.labelHi.replace(/\s*\(.*\)$/, "")} ${d.minKB}–${d.maxKB} KB`);
-  return `<a class="exam-card" href="${e.fileHi}"><span>${esc(e.category)}</span><strong>${esc(e.name)}</strong><small>${esc(parts.join(" · "))}</small></a>`;
+  return `<a class="exam-card" href="${e.fileHi}"><span>${esc(e.category)}</span><strong>${esc(e.name)}</strong><small>${esc([...new Set(parts)].join(" · "))}</small></a>`;
 }
 
 function hubPageHi() {

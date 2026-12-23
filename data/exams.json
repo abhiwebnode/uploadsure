@@ -748,6 +748,213 @@
         }
       },
       "confidence": "high"
+    },
+    {
+      "slug": "up-police-constable-signature",
+      "name": "UP Police Constable",
+      "category": "Police",
+      "portal": "uppbpb.gov.in",
+      "livePhoto": true,
+      "docs": {
+        "signature": {
+          "format": "jpg",
+          "minKB": 30,
+          "maxKB": 50,
+          "targetKB": 40,
+          "width": 140,
+          "height": 60,
+          "mode": "exact",
+          "notes": "Sign with a black pen on white paper inside a 50 × 20 mm box. Running letters only, no block letters.",
+          "notesHi": "सफ़ेद काग़ज़ पर 50 × 20 mm के बॉक्स में काले पेन से साइन करें। रनिंग लेटर्स में, ब्लॉक लेटर्स में नहीं।"
+        }
+      },
+      "confidence": "high",
+      "source": "https://uppbpb.gov.in/FilesUploaded/Notice/Notice_Constable_2026eb1b9005-fc79-4111-bc25-4b935dc60727.pdf",
+      "publicNote": "From the UP Police Constable 2026 notice dated 10 December 2026. For the live photo: no cap, nothing covering the face, no glare on glasses and no uniform.",
+      "publicNoteHi": "10 दिसंबर 2026 के UP Police Constable 2026 नोटिस से। लाइव फोटो में टोपी न पहनें, चेहरा ढका न हो, चश्मे पर चमक न हो और वर्दी न पहनें।",
+      "checked": "2026-12-23"
+    },
+    {
+      "slug": "bihar-police-constable-photo-signature",
+      "name": "Bihar Police Constable (CSBC)",
+      "category": "Police",
+      "portal": "csbc.bihar.gov.in",
+      "docs": {
+        "photo": {
+          "format": "jpg",
+          "minKB": 15,
+          "maxKB": 25,
+          "targetKB": 21,
+          "width": 276,
+          "height": 354,
+          "mode": "none",
+          "notes": "Colour photo on a white background, taken within the last two months.",
+          "notesHi": "सफ़ेद बैकग्राउंड पर रंगीन फोटो, पिछले दो महीने के अंदर खींची हुई।"
+        },
+        "signature": {
+          "format": "jpg",
+          "minKB": 15,
+          "maxKB": 25,
+          "targetKB": 20,
+          "width": 350,
+          "height": 150,
+          "mode": "none",
+          "notes": "Your signature in English, on a white background.",
+          "notesHi": "अंग्रेज़ी में आपका सिग्नेचर, सफ़ेद बैकग्राउंड पर।",
+          "label": "Signature (English)",
+          "labelHi": "सिग्नेचर (अंग्रेज़ी)"
+        },
+        "signatureHindi": {
+          "format": "jpg",
+          "minKB": 15,
+          "maxKB": 25,
+          "targetKB": 20,
+          "width": 350,
+          "height": 150,
+          "mode": "none",
+          "notes": "Your signature in Hindi, uploaded as a separate file.",
+          "notesHi": "हिंदी में आपका सिग्नेचर, अलग फ़ाइल में अपलोड होता है।",
+          "label": "Signature (Hindi)",
+          "labelHi": "सिग्नेचर (हिंदी)"
+        }
+      },
+      "confidence": "high",
+      "source": "https://csbc.bihar.gov.in/Advt/Advt-01-2026-Special%20Branch%20Constable.pdf",
+      "publicNote": "From CSBC constable notice 01/2026. A new notice can change these sizes, so check it before you apply.",
+      "publicNoteHi": "CSBC के सिपाही विज्ञापन 01/2026 से। नए विज्ञापन में साइज बदल सकता है, इसलिए आवेदन से पहले जाँच लें।",
+      "checked": "2026-12-23",
+      "seoName": "Bihar Police Constable"
+    },
+    {
+      "slug": "upsssc-pet-photo-signature",
+      "name": "UPSSSC PET",
+      "category": "State exams",
+      "portal": "upsssc.gov.in",
+      "docs": {
+        "photo": {
+          "format": "jpg",
+          "minKB": 50,
+          "maxKB": 100,
+          "targetKB": 75,
+          "width": 413,
+          "height": 531,
+          "mode": "none",
+          "notes": "3.5 × 4.5 cm.",
+          "notesHi": "3.5 × 4.5 cm।"
+        },
+        "signature": {
+          "format": "jpg",
+          "minKB": 20,
+          "maxKB": 50,
+          "targetKB": 40,
+          "width": 413,
+          "height": 177,
+          "mode": "none",
+          "notes": "3.5 × 1.5 cm. Sign in full; initials or CAPITAL letters are not accepted.",
+          "notesHi": "3.5 × 1.5 cm। पूरा सिग्नेचर करें; सिर्फ़ इनिशियल या CAPITAL अक्षर मान्य नहीं।"
+        }
+      },
+      "confidence": "high",
+      "source": "https://upsssc.gov.in/GuidLineUploadPhoto.htm",
+      "publicNote": "From UPSSSC's own photo and signature scanning guidelines.",
+      "publicNoteHi": "UPSSSC की अपनी फोटो और सिग्नेचर स्कैन गाइडलाइन से।",
+      "checked": "2026-12-23"
+    },
+    {
+      "slug": "rpsc-signature",
+      "name": "RPSC (OTR)",
+      "category": "State PSC",
+      "portal": "sso.rajasthan.gov.in",
+      "livePhoto": true,
+      "docs": {
+        "signature": {
+          "format": "jpg",
+          "minKB": 20,
+          "maxKB": 50,
+          "targetKB": 35,
+          "width": 420,
+          "height": 120,
+          "mode": "range",
+          "notes": "Full signature in English.",
+          "notesHi": "अंग्रेज़ी में पूरा सिग्नेचर।",
+          "pxRange": [
+            280,
+            560
+          ],
+          "label": "Signature (English)",
+          "labelHi": "सिग्नेचर (अंग्रेज़ी)"
+        },
+        "signatureHindi": {
+          "format": "jpg",
+          "minKB": 20,
+          "maxKB": 50,
+          "targetKB": 35,
+          "width": 420,
+          "height": 120,
+          "mode": "range",
+          "notes": "Full signature in Hindi, uploaded as a separate file.",
+          "notesHi": "हिंदी में पूरा सिग्नेचर, अलग फ़ाइल में अपलोड होता है।",
+          "pxRange": [
+            280,
+            560
+          ],
+          "label": "Signature (Hindi)",
+          "labelHi": "सिग्नेचर (हिंदी)"
+        },
+        "thumb": {
+          "format": "jpg",
+          "minKB": 20,
+          "maxKB": 50,
+          "targetKB": 35,
+          "width": 240,
+          "height": 240,
+          "mode": "none",
+          "notes": "Left thumb, clear ridges.",
+          "notesHi": "बायाँ अंगूठा, लकीरें साफ़ दिखें।"
+        }
+      },
+      "confidence": "high",
+      "source": "https://rpsc.rajasthan.gov.in/Static/InformationForCandidates/OTR_Manual_English.pdf",
+      "publicNote": "From RPSC's One Time Registration (OTR) guide dated 19 May 2026. OTR also asks for a handwritten specimen as a PDF of 100–200 KB.",
+      "publicNoteHi": "RPSC की 19 मई 2026 की वन टाइम रजिस्ट्रेशन (OTR) गाइड से। OTR में हाथ से लिखा नमूना भी 100–200 KB की PDF में माँगा जाता है।",
+      "checked": "2026-12-23",
+      "seoName": "RPSC"
+    },
+    {
+      "slug": "ugc-net-photo-signature",
+      "name": "UGC NET",
+      "category": "NTA",
+      "portal": "ugcnet.nta.nic.in",
+      "livePhoto": true,
+      "docs": {
+        "photo": {
+          "format": "jpg",
+          "minKB": 10,
+          "maxKB": 200,
+          "targetKB": 80,
+          "width": 413,
+          "height": 531,
+          "mode": "none",
+          "notes": "White background, about 80% face with both ears visible, no mask. Colour or black and white.",
+          "notesHi": "सफ़ेद बैकग्राउंड, चेहरा लगभग 80%, दोनों कान दिखें, मास्क नहीं। रंगीन या ब्लैक एंड व्हाइट।"
+        },
+        "signature": {
+          "format": "jpg",
+          "minKB": 10,
+          "maxKB": 50,
+          "targetKB": 30,
+          "width": 413,
+          "height": 177,
+          "mode": "none",
+          "notes": "Sign on white paper.",
+          "notesHi": "सफ़ेद काग़ज़ पर साइन करें।"
+        }
+      },
+      "confidence": "high",
+      "source": "https://cdnbbsr.s3waas.gov.in/s301eee509ee2f68dc6014898c309e86bf/uploads/2026/10/202610081852912625.pdf",
+      "publicNote": "From NTA's UGC NET December 2026 bulletin.",
+      "publicNoteHi": "NTA के UGC NET दिसंबर 2026 बुलेटिन से।",
+      "checked": "2026-12-23"
     }
   ]
 }

@@ -27,7 +27,9 @@
 const KB = 1024;
 
 
-const INK_DOCS = new Set(["signature", "thumb", "declaration"]);
+// "Signature (Hindi)" → "signature (Hindi)"
+const lowerFirst = (l) => l.charAt(0).toLowerCase() + l.slice(1);
+const INK_DOCS = new Set(["signature", "signatureHindi", "thumb", "declaration"]);
 let uploadAiPromise = null;
 
 function loadUploadAI() {
@@ -111,13 +113,13 @@ function syncBackgroundRow(resultEl, aiResult) {
 const EXAM_TEXT = {
   en: {
     clean: "<b>Clean up paper &amp; shadows</b> — pure white background, darker ink. Turn off if you already have a clean scan.",
-    drop: (l) => `Drop your ${l.toLowerCase()} here`, orClick: "or click to choose", processing: "Processing…",
-    replace: (l) => `Replace ${l.toLowerCase()}`, dims: "Dimensions", format: "Format", fileSize: "File size",
+    drop: (l) => `Drop your ${lowerFirst(l)} here`, orClick: "or click to choose", processing: "Processing…",
+    replace: (l) => `Replace ${lowerFirst(l)}`, dims: "Dimensions", format: "Format", fileSize: "File size",
     within: "within", vs: "vs", cleanup: "Clean-up", noInk: "no clear ink found — used your photo as is",
     cleaned: (ink) => `paper &amp; shadows removed · ${ink} ink`, ink: "Ink", bg: "Background",
     bgOk: "looks plain & light", bgCheck: "may not be plain — check",
     ready: (n) => `Ready for ${n}`, recheckAll: "Check the flagged item before uploading", pass: "Pass", recheck: "Recheck",
-    download: (l) => `Download ${l.toLowerCase()}`, downloaded: "Downloaded — upload this one",
+    download: (l) => `Download ${lowerFirst(l)}`, downloaded: "Downloaded — upload this one",
     aiBtn: "Check for rejection reasons", aiNote: "AI face check · runs on your device · one-time ~4 MB download",
     aiFail: "Couldn't run the check: ", rejected: 'Portal rejected it? <a href="fix-rejection.html">Fix the rejection →</a>',
     badFile: "Could not read that file — try a JPG or PNG", alt: (l) => `fixed ${l}`,

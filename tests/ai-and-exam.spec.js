@@ -56,6 +56,39 @@ for (const [file, key] of [["tnpsc-photo-signature.html", "photo"], ["dsssb-phot
   });
 }
 
+// State exams and UGC NET: every upload box on the page makes a file inside the official band.
+for (const [file, bands] of [
+  ["up-police-constable-signature.html", { signature: [30, 50] }],
+  ["bihar-police-constable-photo-signature-hindi.html", { photo: [15, 25], signature: [15, 25], signatureHindi: [15, 25] }],
+  ["upsssc-pet-photo-signature.html", { photo: [50, 100], signature: [20, 50] }],
+  ["rpsc-signature.html", { signature: [20, 50], signatureHindi: [20, 50], thumb: [20, 50] }],
+  ["ugc-net-photo-signature.html", { photo: [10, 200], signature: [10, 50] }],
+]) {
+  test(`exam page fixes every document to the official band (${file})`, async ({ page }) => {
+    await page.goto("/" + file);
+    const docs = JSON.parse(await page.locator("#exam-spec").textContent()).docs;
+    expect(Object.fromEntries(Object.entries(docs).map(([k, d]) => [k, [d.minKB, d.maxKB]]))).toEqual(bands);
+    const boxes = page.locator('.drop input[type="file"]');
+    await expect(boxes).toHaveCount(Object.keys(bands).length);
+    for (const [i, [key, [min, max]]] of Object.entries(bands).entries()) {
+      await boxes.nth(i).setInputFiles(await imageFile(page, key === "photo" ? { w: 1500, h: 2000 } : { w: 1400, h: 600, face: false }));
+      const out = await download(page, () => page.locator(".result.show .dl").nth(i).click());
+      expect(imageSize(out.bytes)).toMatchObject({ w: docs[key].width, h: docs[key].height, type: "jpeg" });
+      expect(out.bytes.length).toBeGreaterThanOrEqual(min * 1024);
+      expect(out.bytes.length).toBeLessThanOrEqual(max * 1000);
+    }
+  });
+}
+
+test("SureAI finds the state exams and UGC NET", async ({ page }) => {
+  await page.goto("/index.html");
+  await page.waitForFunction(() => window.SureAI);
+  const pages = await page.evaluate(() => ["up police signature size", "bihar police photo size", "upsssc pet photo size", "rpsc signature size", "ugc net photo size", "upsc photo size", "neet photo size"]
+    .map((q) => window.SureAI.answer(q).cards[0].page));
+  expect(pages).toEqual(["up-police-constable-signature.html", "bihar-police-constable-photo-signature.html", "upsssc-pet-photo-signature.html",
+    "rpsc-signature.html", "ugc-net-photo-signature.html", "upsc-cse-photo-signature.html", "neet-ug-photo-signature.html"]);
+});
+
 /** A phone photo of a pen signature on slightly shaded paper. */
 async function signaturePhoto(page) {
   const b64 = await page.evaluate(() => {

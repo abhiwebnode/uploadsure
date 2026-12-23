@@ -129,6 +129,11 @@ const SEARCH_INDEX = [
   { title: "PAN Card (Protean / NSDL)", page: "pan-card-nsdl-photo-signature.html", category: "Portal", keywords: "pan card protean nsdl photo signature size kb resize" },
   { title: "PAN Card (UTIITSL)", page: "pan-card-uti-photo-signature.html", category: "Portal", keywords: "pan card utiitsl uti photo signature size kb resize" },
   { title: "India Post GDS", page: "india-post-gds-photo-signature.html", category: "Portal", keywords: "india post gds photo signature size kb resize" },
+  { title: "UP Police Constable", page: "up-police-constable-signature.html", category: "Portal", keywords: "up police constable uppbpb upprpb sipahi signature size kb resize" },
+  { title: "Bihar Police Constable", page: "bihar-police-constable-photo-signature.html", category: "Portal", keywords: "bihar police constable csbc sipahi photo hindi english signature size kb resize" },
+  { title: "UPSSSC PET", page: "upsssc-pet-photo-signature.html", category: "Portal", keywords: "upsssc pet up lekhpal otr photo signature size kb resize" },
+  { title: "RPSC (OTR)", page: "rpsc-signature.html", category: "Portal", keywords: "rpsc ras rajasthan otr sso signature thumb hindi english size kb resize" },
+  { title: "UGC NET", page: "ugc-net-photo-signature.html", category: "Portal", keywords: "ugc net jrf nta photo signature size kb resize" },
 ];
 
 /* ── CATEGORY COLOURS ── */
