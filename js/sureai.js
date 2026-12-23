@@ -194,6 +194,10 @@
 
   /* ---------- Exams ---------- */
   const EXAMS = [
+    ["cuet pg", "cuet-pg-photo-signature.html", "CUET PG"],
+    ["neet pg|nbems|नीट पीजी", "neet-pg-photo-signature.html", "NEET PG"],
+    ["uppsc|यूपीपीएससी", "uppsc-photo-signature.html", "UPPSC"],
+    ["mpsc|एमपीएससी", "mpsc-photo-signature.html", "MPSC"],
     ["ssc cgl|cgl", "ssc-cgl-signature.html", "SSC CGL"],
     ["chsl|mts|ssc gd|gd constable", "ssc-chsl-signature.html", "SSC CHSL / MTS / GD"],
     ["ssc|एसएससी", "ssc-cgl-signature.html", "SSC CGL"],

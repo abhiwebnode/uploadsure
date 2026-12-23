@@ -206,7 +206,7 @@ function renderExamDocs(exam, body, opts = {}) {
             value: bg.isPlain && bg.isLight ? EXAM_T.bgOk : EXAM_T.bgCheck });
         }
         const allOk = checks.every((c) => c.ok);
-        const filename = `${exam.fileBase}_${key}_${doc.width}x${doc.height}.jpg`;
+        const filename = doc.saveAs || `${exam.fileBase}_${key}_${doc.width}x${doc.height}.jpg`;
         if (opts.onReady) opts.onReady(key, blob, filename);
         const url = URL.createObjectURL(blob);
 

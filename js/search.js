@@ -134,6 +134,10 @@ const SEARCH_INDEX = [
   { title: "UPSSSC PET", page: "upsssc-pet-photo-signature.html", category: "Portal", keywords: "upsssc pet up lekhpal otr photo signature size kb resize" },
   { title: "RPSC (OTR)", page: "rpsc-signature.html", category: "Portal", keywords: "rpsc ras rajasthan otr sso signature thumb hindi english size kb resize" },
   { title: "UGC NET", page: "ugc-net-photo-signature.html", category: "Portal", keywords: "ugc net jrf nta photo signature size kb resize" },
+  { title: "CUET PG 2027", page: "cuet-pg-photo-signature.html", category: "Portal", keywords: "cuet pg 2027 nta photo signature size kb resize" },
+  { title: "UPPSC (OTR)", page: "uppsc-photo-signature.html", category: "Portal", keywords: "uppsc pcs ro aro otr photo signature size kb resize" },
+  { title: "MPSC (Maharashtra)", page: "mpsc-photo-signature.html", category: "Portal", keywords: "mpsc maharashtra rajyaseva photo signature size kb pixel resize" },
+  { title: "NEET PG", page: "neet-pg-photo-signature.html", category: "Portal", keywords: "neet pg nbems photo signature thumb size kb resize" },
 ];
 
 /* ── CATEGORY COLOURS ── */

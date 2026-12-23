@@ -63,6 +63,10 @@ for (const [file, bands] of [
   ["upsssc-pet-photo-signature.html", { photo: [50, 100], signature: [20, 50] }],
   ["rpsc-signature.html", { signature: [20, 50], signatureHindi: [20, 50], thumb: [20, 50] }],
   ["ugc-net-photo-signature.html", { photo: [10, 200], signature: [10, 50] }],
+  ["cuet-pg-photo-signature.html", { photo: [10, 200], signature: [10, 50] }],
+  ["uppsc-photo-signature.html", { photo: [10, 50], signature: [10, 30] }],
+  ["mpsc-photo-signature-hindi.html", { photo: [5, 50], signature: [5, 50] }],
+  ["neet-pg-photo-signature.html", { photo: [20, 80], signature: [20, 80], thumb: [20, 80] }],
 ]) {
   test(`exam page fixes every document to the official band (${file})`, async ({ page }) => {
     await page.goto("/" + file);
@@ -83,10 +87,24 @@ for (const [file, bands] of [
 test("SureAI finds the state exams and UGC NET", async ({ page }) => {
   await page.goto("/index.html");
   await page.waitForFunction(() => window.SureAI);
-  const pages = await page.evaluate(() => ["up police signature size", "bihar police photo size", "upsssc pet photo size", "rpsc signature size", "ugc net photo size", "upsc photo size", "neet photo size"]
+  const pages = await page.evaluate(() => ["up police signature size", "bihar police photo size", "upsssc pet photo size", "rpsc signature size", "ugc net photo size", "upsc photo size", "neet photo size", "cuet pg photo size", "cuet photo size", "neet pg signature size", "uppsc photo size", "mpsc photo size"]
     .map((q) => window.SureAI.answer(q).cards[0].page));
   expect(pages).toEqual(["up-police-constable-signature.html", "bihar-police-constable-photo-signature.html", "upsssc-pet-photo-signature.html",
-    "rpsc-signature.html", "ugc-net-photo-signature.html", "upsc-cse-photo-signature.html", "neet-ug-photo-signature.html"]);
+    "rpsc-signature.html", "ugc-net-photo-signature.html", "upsc-cse-photo-signature.html", "neet-ug-photo-signature.html",
+    "cuet-pg-photo-signature.html", "cuet-ug-photo-signature.html", "neet-pg-photo-signature.html", "uppsc-photo-signature.html", "mpsc-photo-signature.html"]);
+});
+
+// MPSC: names of 10 characters or less, no special characters. UPPSC: 200 DPI, RRB: 100 DPI.
+test("exam files carry the portal's file name and DPI", async ({ page }) => {
+  const make = async (url) => {
+    await page.goto(url);
+    await page.locator('.drop input[type="file"]').first().setInputFiles(await imageFile(page, { w: 1500, h: 2000 }));
+    return download(page, () => page.locator(".result.show .dl").first().click());
+  };
+  const dpi = (b) => { const i = b.indexOf("JFIF\0"); return [b[i + 7], b.readUInt16BE(i + 8)]; }; // [unit 1 = inch, x density]
+  expect((await make("/mpsc-photo-signature.html")).name).toBe("photo.jpg");
+  expect(dpi(Buffer.from((await make("/uppsc-photo-signature.html")).bytes))).toEqual([1, 200]);
+  expect(dpi(Buffer.from((await make("/rrb-ntpc-signature.html")).bytes))).toEqual([1, 100]);
 });
 
 /** A phone photo of a pen signature on slightly shaded paper. */

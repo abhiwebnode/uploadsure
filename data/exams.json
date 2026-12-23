@@ -955,6 +955,183 @@
       "publicNote": "From NTA's UGC NET December 2026 bulletin.",
       "publicNoteHi": "NTA के UGC NET दिसंबर 2026 बुलेटिन से।",
       "checked": "2026-12-23"
+    },
+    {
+      "slug": "cuet-pg-photo-signature",
+      "name": "CUET PG 2027",
+      "category": "NTA",
+      "portal": "nta.gov.in",
+      "livePhoto": true,
+      "docs": {
+        "photo": {
+          "format": "jpg",
+          "minKB": 10,
+          "maxKB": 200,
+          "targetKB": 80,
+          "width": 413,
+          "height": 531,
+          "mode": "none",
+          "notes": "Colour photo on a white background, about 80% face with both ears visible, no mask.",
+          "notesHi": "सफ़ेद बैकग्राउंड पर रंगीन फोटो, चेहरा लगभग 80%, दोनों कान दिखें, मास्क नहीं।"
+        },
+        "signature": {
+          "format": "jpg",
+          "minKB": 10,
+          "maxKB": 50,
+          "targetKB": 30,
+          "width": 413,
+          "height": 177,
+          "mode": "none",
+          "notes": "Sign on white paper.",
+          "notesHi": "सफ़ेद काग़ज़ पर साइन करें।"
+        }
+      },
+      "confidence": "high",
+      "source": "https://nta.gov.in/uploads/Information_Bulletion_of_CUET_PG_2027_e9d18801d9.pdf",
+      "publicNote": "From NTA's CUET PG 2027 bulletin. Keep prints of the same photo; you need them on exam day.",
+      "publicNoteHi": "NTA के CUET PG 2027 बुलेटिन से। इसी फोटो के प्रिंट रखें; परीक्षा के दिन चाहिए होंगे।",
+      "checked": "2026-12-23"
+    },
+    {
+      "slug": "uppsc-photo-signature",
+      "name": "UPPSC (OTR)",
+      "category": "State PSC",
+      "portal": "uppsc.up.nic.in",
+      "docs": {
+        "photo": {
+          "format": "jpg",
+          "minKB": 10,
+          "maxKB": 50,
+          "targetKB": 40,
+          "width": 394,
+          "height": 472,
+          "mode": "preferred",
+          "notes": "5 × 6 cm at 200 DPI, colour. Official limit: under 50 KB, no minimum given.",
+          "notesHi": "5 × 6 cm, 200 DPI, रंगीन। आधिकारिक सीमा: 50 KB से कम, न्यूनतम नहीं दिया गया।",
+          "dpi": 200
+        },
+        "signature": {
+          "format": "jpg",
+          "minKB": 10,
+          "maxKB": 30,
+          "targetKB": 22,
+          "width": 472,
+          "height": 236,
+          "mode": "preferred",
+          "notes": "6 × 3 cm at 200 DPI. Official limit: under 30 KB, no minimum given.",
+          "notesHi": "6 × 3 cm, 200 DPI। आधिकारिक सीमा: 30 KB से कम, न्यूनतम नहीं दिया गया।",
+          "dpi": 200
+        }
+      },
+      "confidence": "high",
+      "source": "https://uppsc.up.nic.in/CMS/OTR_DOC/OTR_PHOTO_INSTRUCTION.pdf",
+      "publicNote": "From UPPSC's One Time Registration (OTR) photo and signature instructions.",
+      "publicNoteHi": "UPPSC की वन टाइम रजिस्ट्रेशन (OTR) फोटो और सिग्नेचर गाइडलाइन से।",
+      "checked": "2026-12-23",
+      "seoName": "UPPSC"
+    },
+    {
+      "slug": "mpsc-photo-signature",
+      "name": "MPSC (Maharashtra)",
+      "category": "State PSC",
+      "portal": "mpsconline.gov.in",
+      "docs": {
+        "photo": {
+          "format": "jpg",
+          "minKB": 5,
+          "maxKB": 50,
+          "targetKB": 20,
+          "width": 130,
+          "height": 167,
+          "mode": "range",
+          "notes": "3.5 × 4.5 cm, colour, plain background (MPSC prefers blue, green or red). No shadows. Official limit: 50 KB, no minimum given.",
+          "notesHi": "3.5 × 4.5 cm, रंगीन, सादा बैकग्राउंड (MPSC नीला, हरा या लाल पसंद करता है)। परछाईं नहीं। आधिकारिक सीमा: 50 KB, न्यूनतम नहीं दिया गया।",
+          "pxRange": [
+            125,
+            130
+          ],
+          "pxHeight": [
+            150,
+            170
+          ],
+          "saveAs": "photo.jpg"
+        },
+        "signature": {
+          "format": "jpg",
+          "minKB": 5,
+          "maxKB": 50,
+          "targetKB": 15,
+          "width": 130,
+          "height": 56,
+          "mode": "range",
+          "notes": "3.5 × 1.5 cm, black ink on plain white paper. Official limit: 50 KB, no minimum given.",
+          "notesHi": "3.5 × 1.5 cm, सादे सफ़ेद काग़ज़ पर काली स्याही। आधिकारिक सीमा: 50 KB, न्यूनतम नहीं दिया गया।",
+          "pxRange": [
+            125,
+            130
+          ],
+          "pxHeight": [
+            50,
+            60
+          ],
+          "saveAs": "sign.jpg"
+        }
+      },
+      "confidence": "high",
+      "source": "https://mpsconline.gov.in/Guidelines/userManual.pdf",
+      "publicNote": "From MPSC's user manual and application instructions. File names must be 10 characters or less with no special characters, so your files are saved as photo.jpg and sign.jpg.",
+      "publicNoteHi": "MPSC के यूज़र मैनुअल और आवेदन निर्देशों से। फ़ाइल का नाम 10 अक्षर तक और बिना स्पेशल कैरेक्टर के होना चाहिए, इसलिए आपकी फ़ाइलें photo.jpg और sign.jpg नाम से सेव होती हैं।",
+      "checked": "2026-12-23",
+      "seoName": "MPSC"
+    },
+    {
+      "slug": "neet-pg-photo-signature",
+      "name": "NEET PG",
+      "category": "Medical",
+      "portal": "natboard.edu.in",
+      "livePhoto": true,
+      "docs": {
+        "photo": {
+          "format": "jpg",
+          "minKB": 20,
+          "maxKB": 80,
+          "targetKB": 60,
+          "width": 413,
+          "height": 531,
+          "mode": "none",
+          "notes": "Colour photo on a white background, not older than 3 months, face 70–80% of the frame, ears visible, no spectacles or cap. No selfie. Official limit: under 80 KB.",
+          "notesHi": "सफ़ेद बैकग्राउंड पर रंगीन फोटो, 3 महीने से पुरानी नहीं, चेहरा फ्रेम का 70–80%, कान दिखें, चश्मा या टोपी नहीं। सेल्फ़ी नहीं। आधिकारिक सीमा: 80 KB से कम।"
+        },
+        "signature": {
+          "format": "jpg",
+          "minKB": 20,
+          "maxKB": 80,
+          "targetKB": 45,
+          "width": 276,
+          "height": 118,
+          "mode": "none",
+          "notes": "Full signature in black or dark blue ink inside a 3.5 × 1.5 cm box. No initials or CAPITAL letters.",
+          "notesHi": "3.5 × 1.5 cm के बॉक्स में काली या गहरी नीली स्याही से पूरा सिग्नेचर। इनिशियल या CAPITAL अक्षर नहीं।",
+          "dpi": 200
+        },
+        "thumb": {
+          "format": "jpg",
+          "minKB": 20,
+          "maxKB": 80,
+          "targetKB": 45,
+          "width": 276,
+          "height": 118,
+          "mode": "none",
+          "notes": "Left thumb, sideways, inside a 3.5 × 1.5 cm box, blue or black ink pad. NBEMS asks for a scan, not a mobile photo. Official limit: under 80 KB.",
+          "notesHi": "बायाँ अंगूठा, आड़ा, 3.5 × 1.5 cm के बॉक्स में, नीला या काला इंक पैड। NBEMS स्कैन माँगता है, मोबाइल फोटो नहीं। आधिकारिक सीमा: 80 KB से कम।",
+          "dpi": 200
+        }
+      },
+      "confidence": "high",
+      "source": "https://nbe.edu.in/IB/Image%20Upload%20Instructions.pdf",
+      "publicNote": "From the NBEMS image upload instructions, which NEET PG 2026 used. Check again when the next bulletin comes out.",
+      "publicNoteHi": "NBEMS के इमेज अपलोड निर्देशों से, जो NEET PG 2026 में लागू थे। अगला बुलेटिन आने पर फिर जाँच लें।",
+      "checked": "2026-12-23"
     }
   ]
 }
