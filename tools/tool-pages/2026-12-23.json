@@ -283,6 +283,11 @@
      "crop-pdf.html",
      "Crop PDF margins",
      "PDF के किनारे काटें"
+    ],
+    [
+     "rotate-image.html",
+     "Rotate or flip image",
+     "फोटो घुमाएँ या पलटें"
     ]
    ]
   },
@@ -912,8 +917,8 @@
      ],
      "ul": [
       [
-       "Signed on paper: take a photo and clean it with the <a href=\"ai-tools.html#t-sig-clean\">Signature Cleaner</a>, which makes the background white",
-       "काग़ज़ पर साइन किया है: फोटो लें और <a href=\"ai-tools.html#t-sig-clean\">सिग्नेचर क्लीनर</a> से साफ़ करें, जो बैकग्राउंड सफ़ेद करता है"
+       "Signed on paper: take a photo and clean it with the <a href=\"signature-cleaner.html\">Signature Cleaner</a>, which makes the background white",
+       "काग़ज़ पर साइन किया है: फोटो लें और <a href=\"signature-cleaner.html\">सिग्नेचर क्लीनर</a> से साफ़ करें, जो बैकग्राउंड सफ़ेद करता है"
       ],
       [
        "Want to sign on the screen: draw it with the <a href=\"signature-maker.html\">Signature maker</a>",
@@ -1288,6 +1293,11 @@
      "exam-photo-size.html",
      "Photo and signature size for every exam",
      "हर परीक्षा का फोटो और सिग्नेचर साइज"
+    ],
+    [
+     "rotate-image.html",
+     "Rotate or flip image",
+     "फोटो घुमाएँ या पलटें"
     ]
    ]
   },

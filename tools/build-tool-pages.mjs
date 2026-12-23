@@ -25,6 +25,9 @@ const HUBS = {
 };
 const NOTE = "<b>Your file never leaves your phone.</b> Most online tools upload your file to their server. UploadSure works inside your browser, so nothing is uploaded, and it works offline too.";
 const PRIVATE = ["Is my file uploaded anywhere?", "No. Everything happens inside your browser and the file never leaves your device. After the first visit the tool also works offline."];
+// Tools marked "ai" fetch a model or engine the first time they run.
+const PRIVATE_AI = ["Is my photo uploaded anywhere?", "No. The tool itself downloads to your device the first time you use it, and your photo never leaves it. After that it also works offline.",
+  "क्या मेरी फोटो कहीं अपलोड होती है?", "नहीं। पहली बार इस्तेमाल करने पर टूल आपके डिवाइस पर डाउनलोड होता है, और आपकी फोटो डिवाइस से बाहर नहीं जाती। उसके बाद यह बिना इंटरनेट भी चलता है।"];
 
 /** The <div class="card tool" id="..."> block of a hub page, tags balanced. */
 function card(hubFile, id) {
@@ -63,7 +66,7 @@ function build(p) {
   const hub = HUBS[p.hub];
   const url = SITE + p.file;
   const crumb = (i) => `<a href="index.html">${["Home", "होम"][i]}</a> / <a href="${hub.file}">${hub.name[i]}</a> / <span>${p.crumb[i]}</span>`;
-  const faqs = [...p.faq.map(([q, a]) => [t(q), t(a)]), PRIVATE];
+  const faqs = [...p.faq.map(([q, a]) => [t(q), t(a)]), p.ai ? [t([PRIVATE_AI[0], PRIVATE_AI[2]]), t([PRIVATE_AI[1], PRIVATE_AI[3]])] : PRIVATE];
   const title = t([`${p.title[0]} | UploadSure`, `${p.title[1]} | UploadSure`]);
   if (plain(title).length > 75) console.warn(`${p.file}: long title (${plain(title).length})`);
   if (p.description.length > 160) console.warn(`${p.file}: long description (${p.description.length})`);

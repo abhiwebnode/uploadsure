@@ -326,7 +326,7 @@ function initFaceBlurAiTool() {
    3. PASSPORT & ID PHOTO MAKER (With Drag & Pan)
    ================================================================ */
 const PASSPORT_SPECS = [
-  { label: "India (51×51 mm)",           w: 600,  h: 600,  bg: "#ffffff" },
+  { label: "India (35×45 mm)",           w: 630,  h: 810,  bg: "#ffffff" },
   { label: "US Passport (2×2 in)",        w: 600,  h: 600,  bg: "#ffffff" },
   { label: "UK (35×45 mm)",               w: 413,  h: 531,  bg: "#ffffff" },
   { label: "Schengen / EU (35×45 mm)",    w: 413,  h: 531,  bg: "#ffffff" },

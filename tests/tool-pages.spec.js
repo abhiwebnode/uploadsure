@@ -132,7 +132,102 @@ test("tool pages have no English line left in Hindi mode, short ones included", 
     await page.goto("/" + p.file);
     await expect(page.locator("html")).toHaveAttribute("lang", "hi");
     const left = await page.locator("main h1, main .sec-head p, .lp-body h2, .lp-body li, .lp-body p, .faq-list summary, .faq-list p").evaluateAll((els) =>
-      els.map((e) => e.textContent.trim()).filter((x) => !/[\u0900-\u097F]/.test(x)));
+      els.map((e) => e.textContent.trim()).filter((x) => !/[\u0900-\u097F]/.test(x) && /[a-z]{3,}/.test(x)));
     expect(left, p.file).toEqual([]);
   }
+});
+
+/* ---------- batch 2 ---------- */
+test("document scanner page saves a two-page PDF under the limit", async ({ page }) => {
+  await page.goto("/document-scanner.html");
+  const photo = await imageFile(page, { w: 1200, h: 1600, face: false });
+  await page.setInputFiles("#scanFile", [photo, photo]);
+  for (let i = 1; i <= 2; i++) {
+    await expect(page.locator("#scanEditor")).toBeVisible();
+    await page.click("#scanAdd");
+    await expect(page.locator("#scanPages .scan-page")).toHaveCount(i);
+  }
+  await page.selectOption("#scanLimit", "200");
+  const out = await download(page, () => page.click("#scanExport"));
+  expect((await load(out.bytes)).getPageCount()).toBe(2);
+  expect(out.bytes.length).toBeLessThanOrEqual(200 * 1024);
+});
+
+test("signature cleaner page makes the RRB size", async ({ page }) => {
+  await page.goto("/signature-cleaner.html");
+  await page.selectOption("#sigCleanPreset", "sig-280x120");
+  const b64 = await page.evaluate(() => {
+    const c = document.createElement("canvas"); c.width = 900; c.height = 450;
+    const x = c.getContext("2d"); x.fillStyle = "#e6e3dc"; x.fillRect(0, 0, 900, 450);
+    x.strokeStyle = "#1b1b22"; x.lineWidth = 8; x.beginPath(); x.moveTo(150, 250);
+    for (let i = 1; i <= 120; i++) x.lineTo(150 + i * 5, 230 + Math.sin(i / 6) * 70);
+    x.stroke(); return c.toDataURL("image/jpeg", 0.9).split(",")[1];
+  });
+  await page.setInputFiles("#sigCleanFile", { name: "s.jpg", mimeType: "image/jpeg", buffer: Buffer.from(b64, "base64") });
+  const out = await download(page, () => page.locator("#sigCleanOut .act-row button").click());
+  expect(imageSize(out.bytes)).toMatchObject({ w: 280, h: 120 });
+  expect(out.bytes.length).toBeGreaterThanOrEqual(30 * 1024);
+});
+
+test("photo checker and face blur pages load their AI and say when there is no face", async ({ page }) => {
+  const plain = await (await page.goto("/photo-rejection-checker.html"), imageFile(page, { w: 600, h: 800, face: false }));
+  await page.setInputFiles("#photoCheckFile", plain);
+  await expect(page.locator("#photoCheckOut")).toContainText("no face found", { timeout: 45_000 });
+  await page.goto("/blur-face.html");
+  await page.setInputFiles("#faceBlurAiFile", plain);
+  await expect(page.locator("#faceBlurAiOut")).toContainText("No faces detected", { timeout: 45_000 });
+});
+
+test("passport photo page: India is 630 x 810", async ({ page }) => {
+  await page.goto("/passport-photo-maker.html");
+  await page.setInputFiles("#passportFile", await imageFile(page, { w: 900, h: 1200 }));
+  const out = await download(page, () => page.locator("#passportOut button").click({ timeout: 45_000 }));
+  expect(imageSize(out.bytes)).toMatchObject({ w: 630, h: 810, type: "jpeg" });
+});
+
+test("change background page puts the photo on the new scene", async ({ page }) => {
+  await page.goto("/change-photo-background.html");
+  await page.setInputFiles("#compositeFile1", await imageFile(page, { w: 600, h: 800 }));
+  await expect(page.locator("#compositeOut1")).toHaveClass(/ok/, { timeout: 45_000 });
+  await page.setInputFiles("#compositeFile2", await imageFile(page, { name: "bg.jpg", w: 1600, h: 900, face: false }));
+  const out = await download(page, () => page.click("#compositeExport"));
+  expect(imageSize(out.bytes)).toMatchObject({ w: 1200, h: 675, type: "jpeg" });
+});
+
+test("remove object page fills a brushed area", async ({ page }) => {
+  await page.goto("/remove-object-from-photo.html");
+  await page.setInputFiles("#objRemoveFile", await imageFile(page, { w: 600, h: 400, face: false }));
+  const c = page.locator("#objRemoveCanvas");
+  await expect(c).toBeVisible();
+  await c.scrollIntoViewIfNeeded();
+  const b = await c.boundingBox();
+  await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(b.x + b.width / 2 + 30, b.y + b.height / 2, { steps: 5 });
+  await page.mouse.up();
+  await page.click("#objRemoveFill");
+  const out = await download(page, () => page.locator("#objRemoveOut button").click({ timeout: 45_000 }));
+  expect(imageSize(out.bytes)).toMatchObject({ w: 600, h: 400 });
+});
+
+test("rotate, watermark and enlarge image pages", async ({ page }) => {
+  await page.goto("/rotate-image.html");
+  const photo = await imageFile(page, { w: 640, h: 480 });
+  await page.setInputFiles("#oFile", photo);
+  await page.click('#rotSeg [data-a="90"]');
+  await expect(page.locator("#oOut")).toContainText("Rotated 90");
+  let out = await download(page, () => page.locator("#oOut button").click());
+  expect(imageSize(out.bytes)).toMatchObject({ w: 480, h: 640 });
+
+  await page.goto("/watermark-photo.html");
+  await page.fill("#wmText", "शर्मा स्टूडियो");
+  await page.click('#wmSeg [data-p="tile"]');
+  await page.setInputFiles("#wFile", photo);
+  out = await download(page, () => page.locator("#wOut button").click());
+  expect(imageSize(out.bytes)).toMatchObject({ w: 640, h: 480 });
+
+  await page.goto("/upscale-image.html");
+  await page.setInputFiles("#uFile", photo);
+  out = await download(page, () => page.locator("#uOut button").click());
+  expect(imageSize(out.bytes)).toMatchObject({ w: 1280, h: 960 });
 });

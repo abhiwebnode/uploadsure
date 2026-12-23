@@ -217,15 +217,13 @@ const PORTAL_SPECS = [
       {
         key: "photoIndia",
         label: "India",
-        width: 400,
-        height: 400,
+        width: 630,
+        height: 810,
         minKilobytes: 10,
-        maxKilobytes: 300,
+        maxKilobytes: 250,
         mimeType: "image/jpeg",
         checkBackground: true,
-        estimatedPx: true,
-        estimatedSize: true,
-        note: "2×2in (51×51mm), white background, face should fill 80–85% of the frame."
+        note: "35×45 mm (630×810 px), white background, face should fill 80–85% of the frame."
       },
       {
         key: "photoUK",
@@ -783,4 +781,4 @@ function initApplicationPack() {
       "Opening your email app…"
     );
   };
-}
+}

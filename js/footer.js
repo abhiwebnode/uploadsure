@@ -50,13 +50,13 @@
 
   const AI_LINKS = [
     { href: "remove-background.html",    label: "Background Remover" },
-    { href: "ai-tools.html#t-ai-face",    label: "Face Blur" },
-    { href: "ai-tools.html#t-passport",   label: "Passport Photo" },
-    { href: "ai-tools.html#t-obj-remove", label: "Object Remover" },
-    { href: "ai-tools.html#t-composite",  label: "Photo Composite" },
-    { href: "ai-tools.html#t-photo-check", label: "Photo Rejection Checker" },
-    { href: "ai-tools.html#t-sig-clean",   label: "Signature Cleaner" },
-    { href: "ai-tools.html#t-doc-scan",    label: "Document Scanner" },
+    { href: "blur-face.html",    label: "Face Blur" },
+    { href: "passport-photo-maker.html",   label: "Passport Photo" },
+    { href: "remove-object-from-photo.html", label: "Object Remover" },
+    { href: "change-photo-background.html",  label: "Photo Composite" },
+    { href: "photo-rejection-checker.html", label: "Photo Rejection Checker" },
+    { href: "signature-cleaner.html",   label: "Signature Cleaner" },
+    { href: "document-scanner.html",    label: "Document Scanner" },
   ];
 
   const PORTAL_LINKS = [
