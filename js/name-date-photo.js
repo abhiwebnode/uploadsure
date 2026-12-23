@@ -22,11 +22,12 @@
 
 const ND_PRESETS = {
   upsc:   { label: "UPSC (CSE, NDA, CDS, CAPF…)", width: 413, height: 531, minKB: 20, maxKB: 200 },
-  tnpsc:  { label: "TNPSC (Group 1, 2, 4…)",      width: 125, height: 165, minKB: 30, maxKB: 40 },
+  tnpsc:  { label: "TNPSC (Group 1, 2, 4…)",      width: 130, height: 170, minKB: 30, maxKB: 40, strip: 0.324 },
   custom: { label: "Custom size",                 width: 350, height: 450, minKB: 20, maxKB: 100 },
 };
 
-// Share of the height used by the name + date strip.
+// Share of the height used by the name + date strip. A preset with its own
+// `strip` (TNPSC: 1.5 of 4.5 cm = 55 of 170 px) uses that instead.
 const ND_STRIP = { small: 0.17, medium: 0.22, large: 0.3 };
 
 function ndFormatDate(iso, format) {
@@ -119,6 +120,7 @@ function initNameDatePhoto() {
   const readOpts = () => {
     const preset = ND_PRESETS[$("ndPreset").value] || ND_PRESETS.custom;
     const custom = $("ndPreset").value === "custom";
+    $("ndStrip").disabled = !!preset.strip; // fixed by the exam's own layout
     const num = (id, fallback) => Math.max(1, Math.round(+$(id).value || fallback));
     let name = $("ndName").value.trim().replace(/\s+/g, " ");
     if ($("ndCaps").checked) name = name.toUpperCase();
@@ -129,7 +131,7 @@ function initNameDatePhoto() {
       maxKB: custom ? num("ndMaxKB", preset.maxKB) : preset.maxKB,
       name,
       dateText: ndFormatDate($("ndDate").value, $("ndFormat").value),
-      strip: ND_STRIP[$("ndStrip").value] || ND_STRIP.medium,
+      strip: preset.strip || ND_STRIP[$("ndStrip").value] || ND_STRIP.medium,
     };
   };
 

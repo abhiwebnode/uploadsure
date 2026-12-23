@@ -8,7 +8,7 @@ test.beforeEach(async ({ page }) => { await dismissConsent(page); errors = watch
 test.afterEach(() => expect(errors).toEqual([]));
 
 const presets = [
-  { key: "tnpsc", w: 125, h: 165, minKB: 30, maxKB: 40 },
+  { key: "tnpsc", w: 130, h: 170, minKB: 30, maxKB: 40 },
   { key: "upsc", w: 413, h: 531, minKB: 20, maxKB: 200 },
 ];
 

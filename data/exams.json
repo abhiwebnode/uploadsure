@@ -59,7 +59,7 @@
       "name": "DSSSB",
       "category": "DSSSB",
       "portal": "dsssbonline.nic.in",
-      "checked": "2026-12-13",
+      "checked": "2026-12-23",
       "bothThumbs": true,
       "docs": {
         "postcardPhoto": {
@@ -94,8 +94,8 @@
           "width": 140,
           "height": 110,
           "mode": "preferred",
-          "notes": "Older notices said 110×140 px and up to 40 KB; recent ones 140×110 px, up to 20 KB. This file fits both limits.",
-          "notesHi": "पुराने नोटिस में 110×140 px और 40 KB तक था; नए में 140×110 px, 20 KB तक। यह फ़ाइल दोनों सीमाओं में आती है।"
+          "notes": "Up to 20 KB, which is inside every limit we found.",
+          "notesHi": "20 KB तक, जो हमें मिली हर सीमा के अंदर है।"
         },
         "thumb": {
           "format": "jpg",
@@ -111,7 +111,10 @@
           "labelHi": "अंगूठे का निशान (बायाँ / दायाँ)"
         }
       },
-      "confidence": "verify"
+      "confidence": "verify",
+      "source": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/gen_inst_1.pdf",
+      "publicNote": "DSSSB's official instructions confirm the postcard photo and thumb sizes. They give the signature as 110×140 px, up to 40 KB; other sources say 140×110 px. Follow the size shown on the upload page.",
+      "publicNoteHi": "DSSSB के आधिकारिक निर्देश पोस्टकार्ड फोटो और अंगूठे के साइज की पुष्टि करते हैं। उनमें सिग्नेचर 110×140 px, 40 KB तक है; दूसरे स्रोत 140×110 px बताते हैं। अपलोड पेज पर जो साइज दिखे वही मानें।"
     },
     {
       "slug": "upsc-cse-photo-signature",
@@ -202,7 +205,7 @@
       "name": "TNPSC (OTR, Group 1, 2, 4)",
       "category": "State PSC",
       "portal": "tnpsc.gov.in",
-      "checked": "2026-12-13",
+      "checked": "2026-12-23",
       "nameDate": true,
       "docs": {
         "photo": {
@@ -210,10 +213,10 @@
           "minKB": 30,
           "maxKB": 40,
           "targetKB": 35,
-          "width": 276,
-          "height": 354,
-          "mode": "none",
-          "notes": "3.5×4.5 cm at 200 DPI. Name and the date the photo was taken (on or after the notification date) at the bottom; no selfies. Sources give 20–50 KB or 30–40 KB, so we make 30–40 KB, which passes both."
+          "width": 130,
+          "height": 170,
+          "mode": "preferred",
+          "notes": "3.5×4.5 cm: your photo in the top 3 cm, your name and the date it was taken in the bottom 1.5 cm. Taken on or after the notification date, white background. The notice allows 20–50 KB; we make 30–40 KB."
         },
         "signature": {
           "format": "jpg",
@@ -226,16 +229,17 @@
           "notes": "Sign inside a 6×2 cm box on white paper, blue or black ink, scanned at 200 DPI."
         }
       },
-      "confidence": "verify",
+      "confidence": "high",
       "seoName": "TNPSC",
-      "noHindi": true
+      "noHindi": true,
+      "source": "https://www.tnpsc.gov.in/Document/english/Group%20I%20Notification%202026_E.pdf"
     },
     {
       "slug": "appsc-photo-signature",
       "name": "APPSC (OTPR)",
       "category": "State PSC",
       "portal": "psc.ap.gov.in",
-      "checked": "2026-12-13",
+      "checked": "2026-12-23",
       "nameDate": true,
       "docs": {
         "photo": {
@@ -259,9 +263,10 @@
           "notes": "3.5×1.5 cm at 200 DPI, under 30 KB."
         }
       },
-      "confidence": "verify",
+      "confidence": "high",
       "seoName": "APPSC",
-      "noHindi": true
+      "noHindi": true,
+      "source": "https://psc.ap.gov.in/Documents/NotificationDocuments/Dept_Nov_2026_Notification.pdf"
     },
     {
       "slug": "ibps-po-photo-signature",
@@ -438,30 +443,19 @@
           "width": 413,
           "height": 531,
           "mode": "none",
-          "notes": "Passport size, white bg, ~80% face incl. ears, taken after 1 Jan of exam year.",
-          "notesHi": "पासपोर्ट साइज, सफ़ेद बैकग्राउंड, कानों सहित चेहरा लगभग 80%, परीक्षा वाले साल की 1 जनवरी के बाद खींची गई।"
-        },
-        "postcardPhoto": {
-          "format": "jpg",
-          "minKB": 10,
-          "maxKB": 200,
-          "targetKB": 120,
-          "width": 800,
-          "height": 1200,
-          "mode": "none",
-          "notes": "4x6 inch, name + date printed below.",
-          "notesHi": "4×6 इंच, नीचे नाम और तारीख़ छपी हो।"
+          "notes": "Recent colour passport-size photo on a white background, about 80% face with both ears visible, taken on or after 1 January of the exam year.",
+          "notesHi": "सफ़ेद बैकग्राउंड पर हाल की रंगीन पासपोर्ट साइज फोटो, चेहरा लगभग 80% और दोनों कान दिखें, परीक्षा वाले साल की 1 जनवरी को या उसके बाद खींची गई।"
         },
         "signature": {
           "format": "jpg",
           "minKB": 10,
-          "maxKB": 30,
-          "targetKB": 20,
+          "maxKB": 100,
+          "targetKB": 40,
           "width": 400,
           "height": 150,
           "mode": "none",
-          "notes": "2026 bulletin reportedly 10-100 KB; older/other sources 4-30 KB. 10-30 window passes both.",
-          "notesHi": "2026 बुलेटिन में कथित तौर पर 10–100 KB; पुराने/दूसरे स्रोतों में 4–30 KB। 10–30 KB दोनों में पास होता है।"
+          "notes": "Full signature on white paper.",
+          "notesHi": "सफ़ेद काग़ज़ पर पूरा सिग्नेचर।"
         },
         "thumb": {
           "format": "jpg",
@@ -471,11 +465,17 @@
           "width": 1200,
           "height": 800,
           "mode": "none",
-          "notes": "Left & right hand fingers + thumb impressions. Sources say 10-200 or 50-200; target 100 passes both.",
-          "notesHi": "बाएँ और दाएँ हाथ की उँगलियों और अंगूठे के निशान। स्रोत 10–200 या 50–200 KB बताते हैं; 100 KB दोनों में पास होता है।"
+          "notes": "Left and right hand fingers and thumbs. The bulletin says 10–200 KB in one place and 50–300 KB in another, so we make 50–200 KB, which fits both.",
+          "notesHi": "बाएँ और दाएँ हाथ की उँगलियाँ और अंगूठे। बुलेटिन में एक जगह 10–200 KB और दूसरी जगह 50–300 KB लिखा है, इसलिए हम 50–200 KB बनाते हैं, जो दोनों में आता है।",
+          "label": "Fingers and thumbs (both hands)",
+          "labelHi": "उँगलियाँ और अंगूठे (दोनों हाथ)"
         }
       },
-      "confidence": "verify"
+      "confidence": "high",
+      "source": "https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/02/202602081576322299.pdf",
+      "publicNote": "From NTA's NEET UG 2026 bulletin. The 4×6 inch postcard photo is not uploaded: NTA only asks you to keep printed copies. Check the 2027 bulletin when it comes out.",
+      "publicNoteHi": "NTA के NEET UG 2026 बुलेटिन से। 4×6 इंच की पोस्टकार्ड फोटो अपलोड नहीं होती: NTA सिर्फ़ उसकी छपी कॉपी रखने को कहता है। 2027 का बुलेटिन आने पर उसे ज़रूर देखें।",
+      "checked": "2026-12-23"
     },
     {
       "slug": "jee-main-photo-signature",
@@ -491,22 +491,27 @@
           "width": 413,
           "height": 531,
           "mode": "none",
-          "notes": "3.5 x 4.5 cm. Some sources say max 300 KB; 200 is safe. Name file 'Photograph'.",
-          "notesHi": "3.5 × 4.5 cm। कुछ स्रोत अधिकतम 300 KB बताते हैं; 200 KB सुरक्षित है। फ़ाइल का नाम 'Photograph' रखें।"
+          "notes": "Recent colour passport-size photo on a white background, about 80% face with both ears visible.",
+          "notesHi": "सफ़ेद बैकग्राउंड पर हाल की रंगीन पासपोर्ट साइज फोटो, चेहरा लगभग 80% और दोनों कान दिखें।"
         },
         "signature": {
           "format": "jpg",
           "minKB": 10,
-          "maxKB": 50,
-          "targetKB": 25,
+          "maxKB": 100,
+          "targetKB": 40,
           "width": 413,
           "height": 177,
           "mode": "none",
-          "notes": "3.5 x 1.5 cm. Sources split 10-100 vs 10-50 vs 4-50; 10-50 passes all. Name 'Signature'.",
-          "notesHi": "3.5 × 1.5 cm। स्रोत 10–100, 10–50 या 4–50 KB बताते हैं; 10–50 KB सब में पास होता है। फ़ाइल का नाम 'Signature' रखें।"
+          "notes": "Full signature on white paper.",
+          "notesHi": "सफ़ेद काग़ज़ पर पूरा सिग्नेचर।"
         }
       },
-      "confidence": "verify"
+      "confidence": "high",
+      "livePhoto": true,
+      "source": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/202610241890224107.pdf",
+      "publicNote": "From NTA's JEE Main 2027 bulletin.",
+      "publicNoteHi": "NTA के JEE Main 2027 बुलेटिन से।",
+      "checked": "2026-12-23"
     },
     {
       "slug": "cuet-ug-photo-signature",
@@ -667,11 +672,13 @@
           "notesHi": "200 DPI पर 2 × 4.5 cm।"
         }
       },
-      "confidence": "verify",
+      "confidence": "high",
       "pageNote": "Official tin.nsdl.com page says max 20 KB photo / 10 KB sign. Many blogs claim 50 KB or 10-200 KB. Using the official (strictest) numbers - safe either way.",
       "seoName": "PAN Card (NSDL)",
-      "publicNote": "The official tin.nsdl.com page says at most 20 KB for the photo and 10 KB for the signature. Many blogs say 50 KB or 10–200 KB; we use the official, stricter numbers, which pass either way.",
-      "publicNoteHi": "आधिकारिक tin.nsdl.com पेज पर फोटो अधिकतम 20 KB और सिग्नेचर 10 KB लिखा है। कई ब्लॉग 50 KB या 10–200 KB बताते हैं; हम आधिकारिक, सख़्त सीमा लेते हैं, जो दोनों में पास होती है।"
+      "publicNote": "Protean's page allows at most 20 KB for the photo and 10 KB for the signature when you sign with a DSC. Its Aadhaar e-Sign route allows up to 50 KB each. These files fit both.",
+      "publicNoteHi": "Protean के पेज के अनुसार DSC से साइन करने पर फोटो अधिकतम 20 KB और सिग्नेचर 10 KB हो सकता है। आधार e-Sign में दोनों 50 KB तक चलते हैं। ये फ़ाइलें दोनों में चलती हैं।",
+      "source": "https://tin.tin.proteantech.in/pan/InstructionDSC.html",
+      "checked": "2026-12-23"
     },
     {
       "slug": "pan-card-uti-photo-signature",
@@ -687,23 +694,29 @@
           "width": 213,
           "height": 213,
           "dpi": 300,
-          "mode": "exact"
+          "mode": "exact",
+          "notes": "Colour, 300 DPI, under 30 KB.",
+          "notesHi": "रंगीन, 300 DPI, 30 KB से कम।"
         },
         "signature": {
           "format": "jpg",
           "minKB": 4,
-          "maxKB": 30,
-          "targetKB": 20,
+          "maxKB": 60,
+          "targetKB": 25,
           "width": 400,
           "height": 200,
-          "mode": "preferred"
+          "mode": "none",
+          "dpi": 600,
+          "notes": "Black ink on white, 600 DPI, under 60 KB.",
+          "notesHi": "सफ़ेद पर काली स्याही, 600 DPI, 60 KB से कम।"
         }
       },
-      "confidence": "verify",
-      "pageNote": "Only aggregator sources found. Check utiitsl.com before publishing.",
+      "confidence": "high",
       "seoName": "PAN Card (UTI)",
-      "publicNote": "Only unofficial sources list these sizes; confirm them on utiitsl.com before you apply.",
-      "publicNoteHi": "ये साइज सिर्फ़ ग़ैर-आधिकारिक स्रोतों में मिले हैं; आवेदन से पहले utiitsl.com पर पक्का कर लें।"
+      "publicNote": "From UTIITSL's own scanning rules.",
+      "publicNoteHi": "UTIITSL के अपने स्कैनिंग नियमों से।",
+      "source": "https://www.myutiitsl.com/panonlineservices/scanSpecification.html",
+      "checked": "2026-12-23"
     },
     {
       "slug": "india-post-gds-photo-signature",

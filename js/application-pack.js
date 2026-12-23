@@ -170,24 +170,12 @@ const PORTAL_SPECS = [
         note: "Official spec is 3.5×4.5cm (px estimated at 200 DPI), plain background."
       },
       {
-        key: "photoPostcard",
-        label: "Photograph (postcard size)",
-        width: 800,
-        height: 1200,
-        minKilobytes: 10,
-        maxKilobytes: 200,
-        mimeType: "image/jpeg",
-        checkBackground: true,
-        estimatedPx: true,
-        note: "Official spec is 4×6 inches (px estimated at 200 DPI) — an unusually large size, double-check this is really what's asked for a digital upload before using it."
-      },
-      {
         key: "sign",
         label: "Signature",
         width: 276,
         height: 118,
         minKilobytes: 10,
-        maxKilobytes: 50,
+        maxKilobytes: 100,
         mimeType: "image/jpeg",
         checkBackground: false,
         estimatedPx: true,
