@@ -1000,6 +1000,11 @@
      "upscale-image.html",
      "Enlarge image",
      "फोटो बड़ी करें"
+    ],
+    [
+     "social-media-image-resizer.html",
+     "Social media image resizer",
+     "सोशल मीडिया फोटो साइज"
     ]
    ]
   },
@@ -1277,6 +1282,16 @@
      "rotate-image.html",
      "Rotate or flip image",
      "फोटो घुमाएँ या पलटें"
+    ],
+    [
+     "meme-generator.html",
+     "Meme generator",
+     "मीम जनरेटर"
+    ],
+    [
+     "social-media-image-resizer.html",
+     "Social media image resizer",
+     "सोशल मीडिया फोटो साइज"
     ]
    ]
   },
@@ -1411,6 +1426,11 @@
      "png-to-jpg.html",
      "PNG to JPG",
      "PNG से JPG"
+    ],
+    [
+     "jpg-to-png.html",
+     "JPG to PNG",
+     "JPG से PNG"
     ]
    ]
   }

@@ -2,7 +2,7 @@
 import { test, expect } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
-import { ROOT, PDFLib, pdfFile, imageFile, imageSize, download, watchErrors, dismissConsent } from "./helpers.js";
+import { ROOT, PDFLib, pdfFile, imageFile, imageSize, zipEntries, download, watchErrors, dismissConsent } from "./helpers.js";
 
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 const DIR = path.join(ROOT, "tools/tool-pages");
@@ -230,4 +230,91 @@ test("rotate, watermark and enlarge image pages", async ({ page }) => {
   await page.setInputFiles("#uFile", photo);
   out = await download(page, () => page.locator("#uOut button").click());
   expect(imageSize(out.bytes)).toMatchObject({ w: 1280, h: 960 });
+});
+
+/* ---------- batch 3 ---------- */
+const svgLogo = { name: "logo.svg", mimeType: "image/svg+xml", buffer: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="60"><circle cx="50" cy="30" r="20" fill="#313CA0"/></svg>') };
+
+test("SVG to PNG page renders at 3x", async ({ page }) => {
+  await page.goto("/svg-to-png.html");
+  await page.click('#svgScaleSeg [data-scale="3"]');
+  await page.setInputFiles("#svgConvFile", svgLogo);
+  const out = await download(page, () => page.locator("#svgConvOut button").click());
+  expect(imageSize(out.bytes)).toMatchObject({ w: 300, h: 180, type: "png" });
+});
+
+test("WebP to JPG and JPG to PNG pages start on the right format", async ({ page }) => {
+  await page.goto("/webp-to-jpg.html");
+  await page.setInputFiles("#vFile", await imageFile(page, { name: "a.webp", type: "image/webp", w: 320, h: 240 }));
+  let out = await download(page, () => page.locator("#vOut button").click());
+  expect(out.name).toBe("a.jpg");
+  expect(imageSize(out.bytes)).toMatchObject({ w: 320, h: 240, type: "jpeg" });
+  await page.goto("/jpg-to-png.html");
+  await page.setInputFiles("#vFile", await imageFile(page, { name: "a.jpg", w: 320, h: 240 }));
+  out = await download(page, () => page.locator("#vOut button").click());
+  expect(out.name).toBe("a.png");
+  expect(imageSize(out.bytes)).toMatchObject({ w: 320, h: 240, type: "png" });
+});
+
+test("HTML to image page renders the sample", async ({ page }) => {
+  await page.goto("/html-to-image.html");
+  await expect(page.locator("#htmlSrc")).not.toHaveValue(/FormFit/);
+  await page.click("#htmlRender");
+  const out = await download(page, () => page.locator("#htmlOut button").click());
+  expect(imageSize(out.bytes).type).toBe("png");
+});
+
+test("social resizer page gives only the ticked size", async ({ page }) => {
+  await page.goto("/social-media-image-resizer.html");
+  await page.click("#smrSelectNone");
+  await page.locator("#smrList label", { hasText: "Thumbnail" }).click();
+  await page.setInputFiles("#smrFile", await imageFile(page, { w: 900, h: 1200 }));
+  await page.click("#smrExport");
+  const out = await download(page, () => page.locator("#smrOut button").click());
+  expect(imageSize(out.bytes)).toMatchObject({ w: 1280, h: 720 });
+});
+
+test("meme, favicon and app icon pages", async ({ page }) => {
+  await page.goto("/meme-generator.html");
+  await page.setInputFiles("#memeFile", await imageFile(page, { w: 640, h: 480 }));
+  await page.fill("#memeTop", "जब फ़ॉर्म की लास्ट डेट आज हो");
+  let out = await download(page, () => page.locator("#memeOut button").click());
+  expect(imageSize(out.bytes)).toMatchObject({ w: 640, h: 480 });
+  const logo = await imageFile(page, { name: "l.png", type: "image/png", w: 512, h: 512 });
+  await page.goto("/favicon-generator.html");
+  await page.setInputFiles("#faviconFile", logo);
+  out = await download(page, () => page.locator("#faviconOut button").first().click());
+  expect([...out.bytes.subarray(0, 6)]).toEqual([0, 0, 1, 0, 3, 0]);
+  await page.goto("/app-icon-generator.html");
+  await page.setInputFiles("#appIconFile", logo);
+  out = await download(page, () => page.locator("#appIconOut button").click());
+  expect(zipEntries(out.bytes).length).toBe(27);
+});
+
+test("screenshot page exports many screenshots as one ZIP", async ({ page }) => {
+  await page.goto("/screenshot-mockup-generator.html");
+  const shots = [await imageFile(page, { name: "a.jpg", w: 360, h: 720 }), await imageFile(page, { name: "b.jpg", w: 360, h: 720 })];
+  await page.setInputFiles("#deviceBulkFile", shots);
+  await expect(page.locator("#deviceOut img")).toBeVisible({ timeout: 30_000 });
+  const out = await download(page, () => page.click("#deviceBulkExport"));
+  expect(zipEntries(out.bytes)).toEqual(["screenshot-1-iphone.png", "screenshot-2-iphone.png"]);
+});
+
+test("OG image page: preview survives typing, alignment works, export is 1200 x 630", async ({ page }) => {
+  await page.goto("/og-image-generator.html");
+  const pic = () => page.evaluate(() => { const c = document.getElementById("ogCanvas"); return c.width > 0 && c.height > 0 ? c.toDataURL() : null; });
+  await page.fill("#ogTitle", "Hello");
+  const left = await pic();
+  expect(left).not.toBeNull();
+  await page.click('#ogAlign button[value="center"]');
+  expect(await pic()).not.toBe(left);
+  const out = await download(page, () => page.click("#ogDownload"));
+  expect(imageSize(out.bytes)).toMatchObject({ w: 1200, h: 630, type: "png" });
+});
+
+test("SureAI tells the converters apart", async ({ page }) => {
+  await page.goto("/index.html");
+  await page.waitForFunction(() => window.SureAI);
+  expect(await page.evaluate(() => ["png to jpg", "jpg to png", "webp to jpg", "convert jpeg to png", "favicon", "meme"].map((q) => window.SureAI.answer(q).cards[0].page)))
+    .toEqual(["png-to-jpg.html", "jpg-to-png.html", "webp-to-jpg.html", "jpg-to-png.html", "favicon-generator.html", "meme-generator.html"]);
 });

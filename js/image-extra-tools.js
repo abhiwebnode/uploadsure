@@ -1026,10 +1026,7 @@ function initDeviceScreenshotTool() {
           const blob = await renderToBlob();
           blobs.push({ blob, name: `screenshot-${i + 1}-${selectedDevice}.png` });
         }
-        // Build ZIP using a tiny self-contained CRC32 + ZIP writer
-        const zipBlob = buildZip(blobs);
-        triggerDownload(zipBlob, "screenshots.zip");
-        showToast(`Downloaded ${blobs.length} screenshots as ZIP`);
+        await downloadAll(blobs, "screenshots.zip");
         outputEl.className = "tool-out ok";
         outputEl.textContent = `${blobs.length} screenshots exported.`;
       } catch (err) {
@@ -1214,83 +1211,6 @@ function initDeviceScreenshotTool() {
     return await canvasToBlob(canvas, "image/png");
   }
 }
-
-/* ── Minimal ZIP builder — no external library ── */
-function buildZip(files) {
-  function crc32(buf) {
-    let c = 0xFFFFFFFF;
-    const table = buildCrcTable();
-    for (let i = 0; i < buf.length; i++) c = (c >>> 8) ^ table[(c ^ buf[i]) & 0xFF];
-    return (c ^ 0xFFFFFFFF) >>> 0;
-  }
-  function buildCrcTable() {
-    const t = new Uint32Array(256);
-    for (let n = 0; n < 256; n++) {
-      let c = n;
-      for (let k = 0; k < 8; k++) c = (c & 1) ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
-      t[n] = c;
-    }
-    return t;
-  }
-  function u16(n) { const b = new Uint8Array(2); new DataView(b.buffer).setUint16(0, n, true); return b; }
-  function u32(n) { const b = new Uint8Array(4); new DataView(b.buffer).setUint32(0, n, true); return b; }
-
-  const parts = [];
-  const centralDir = [];
-  let offset = 0;
-
-  for (const { blob, name } of files) {
-    const data = new Uint8Array(blob._buf || (() => {
-      // We need sync access — caller must have pre-converted blobs to ArrayBuffers
-      throw new Error("Use renderToBlobSync");
-    })());
-    const nameBytes = new TextEncoder().encode(name);
-    const crc = crc32(data);
-    const local = new Uint8Array([
-      0x50,0x4B,0x03,0x04, // local file header sig
-      20,0, // version needed
-      0,0,  // flags
-      0,0,  // compression (stored)
-      0,0,0,0, // mod time/date
-      ...u32(crc),
-      ...u32(data.length),
-      ...u32(data.length),
-      ...u16(nameBytes.length),
-      0,0,  // extra length
-    ]);
-    const headerAndData = new Uint8Array(local.length + nameBytes.length + data.length);
-    headerAndData.set(local);
-    headerAndData.set(nameBytes, local.length);
-    headerAndData.set(data, local.length + nameBytes.length);
-    parts.push(headerAndData);
-
-    const cd = new Uint8Array([
-      0x50,0x4B,0x01,0x02, // central dir sig
-      20,0, 20,0, 0,0, 0,0, 0,0,0,0,
-      ...u32(crc),
-      ...u32(data.length),
-      ...u32(data.length),
-      ...u16(nameBytes.length),
-      0,0,0,0,0,0,0,0,0,0,0,0,
-      ...u32(offset),
-    ]);
-    const cdFull = new Uint8Array(cd.length + nameBytes.length);
-    cdFull.set(cd); cdFull.set(nameBytes, cd.length);
-    centralDir.push(cdFull);
-    offset += headerAndData.length;
-  }
-
-  const cdSize = centralDir.reduce((s, b) => s + b.length, 0);
-  const eocd = new Uint8Array([
-    0x50,0x4B,0x05,0x06, 0,0, 0,0,
-    ...u16(files.length), ...u16(files.length),
-    ...u32(cdSize), ...u32(offset),
-    0,0,
-  ]);
-
-  return new Blob([...parts, ...centralDir, eocd], { type: "application/zip" });
-}
-
 
 /** Draws a rounded rectangle path. Works as a clip region too. */
 function roundRect(ctx, x, y, w, h, r) {

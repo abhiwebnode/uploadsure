@@ -1159,6 +1159,11 @@
      "sign-pdf.html",
      "Sign PDF",
      "PDF पर सिग्नेचर"
+    ],
+    [
+     "screenshot-mockup-generator.html",
+     "Screenshot mockup generator",
+     "स्क्रीनशॉट मॉकअप जनरेटर"
     ]
    ]
   },
@@ -1298,6 +1303,11 @@
      "rotate-image.html",
      "Rotate or flip image",
      "फोटो घुमाएँ या पलटें"
+    ],
+    [
+     "social-media-image-resizer.html",
+     "Social media image resizer",
+     "सोशल मीडिया फोटो साइज"
     ]
    ]
   },
@@ -1438,6 +1448,21 @@
      "exam-photo-size.html",
      "Photo and signature size for every exam",
      "हर परीक्षा का फोटो और सिग्नेचर साइज"
+    ],
+    [
+     "webp-to-jpg.html",
+     "WebP to JPG",
+     "WebP से JPG"
+    ],
+    [
+     "jpg-to-png.html",
+     "JPG to PNG",
+     "JPG से PNG"
+    ],
+    [
+     "svg-to-png.html",
+     "SVG to PNG",
+     "SVG से PNG"
     ]
    ]
   }

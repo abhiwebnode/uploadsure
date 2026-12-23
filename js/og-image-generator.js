@@ -73,38 +73,46 @@ function initOgImageGenerator() {
     };
   });
 
+  // Called without arguments on purpose: renderOg takes an export size, so an
+  // event or a timestamp must never reach it.
+  const redraw = () => renderOg();
+
   // all text inputs / selects live-update the preview
   Object.values(inputs).forEach(el => {
-    if (el) el.addEventListener("input", renderOg);
+    if (el) el.addEventListener("input", redraw);
   });
+  // The alignment buttons switch their own "on" class first (inline onclick).
+  if (inputs.align) inputs.align.addEventListener("click", redraw);
 
   // download
-  document.getElementById("ogDownload").onclick = () => {
+  // Draws at full size for the export, then puts the preview back.
+  const exportPng = () => {
     const sizeKey = inputs.size ? inputs.size.value : "og";
     const { w, h } = OG_SIZES[sizeKey] || OG_SIZES["og"];
     renderOg(w, h, true);
-    canvas.toBlob(blob => {
-      triggerDownload(blob, "og-image.png");
-    }, "image/png");
+    const done = canvasToBlob(canvas, "image/png");
+    done.then(redraw, redraw);
+    return done;
+  };
+  document.getElementById("ogDownload").onclick = async () => {
+    triggerDownload(await exportPng(), "og-image.png");
   };
 
   // copy to clipboard
   const copyBtn = document.getElementById("ogCopy");
   if (copyBtn) {
-    copyBtn.onclick = () => {
-      canvas.toBlob(async blob => {
-        try {
-          await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
-          showToast("Copied to clipboard!");
-        } catch {
-          showToast("Copy failed — use Download instead");
-        }
-      }, "image/png");
+    copyBtn.onclick = async () => {
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ "image/png": exportPng() })]);
+        showToast("Copied to clipboard!");
+      } catch {
+        showToast("Copy failed — use Download instead");
+      }
     };
   }
 
   // Defer first render until after layout so parentElement.clientWidth is real
-  requestAnimationFrame(() => requestAnimationFrame(renderOg));
+  requestAnimationFrame(() => requestAnimationFrame(redraw));
 
   function renderOg(exportW, exportH, highRes) {
     const sizeKey = inputs.size ? inputs.size.value : "og";
@@ -161,7 +169,7 @@ function initOgImageGenerator() {
 
     const textColor    = isDark ? "#FFFFFF" : "#111111";
     const subtleColor  = isDark ? "rgba(255,255,255,0.65)" : "rgba(0,0,0,0.55)";
-    const align = inputs.align ? inputs.align.value : "left";
+    const align = document.querySelector("#ogAlign button.on")?.value || "left";
     const PAD = 72;
 
     let textX;

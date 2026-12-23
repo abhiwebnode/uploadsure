@@ -118,7 +118,7 @@ test("SureAI opens the page made for that size, or the tool with the size filled
   expect(pages).toEqual([
     "compress-image-to-50kb.html", "image-tools.html?kb=25#t-compress", "compress-pdf-to-1mb.html", "compress-pdf-to-200kb.html?kb=300",
     "resize-photo-3-5x4-5-cm.html", "resize-photo-200x230.html", "resize-signature-6x2-cm.html", "merge-pdf.html", "remove-pdf-password.html",
-    "remove-background.html", "jpg-to-pdf.html", "pdf-to-jpg.html", "change-photo-background.html", "image-tools.html#t-svg-png",
+    "remove-background.html", "jpg-to-pdf.html", "pdf-to-jpg.html", "change-photo-background.html", "svg-to-png.html",
     "image-tools.html#t-smartcompress",
   ]);
 });

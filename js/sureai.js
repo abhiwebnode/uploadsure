@@ -112,6 +112,10 @@
       say: ["Turns PNG, WebP or iPhone photos into the JPG most portals want.", "PNG, WebP या iPhone की फोटो को JPG बनाता है, जो ज़्यादातर पोर्टल माँगते हैं।"] },
     { id: "png2jpg", page: "png-to-jpg.html", en: "PNG to JPG", hi: "PNG से JPG", need: [["pngtojpg", "photo"]], plus: ["convert"], not: ["pdf", "svg"],
       say: ["Turns PNG images and screenshots into real JPG files, many at once.", "PNG फोटो और स्क्रीनशॉट को असली JPG बनाता है, एक साथ कई।"] },
+    { id: "webp2jpg", page: "webp-to-jpg.html", en: "WebP to JPG", hi: "WebP से JPG", need: [["webptojpg", "photo"]], plus: ["convert"], not: ["pdf", "svg"],
+      say: ["Turns .webp pictures into normal JPG files, many at once.", ".webp तस्वीरों को सामान्य JPG बनाता है, एक साथ कई।"] },
+    { id: "jpg2png", page: "jpg-to-png.html", en: "JPG to PNG", hi: "JPG से PNG", need: [["jpgtopng", "photo"]], plus: ["convert"], not: ["pdf", "svg"],
+      say: ["Makes PNG copies of your JPG photos, many at once.", "आपकी JPG फोटो की PNG कॉपी बनाता है, एक साथ कई।"] },
     { id: "rotate", page: "rotate-image.html", en: "Rotate / Flip Image", hi: "फोटो घुमाएँ / पलटें", need: [["rotate"]], plus: ["photo"], not: ["pdf"],
       say: ["Turn a sideways photo upright or flip it.", "तिरछी फोटो सीधी करें या पलटें।"] },
     { id: "watermark", page: "watermark-photo.html", en: "Watermark Image", hi: "फोटो पर वॉटरमार्क", need: [["watermark"]], plus: ["photo"], not: ["pdf"],
@@ -124,7 +128,7 @@
       say: ["Makes a photo or signature bigger in KB for forms with a minimum size; the picture stays the same.", "न्यूनतम साइज वाले फ़ॉर्म के लिए फोटो या सिग्नेचर का KB बढ़ाता है; तस्वीर वैसी ही रहती है।"] },
     { id: "smartcompress", page: "image-tools.html#t-smartcompress", en: "Smart Compress (keep quality)", hi: "स्मार्ट कंप्रेस (क्वालिटी बनी रहे)", need: [["reduce", "quality"]], plus: ["photo"], not: ["pdf"],
       say: ["Makes photos lighter while you choose how much quality to keep; no KB target needed.", "फोटो हल्की करता है और आप तय करते हैं कितनी क्वालिटी रखनी है; KB लक्ष्य की ज़रूरत नहीं।"] },
-    { id: "svgpng", page: "image-tools.html#t-svg-png", en: "SVG ↔ PNG", hi: "SVG ↔ PNG", need: [["svg"]], plus: ["convert"],
+    { id: "svgpng", page: "svg-to-png.html", en: "SVG ↔ PNG", hi: "SVG ↔ PNG", need: [["svg"]], plus: ["convert"],
       say: ["Turns an SVG into a PNG at 1×, 2× or 3× size.", "SVG को 1×, 2× या 3× साइज की PNG बनाता है।"] },
     { id: "composite", page: "change-photo-background.html", en: "Photo Composite (change background)", hi: "फोटो कंपोज़िट (बैकग्राउंड बदलें)", need: [["bg", "convert"], ["composite"]], plus: ["photo"],
       say: ["Cuts you out of a photo and places you on any background you choose.", "फोटो से आपको अलग करके आपके चुने किसी भी बैकग्राउंड पर रखता है।"] },
@@ -178,14 +182,14 @@
       say: ["Blacks out Aadhaar digits, phone numbers or addresses so they can't be recovered.", "आधार के अंक, फ़ोन नंबर या पता इस तरह काला करता है कि वापस न मिले।"] },
     { id: "unlock", page: "remove-pdf-password.html", en: "Remove PDF Password", hi: "PDF से पासवर्ड हटाएँ", need: [["password"]], plus: ["pdf", "doc", "remove"],
       say: ["Saves a copy of your e-Aadhaar, bank statement or e-PAN that opens without the password. You need to know it.", "e-आधार, बैंक स्टेटमेंट या e-PAN की ऐसी कॉपी बनाता है जो बिना पासवर्ड खुले। पासवर्ड आपको पता होना चाहिए।"] },
-    { id: "social", page: "image-tools.html#t-smr", en: "Social Media Resizer", hi: "सोशल मीडिया रिसाइज़र", need: [["social"]],
+    { id: "social", page: "social-media-image-resizer.html", en: "Social Media Resizer", hi: "सोशल मीडिया रिसाइज़र", need: [["social"]],
       say: ["One photo in every Instagram, WhatsApp, YouTube and Facebook size.", "एक फोटो, Instagram, WhatsApp, YouTube और Facebook के हर साइज में।"] },
-    { id: "meme", page: "image-tools.html#t-meme", en: "Meme Generator", hi: "मीम जनरेटर", need: [["meme"]], say: ["Top and bottom text on any picture.", "किसी भी फोटो पर ऊपर-नीचे टेक्स्ट।"] },
-    { id: "favicon", page: "image-tools.html#t-favicon", en: "Favicon Generator", hi: "फ़ेविकॉन जनरेटर", need: [["favicon"]], say: ["Makes a favicon.ico from your logo.", "लोगो से favicon.ico बनाता है।"] },
-    { id: "appicon", page: "image-tools.html#t-appicon", en: "App Icon Generator", hi: "ऐप आइकन जनरेटर", need: [["icon"]], not: ["favicon"], say: ["Every app icon size from one square image.", "एक चौकोर फोटो से हर ऐप आइकन साइज।"] },
-    { id: "og", page: "image-tools.html#t-og", en: "OG Image Generator", hi: "OG इमेज जनरेटर", need: [["og"]], say: ["Link preview cards for social sharing.", "सोशल शेयरिंग के लिए लिंक प्रीव्यू कार्ड।"] },
-    { id: "device", page: "image-tools.html#t-device", en: "Screenshot Studio", hi: "स्क्रीनशॉट स्टूडियो", need: [["screenshot"]], say: ["Puts a screenshot in a phone or laptop frame.", "स्क्रीनशॉट को फ़ोन या लैपटॉप फ्रेम में लगाता है।"] },
-    { id: "html", page: "image-tools.html#t-html", en: "HTML to Image", hi: "HTML से फोटो", need: [["html"]], say: ["Renders HTML and CSS to a PNG.", "HTML और CSS को PNG बनाता है।"] },
+    { id: "meme", page: "meme-generator.html", en: "Meme Generator", hi: "मीम जनरेटर", need: [["meme"]], say: ["Top and bottom text on any picture.", "किसी भी फोटो पर ऊपर-नीचे टेक्स्ट।"] },
+    { id: "favicon", page: "favicon-generator.html", en: "Favicon Generator", hi: "फ़ेविकॉन जनरेटर", need: [["favicon"]], say: ["Makes a favicon.ico from your logo.", "लोगो से favicon.ico बनाता है।"] },
+    { id: "appicon", page: "app-icon-generator.html", en: "App Icon Generator", hi: "ऐप आइकन जनरेटर", need: [["icon"]], not: ["favicon"], say: ["Every app icon size from one square image.", "एक चौकोर फोटो से हर ऐप आइकन साइज।"] },
+    { id: "og", page: "og-image-generator.html", en: "OG Image Generator", hi: "OG इमेज जनरेटर", need: [["og"]], say: ["Link preview cards for social sharing.", "सोशल शेयरिंग के लिए लिंक प्रीव्यू कार्ड।"] },
+    { id: "device", page: "screenshot-mockup-generator.html", en: "Screenshot Studio", hi: "स्क्रीनशॉट स्टूडियो", need: [["screenshot"]], say: ["Puts a screenshot in a phone or laptop frame.", "स्क्रीनशॉट को फ़ोन या लैपटॉप फ्रेम में लगाता है।"] },
+    { id: "html", page: "html-to-image.html", en: "HTML to Image", hi: "HTML से फोटो", need: [["html"]], say: ["Renders HTML and CSS to a PNG.", "HTML और CSS को PNG बनाता है।"] },
   ];
 
   /* ---------- Exams ---------- */
@@ -257,9 +261,9 @@
     const flat = " " + words.join(" ") + " ";
     const seen = new Map(); // concept → first position
     words.forEach((w, i) => { const c = conceptOf(w); if (c && !seen.has(c)) seen.set(c, i); });
-    // "png" and "jpg" are both just photo words, so this pair is spotted here.
-    const jpgAt = words.findIndex((w) => w === "jpg" || w === "jpeg");
-    if (words.includes("png") && words.indexOf("png") < jpgAt) seen.set("pngtojpg", jpgAt);
+    // "png", "jpg" and "webp" are all just photo words, so "png to jpg" is spotted here.
+    const formats = words.map((w) => (w === "jpeg" ? "jpg" : w)).filter((w) => ["jpg", "png", "webp"].includes(w));
+    if (formats.length > 1 && formats[0] !== formats[1]) seen.set(`${formats[0]}to${formats[1]}`, 0);
     const kbMatch = fold(text).match(/(\d+(?:\.\d+)?)\s*(kb|mb|केबी)/);
     const kb = kbMatch ? Math.round(parseFloat(kbMatch[1]) * (kbMatch[2] === "mb" ? 1024 : 1)) : null;
     if (kb) seen.set("kb", seen.get("kb") ?? words.length);
