@@ -76,6 +76,12 @@ for (const [file, bands] of [
   ["rbi-grade-b-photo-signature.html", { photo: [20, 50], signature: [10, 20], thumb: [20, 50], declaration: [50, 100] }],
   ["uiic-ao-photo-signature-hindi.html", { photo: [20, 50], signature: [10, 20], thumb: [20, 50], declaration: [50, 100] }],
   ["ctet-photo-signature.html", { photo: [10, 100], signature: [3, 30] }],
+  ["uiic-assistant-photo-signature.html", { photo: [20, 50], signature: [10, 20], thumb: [20, 50], declaration: [50, 100] }],
+  ["up-police-si-signature.html", { signature: [30, 50] }],
+  ["ssc-gd-signature.html", { signature: [10, 20] }],
+  ["ssc-mts-signature-hindi.html", { signature: [10, 20] }],
+  ["rrb-group-d-signature.html", { signature: [30, 49] }],
+  ["rrb-alp-signature-hindi.html", { signature: [30, 49] }],
   ["cuet-ug-photo-signature.html", { photo: [10, 200], signature: [10, 50] }],
 ]) {
   test(`exam page fixes every document to the official band (${file})`, async ({ page }) => {
@@ -98,12 +104,14 @@ test("SureAI finds the state exams and UGC NET", async ({ page }) => {
   await page.goto("/index.html");
   await page.waitForFunction(() => window.SureAI);
   const pages = await page.evaluate(() => ["up police signature size", "bihar police photo size", "upsssc pet photo size", "rpsc signature size", "ugc net photo size", "upsc photo size", "neet photo size", "cuet pg photo size", "cuet photo size", "neet pg signature size", "uppsc photo size", "mpsc photo size",
-    "csir net photo size", "csir ugc net signature size", "cmat photo size", "nift photo size", "mppsc photo size", "rssb signature size"]
+    "csir net photo size", "csir ugc net signature size", "cmat photo size", "nift photo size", "mppsc photo size", "rssb signature size",
+    "ssc gd signature size", "ssc mts signature size", "ssc chsl signature size", "rrb group d signature size", "rrb alp signature size", "rrb ntpc signature size", "up police si signature size", "uiic assistant photo size", "uiic ao photo size"]
     .map((q) => window.SureAI.answer(q).cards[0].page));
   expect(pages).toEqual(["up-police-constable-signature.html", "bihar-police-constable-photo-signature.html", "upsssc-pet-photo-signature.html",
     "rpsc-signature.html", "ugc-net-photo-signature.html", "upsc-cse-photo-signature.html", "neet-ug-photo-signature.html",
     "cuet-pg-photo-signature.html", "cuet-ug-photo-signature.html", "neet-pg-photo-signature.html", "uppsc-photo-signature.html", "mpsc-photo-signature.html",
-    "csir-net-photo-signature.html", "csir-net-photo-signature.html", "cmat-photo-signature.html", "nift-photo-signature.html", "mppsc-photo-signature.html", "rssb-signature.html"]);
+    "csir-net-photo-signature.html", "csir-net-photo-signature.html", "cmat-photo-signature.html", "nift-photo-signature.html", "mppsc-photo-signature.html", "rssb-signature.html",
+    "ssc-gd-signature.html", "ssc-mts-signature.html", "ssc-chsl-signature.html", "rrb-group-d-signature.html", "rrb-alp-signature.html", "rrb-ntpc-signature.html", "up-police-si-signature.html", "uiic-assistant-photo-signature.html", "uiic-ao-photo-signature.html"]);
 });
 
 // Rajasthan OTR (RPSC and RSSB): every image must be 280×80 to 560×160 px.
@@ -217,3 +225,21 @@ for (const [scene, plain, light] of [
     }
   });
 }
+
+// Exams that share a size still need their own text: facts from their own notice and a link to it.
+test("split exam pages each carry their own notice facts", async ({ page }) => {
+  const seen = new Set();
+  const slugs = ["ssc-gd-signature", "ssc-mts-signature", "rrb-group-d-signature", "rrb-alp-signature", "up-police-si-signature", "uiic-assistant-photo-signature"];
+  for (const end of [".html", "-hindi.html"]) { // English first: after a Hindi page the site stays in Hindi
+    for (const file of slugs.map((f) => f + end)) {
+      await page.goto("/" + file);
+      expect(page.url()).toContain(file);
+      const items = page.locator("#notice li");
+      expect(await items.count()).toBeGreaterThanOrEqual(3);
+      await expect(page.locator("#notice a")).toHaveAttribute("href", /^https:/);
+      const text = await page.locator("#notice ul").innerText();
+      expect(seen.has(text)).toBe(false);
+      seen.add(text);
+    }
+  }
+});

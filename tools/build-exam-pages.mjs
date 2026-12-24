@@ -94,6 +94,7 @@ function faqForHi(e) {
   if (e.livePhoto) q.unshift([`क्या ${n} के लिए फोटो अपलोड करनी होती है?`, e.docs.photo
     ? `हाँ। ${n} दोनों माँगता है। आपको फोटो की फ़ाइल अपलोड करनी है (${e.docs.photo.minKB}–${e.docs.photo.maxKB} KB, JPG), और फ़ॉर्म वेबकैम या फ़ोन कैमरे से एक लाइव फोटो भी लेता है। दोनों साफ़ होनी चाहिए, इसलिए सादे सफ़ेद बैकग्राउंड पर अपनी हाल की फोटो इस्तेमाल करें।`
     : `नहीं। ${n} फ़ॉर्म भरते समय वेबकैम या फ़ोन कैमरे से आपकी फोटो लाइव लेता है। आपको सिर्फ़ स्कैन किया हुआ सिग्नेचर अपलोड करना है।`]);
+  for (const f of e.faqs || []) q.push([f.qHi, f.aHi]);
   q.push([`साइज बदलने के बाद भी ${n} पर अपलोड फ़ेल क्यों होता है?`,
     `पोर्टल फ़ाइल साइज की न्यूनतम और अधिकतम, दोनों सीमाएँ जाँचते हैं। बहुत छोटी फ़ाइल भी उतनी ही रिजेक्ट होती है जितनी बहुत बड़ी। यह टूल दोनों सीमाओं के अंदर फ़ाइल बनाता है। यह भी देखें कि फ़ाइल असली JPG हो, नाम बदला हुआ PNG नहीं।`]);
   q.push([`क्या मेरी फोटो आपके सर्वर पर अपलोड होती है?`,
@@ -112,6 +113,7 @@ function faqFor(e) {
   if (e.livePhoto) q.unshift([`Do I need to upload a photo for ${n}?`, e.docs.photo
     ? `Yes. ${n} asks for both. You upload a photograph file (${e.docs.photo.minKB}–${e.docs.photo.maxKB} KB, JPG), and the form also captures a live photo through your webcam or phone camera. Both must be clear, so use a recent photo of yourself on a plain white background.`
     : `No. ${n} captures your photo live through webcam or phone camera during the application. You only need to upload the scanned signature.`]);
+  for (const f of e.faqs || []) q.push([f.q, f.a]);
   q.push([`Why does my ${n} upload fail even after resizing?`,
     `Portals check both a minimum and a maximum file size. A file that is too small is rejected just like one that is too big. This tool hits both ends of the range. Also make sure the file is a real JPG, not a renamed PNG.`]);
   q.push([`Is my photo uploaded to your server?`,
@@ -269,7 +271,15 @@ ${e.nameDate ? `    <div class="exam-note"><b>Name and date on the photo.</b> ${
     </table></div>
     ${e.publicNote ? `<p class="exam-small">${esc(e.publicNote)}</p>` : ""}
   </section>
-
+${e.facts ? `
+  <section class="block" id="notice">
+    <h2>What the ${esc(e.name)} notice says</h2>
+    <ul class="exam-steps">${e.facts.map((f) => `
+      <li><b>${esc(f.t)}${f.t.endsWith("?") ? "" : ":"}</b> ${esc(f.x)}</li>`).join("")}
+    </ul>
+    <p class="exam-small"><a href="${esc(e.source)}" target="_blank" rel="noopener">Open the official notice</a></p>
+  </section>
+` : ""}
   <section class="block" id="how">
     <h2>How to resize your ${esc(e.name)} ${e.kind.toLowerCase()}</h2>
     <ol class="exam-steps">
@@ -405,7 +415,15 @@ ${e.nameDate ? `    <div class="exam-note"><b>फोटो पर नाम औ�
     </table></div>
     ${e.publicNoteHi ? `<p class="exam-small">${esc(e.publicNoteHi)}</p>` : ""}
   </section>
-
+${e.facts ? `
+  <section class="block" id="notice">
+    <h2>${esc(e.name)} के नोटिस में क्या लिखा है</h2>
+    <ul class="exam-steps">${e.facts.map((f) => `
+      <li><b>${esc(f.tHi)}${f.tHi.endsWith("?") ? "" : ":"}</b> ${esc(f.xHi)}</li>`).join("")}
+    </ul>
+    <p class="exam-small"><a href="${esc(e.source)}" target="_blank" rel="noopener">आधिकारिक नोटिस देखें</a></p>
+  </section>
+` : ""}
   <section class="block" id="how">
     <h2>${esc(e.name)} ${e.kindHi} का साइज कैसे बदलें</h2>
     <ol class="exam-steps">

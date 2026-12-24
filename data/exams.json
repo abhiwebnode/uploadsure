@@ -34,7 +34,7 @@
     },
     {
       "slug": "ssc-chsl-signature",
-      "name": "SSC CHSL / MTS / GD",
+      "name": "SSC CHSL",
       "category": "SSC",
       "portal": "ssc.gov.in",
       "livePhoto": true,
@@ -47,12 +47,135 @@
           "width": 472,
           "height": 157,
           "mode": "none",
-          "notes": "Same signature rule as CGL.",
-          "notesHi": "CGL जैसा ही सिग्नेचर नियम।"
+          "notes": "About 6 × 2 cm. Blurred or tiny signatures are rejected.",
+          "notesHi": "लगभग 6 × 2 cm। धुंधले या बहुत छोटे सिग्नेचर रिजेक्ट होते हैं।"
         }
       },
       "confidence": "high",
-      "seoName": "SSC CHSL / MTS"
+      "seoName": "SSC CHSL",
+      "checked": "2026-12-24",
+      "source": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_chsl_2026.pdf",
+      "publicNote": "From the SSC CHSL 2026 notice. The photo is taken live on the portal.",
+      "publicNoteHi": "SSC CHSL 2026 नोटिस से। फोटो पोर्टल पर लाइव ली जाती है।"
+    },
+    {
+      "slug": "ssc-gd-signature",
+      "name": "SSC GD Constable",
+      "category": "SSC",
+      "portal": "ssc.gov.in",
+      "livePhoto": true,
+      "docs": {
+        "signature": {
+          "format": "jpg",
+          "minKB": 10,
+          "maxKB": 20,
+          "targetKB": 16,
+          "width": 709,
+          "height": 236,
+          "mode": "preferred",
+          "notes": "About 6 × 2 cm at 300 DPI, signed straight across.",
+          "notesHi": "300 DPI पर लगभग 6 × 2 cm, सिग्नेचर सीधा (आड़ा) हो।",
+          "dpi": 300
+        }
+      },
+      "confidence": "high",
+      "source": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CTGD_2026.pdf",
+      "checked": "2026-12-24",
+      "publicNote": "From the SSC Constable (GD) 2026 notice. As of 24 December 2026, the 2027 notice is not out, so check it when it comes.",
+      "publicNoteHi": "SSC Constable (GD) 2026 नोटिस से। 24 दिसंबर 2026 तक 2027 का नोटिस नहीं आया है, आने पर उसे ज़रूर देखें।",
+      "facts": [
+        {
+          "t": "300 DPI",
+          "tHi": "300 DPI",
+          "x": "The GD notice gives a resolution as well as a size: 6 × 2 cm at 300 DPI, which is 709 × 236 px. The file made here is set to that.",
+          "xHi": "GD का नोटिस साइज के साथ रेज़ोल्यूशन भी देता है: 300 DPI पर 6 × 2 cm, यानी 709 × 236 px। यहाँ बनी फ़ाइल इसी पर सेट है।"
+        },
+        {
+          "t": "Tiny signatures",
+          "tHi": "बहुत छोटे सिग्नेचर",
+          "x": "An earlier SSC GD notice named “miniature” signatures as the main reason signatures get rejected. Sign large, so it fills the box.",
+          "xHi": "SSC GD के एक पुराने नोटिस में बहुत छोटे (“miniature”) सिग्नेचर को सिग्नेचर रिजेक्ट होने की मुख्य वजह बताया गया था। बड़ा साइन करें, ताकि बॉक्स भर जाए।"
+        },
+        {
+          "t": "Live photo",
+          "tHi": "लाइव फोटो",
+          "x": "No cap, mask or glasses. Taking a photo of an old photo gets the form rejected.",
+          "xHi": "टोपी, मास्क या चश्मा न पहनें। पुरानी फोटो की फोटो खींचने पर फ़ॉर्म रिजेक्ट होता है।"
+        },
+        {
+          "t": "Aadhaar",
+          "tHi": "आधार",
+          "x": "Forms sent through Aadhaar authentication are not rejected for photo or signature faults.",
+          "xHi": "आधार ऑथेंटिकेशन से भरे फ़ॉर्म फोटो या सिग्नेचर की कमी पर रिजेक्ट नहीं होते।"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I change my SSC GD signature after submitting?",
+          "qHi": "क्या SSC GD फ़ॉर्म भरने के बाद सिग्नेचर बदल सकते हैं?",
+          "a": "In the 2026 cycle SSC opened a 3-day correction window after the last date. It cost ₹200 the first time and ₹500 the second, and no third change was allowed.",
+          "aHi": "2026 में SSC ने अंतिम तारीख़ के बाद 3 दिन की करेक्शन विंडो दी थी। पहली बार ₹200 और दूसरी बार ₹500 लगे, तीसरी बार बदलने की अनुमति नहीं थी।"
+        }
+      ]
+    },
+    {
+      "slug": "ssc-mts-signature",
+      "name": "SSC MTS",
+      "category": "SSC",
+      "portal": "ssc.gov.in",
+      "livePhoto": true,
+      "docs": {
+        "signature": {
+          "format": "jpg",
+          "minKB": 10,
+          "maxKB": 20,
+          "targetKB": 16,
+          "width": 472,
+          "height": 157,
+          "mode": "none",
+          "notes": "About 6 × 2 cm. Blurred or tiny signatures are rejected.",
+          "notesHi": "लगभग 6 × 2 cm। धुंधले या बहुत छोटे सिग्नेचर रिजेक्ट होते हैं।"
+        }
+      },
+      "confidence": "high",
+      "source": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_mts_2025.pdf",
+      "checked": "2026-12-24",
+      "publicNote": "From the SSC MTS and Havaldar 2025 notice, the latest one SSC has published. As of 24 December 2026, the 2026 notice is not out, so check it when it comes.",
+      "publicNoteHi": "SSC MTS और Havaldar 2025 नोटिस से, जो SSC का सबसे नया MTS नोटिस है। 24 दिसंबर 2026 तक 2026 का नोटिस नहीं आया है, आने पर उसे ज़रूर देखें।",
+      "facts": [
+        {
+          "t": "One form for MTS and Havaldar",
+          "tHi": "MTS और Havaldar का एक ही फ़ॉर्म",
+          "x": "Both posts come under the same notice, so one signature file is enough.",
+          "xHi": "दोनों पद एक ही नोटिस में आते हैं, इसलिए एक सिग्नेचर फ़ाइल काफ़ी है।"
+        },
+        {
+          "t": "Live photo",
+          "tHi": "लाइव फोटो",
+          "x": "No cap, mask or glasses. The MTS notice also bans earphones and headphones.",
+          "xHi": "टोपी, मास्क या चश्मा न पहनें। MTS के नोटिस में ईयरफ़ोन और हेडफ़ोन भी मना हैं।"
+        },
+        {
+          "t": "Where to take it",
+          "tHi": "फोटो कहाँ लें",
+          "x": "Good light, a plain background and the camera at eye level. Your whole face must fit inside the marked area.",
+          "xHi": "अच्छी रोशनी, सादा बैकग्राउंड और कैमरा आँखों की सीध में। पूरा चेहरा तय जगह के अंदर आए।"
+        },
+        {
+          "t": "Aadhaar",
+          "tHi": "आधार",
+          "x": "With Aadhaar authentication, the form is not rejected for photo or signature faults, and you need not carry photos or an ID to the computer-based exam.",
+          "xHi": "आधार ऑथेंटिकेशन करने पर फ़ॉर्म फोटो या सिग्नेचर की कमी पर रिजेक्ट नहीं होता, और कंप्यूटर वाली परीक्षा में फोटो या पहचान पत्र ले जाना ज़रूरी नहीं।"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I use a photo I already have for SSC MTS?",
+          "qHi": "क्या SSC MTS में पहले से खींची फोटो दे सकते हैं?",
+          "a": "No. The form takes a live photo. If you point the camera at an existing photo, the application is rejected.",
+          "aHi": "नहीं। फ़ॉर्म लाइव फोटो लेता है। कैमरे के सामने पुरानी फोटो रखने पर आवेदन रिजेक्ट होता है।"
+        }
+      ]
     },
     {
       "slug": "dsssb-photo-signature",
@@ -506,14 +629,70 @@
     },
     {
       "slug": "uiic-ao-photo-signature",
-      "name": "UIIC AO / Assistant",
+      "name": "UIIC AO",
       "category": "Banking",
       "portal": "uiic.co.in",
       "checked": "2026-12-24",
       "confidence": "high",
-      "publicNote": "From UIIC's Assistant 2026 notice dated 24 December 2026 (apply 26 December to 14 January 2027). The AO 2026 notice has the same sizes but does not mention a live photo.",
-      "publicNoteHi": "UIIC के 24 दिसंबर 2026 के Assistant 2026 नोटिस से (आवेदन 26 दिसंबर से 14 जनवरी 2027)। AO 2026 नोटिस में साइज यही हैं, पर लाइव फोटो का ज़िक्र नहीं है।",
-      "seoName": "UIIC AO / Assistant",
+      "publicNote": "From the UIIC AO 2026 notice (form dates 8 to 28 September 2026).",
+      "publicNoteHi": "UIIC AO 2026 नोटिस से (फ़ॉर्म की तारीख़ें 8 से 28 सितंबर 2026)।",
+      "docs": {
+        "photo": {
+          "format": "jpg",
+          "minKB": 20,
+          "maxKB": 50,
+          "targetKB": 35,
+          "width": 200,
+          "height": 230,
+          "mode": "preferred"
+        },
+        "signature": {
+          "format": "jpg",
+          "minKB": 10,
+          "maxKB": 20,
+          "targetKB": 15,
+          "width": 140,
+          "height": 60,
+          "mode": "none",
+          "notes": "Black ink, no CAPITALS. The notice gives no size for the signature, so we use the usual bank size.",
+          "notesHi": "काली स्याही, कैपिटल अक्षरों में नहीं। नोटिस में सिग्नेचर का साइज नहीं दिया, इसलिए हम बैंकों वाला आम साइज लेते हैं।"
+        },
+        "thumb": {
+          "format": "jpg",
+          "minKB": 20,
+          "maxKB": 50,
+          "targetKB": 35,
+          "width": 240,
+          "height": 240,
+          "dpi": 200,
+          "mode": "preferred",
+          "notes": "Left thumb, black/blue ink on white.",
+          "notesHi": "बाएँ अंगूठे का निशान, सफ़ेद काग़ज़ पर काली/नीली स्याही।"
+        },
+        "declaration": {
+          "format": "jpg",
+          "minKB": 50,
+          "maxKB": 100,
+          "targetKB": 75,
+          "width": 800,
+          "height": 400,
+          "dpi": 200,
+          "mode": "preferred",
+          "notes": "In your own handwriting, in English, no CAPITALS.",
+          "notesHi": "अपनी लिखावट में, अंग्रेज़ी में, कैपिटल अक्षरों में नहीं।"
+        }
+      },
+      "source": "https://uiic.co.in/web/sites/default/files/Recruitment_UiiC/UIIC-AO-notification-2026%20final.pdf"
+    },
+    {
+      "slug": "uiic-assistant-photo-signature",
+      "name": "UIIC Assistant",
+      "category": "Banking",
+      "portal": "uiic.co.in",
+      "checked": "2026-12-24",
+      "confidence": "high",
+      "publicNote": "From UIIC's Assistant 2026 notice dated 24 December 2026.",
+      "publicNoteHi": "24 दिसंबर 2026 के UIIC Assistant 2026 नोटिस से।",
       "livePhoto": true,
       "docs": {
         "photo": {
@@ -561,11 +740,45 @@
           "notesHi": "अपनी लिखावट में, अंग्रेज़ी में, कैपिटल अक्षरों में नहीं।"
         }
       },
-      "source": "https://uiic.co.in/web/sites/default/files/Recruitment_UiiC/Uiic-assistant-notification-2026.pdf"
+      "source": "https://uiic.co.in/web/sites/default/files/Recruitment_UiiC/Uiic-assistant-notification-2026.pdf",
+      "facts": [
+        {
+          "t": "Form dates",
+          "tHi": "फ़ॉर्म की तारीख़ें",
+          "x": "26 December 2026 to 14 January 2027, for 400 Assistant posts.",
+          "xHi": "26 दिसंबर 2026 से 14 जनवरी 2027 तक, 400 Assistant पदों के लिए।"
+        },
+        {
+          "t": "Text of the declaration",
+          "tHi": "घोषणा-पत्र का टेक्स्ट",
+          "x": "“I, (your name), hereby declare that all the information submitted by me in the application form is correct, true and valid. I will present the supporting documents as and when required.”",
+          "xHi": "इसे अंग्रेज़ी में ही लिखें: “I, (your name), hereby declare that all the information submitted by me in the application form is correct, true and valid. I will present the supporting documents as and when required.”"
+        },
+        {
+          "t": "Live photo",
+          "tHi": "लाइव फोटो",
+          "x": "Taken by webcam, or on your phone by scanning a QR code in the form. Use a light background, preferably white. No cap or coloured glasses.",
+          "xHi": "वेबकैम से, या फ़ॉर्म में दिए QR कोड को फ़ोन से स्कैन करके ली जाती है। बैकग्राउंड हल्का रखें, सफ़ेद बेहतर है। टोपी या रंगीन चश्मा न पहनें।"
+        },
+        {
+          "t": "No left thumb?",
+          "tHi": "बायाँ अंगूठा नहीं है?",
+          "x": "Use the right thumb. If you upload any other finger, write which finger and hand it is on the paper.",
+          "xHi": "दायाँ अंगूठा लगाएँ। कोई और उँगली लगाएँ तो काग़ज़ पर लिखें कि कौन से हाथ की कौन सी उँगली है।"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I write the UIIC Assistant declaration in Hindi?",
+          "qHi": "क्या UIIC Assistant का घोषणा-पत्र हिंदी में लिख सकते हैं?",
+          "a": "No. It must be in English, in your own handwriting and not in capital letters. In any other language the application is treated as invalid.",
+          "aHi": "नहीं। यह अंग्रेज़ी में, आपकी अपनी लिखावट में और कैपिटल अक्षरों के बिना होना चाहिए। किसी और भाषा में लिखने पर आवेदन अमान्य माना जाता है।"
+        }
+      ]
     },
     {
       "slug": "rrb-ntpc-signature",
-      "name": "RRB NTPC / ALP / Technician / Group D",
+      "name": "RRB NTPC / Technician",
       "category": "Railway",
       "portal": "rrbapply.gov.in",
       "livePhoto": true,
@@ -581,7 +794,7 @@
           "minHeight": 60,
           "dpi": 100,
           "mode": "min",
-          "notes": "Unusual: MIN 30 KB. Most tools output too small - tool must pad/raise quality to hit 30+.",
+          "notes": "At least 30 KB. Many tools make the file smaller than that, and it is rejected.",
           "notesHi": "ध्यान दें: कम से कम 30 KB। ज़्यादातर टूल फ़ाइल इससे छोटी बना देते हैं; यह टूल 30 KB से ऊपर रखता है।"
         }
       },
@@ -590,6 +803,124 @@
       "seoName": "RRB NTPC",
       "publicNote": "Photo is captured live on the portal since the 2026 notices.",
       "publicNoteHi": "2026 के नोटिस से फोटो पोर्टल पर लाइव ली जाती है।"
+    },
+    {
+      "slug": "rrb-group-d-signature",
+      "name": "RRB Group D",
+      "category": "Railway",
+      "portal": "rrbapply.gov.in",
+      "livePhoto": true,
+      "docs": {
+        "signature": {
+          "format": "jpg",
+          "minKB": 30,
+          "maxKB": 49,
+          "targetKB": 40,
+          "width": 280,
+          "height": 120,
+          "minWidth": 140,
+          "minHeight": 60,
+          "dpi": 100,
+          "mode": "min",
+          "notes": "Black ink on white paper, joined running handwriting, no CAPITALS.",
+          "notesHi": "सफ़ेद काग़ज़ पर काली स्याही, जुड़ी हुई रनिंग लिखावट, कैपिटल अक्षर नहीं।"
+        }
+      },
+      "confidence": "high",
+      "source": "https://www.rrbcdg.gov.in/uploads/2025/09-LVL1/092025-CEN.pdf",
+      "checked": "2026-12-24",
+      "publicNote": "From the last RRB Group D (Level 1) notice, CEN 09/2025. As of 24 December 2026, the next notice is not out, so check it when it comes.",
+      "publicNoteHi": "पिछले RRB Group D (Level 1) नोटिस CEN 09/2025 से। 24 दिसंबर 2026 तक अगला नोटिस नहीं आया है, आने पर उसे ज़रूर देखें।",
+      "facts": [
+        {
+          "t": "What gets a signature rejected",
+          "tHi": "सिग्नेचर किन वजहों से रिजेक्ट होता है",
+          "x": "Coloured paper, ink that is not black, capital or separate letters, a cut-off signature, a blank box, or a thumb print in its place.",
+          "xHi": "रंगीन काग़ज़, काली के अलावा कोई और स्याही, कैपिटल या अलग-अलग अक्षर, कटा हुआ सिग्नेचर, ख़ाली बॉक्स, या उसकी जगह अंगूठे का निशान।"
+        },
+        {
+          "t": "Live photo",
+          "tHi": "लाइव फोटो",
+          "x": "Wear dark clothes, not white. No cap, mask or glasses. You can retake it until you submit the form.",
+          "xHi": "सफ़ेद नहीं, गहरे रंग के कपड़े पहनें। टोपी, मास्क या चश्मा नहीं। फ़ॉर्म सबमिट करने तक फोटो दोबारा ले सकते हैं।"
+        },
+        {
+          "t": "SC/ST certificate",
+          "tHi": "SC/ST प्रमाण-पत्र",
+          "x": "Needed only if you want the free train pass. PDF, under 400 KB.",
+          "xHi": "सिर्फ़ मुफ़्त ट्रेन पास चाहिए तभी ज़रूरी। PDF, 400 KB से कम।"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I upload a thumb print instead of a signature for RRB Group D?",
+          "qHi": "क्या RRB Group D में सिग्नेचर की जगह अंगूठा लगा सकते हैं?",
+          "a": "Only candidates with a benchmark disability who cannot sign may do that, starting with the left thumb. For everyone else a thumb print is rejected.",
+          "aHi": "सिर्फ़ वे दिव्यांग (PwBD) उम्मीदवार जो साइन नहीं कर सकते, सबसे पहले बाएँ अंगूठे से। बाकी सभी का अंगूठे का निशान रिजेक्ट होता है।"
+        },
+        {
+          "q": "Must the signature match later?",
+          "qHi": "क्या बाद में सिग्नेचर मिलना ज़रूरी है?",
+          "a": "Yes. It must match your signature at the exam, document verification, medical test and appointment.",
+          "aHi": "हाँ। परीक्षा, दस्तावेज़ जाँच, मेडिकल और नियुक्ति के समय का सिग्नेचर इससे मिलना चाहिए।"
+        }
+      ]
+    },
+    {
+      "slug": "rrb-alp-signature",
+      "name": "RRB ALP",
+      "category": "Railway",
+      "portal": "rrbapply.gov.in",
+      "livePhoto": true,
+      "docs": {
+        "signature": {
+          "format": "jpg",
+          "minKB": 30,
+          "maxKB": 49,
+          "targetKB": 40,
+          "width": 280,
+          "height": 120,
+          "minWidth": 140,
+          "minHeight": 60,
+          "dpi": 100,
+          "mode": "min",
+          "notes": "Black ink on white paper, joined running handwriting, no CAPITALS.",
+          "notesHi": "सफ़ेद काग़ज़ पर काली स्याही, जुड़ी हुई रनिंग लिखावट, कैपिटल अक्षर नहीं।"
+        }
+      },
+      "confidence": "high",
+      "source": "https://www.rrbcdg.gov.in/uploads/2026/01-ALP/012026ALP-CEN.pdf",
+      "checked": "2026-12-24",
+      "publicNote": "From the RRB Assistant Loco Pilot notice, CEN 01/2026.",
+      "publicNoteHi": "RRB Assistant Loco Pilot नोटिस CEN 01/2026 से।",
+      "facts": [
+        {
+          "t": "Form dates",
+          "tHi": "फ़ॉर्म की तारीख़ें",
+          "x": "CEN 01/2026 ran from 15 May to 14 June 2026, with paid changes (₹250 each) from 17 to 26 June.",
+          "xHi": "CEN 01/2026 का फ़ॉर्म 15 मई से 14 जून 2026 तक था। 17 से 26 जून तक हर बदलाव ₹250 में हो सकता था।"
+        },
+        {
+          "t": "Where to sign",
+          "tHi": "साइन कहाँ करें",
+          "x": "In the middle of a 35 × 20 mm box on white paper, then scan at 100 DPI or more.",
+          "xHi": "सफ़ेद काग़ज़ पर 35 × 20 mm के बॉक्स के बीच में, फिर 100 DPI या ज़्यादा पर स्कैन करें।"
+        },
+        {
+          "t": "Older ALP guides",
+          "tHi": "ALP की पुरानी गाइड",
+          "x": "The 2025 ALP form asked for a 100–150 KB photo file. The 2026 form takes a live photo, so there is no photo to upload.",
+          "xHi": "2025 के ALP फ़ॉर्म में 100–150 KB की फोटो फ़ाइल माँगी गई थी। 2026 का फ़ॉर्म लाइव फोटो लेता है, इसलिए फोटो अपलोड नहीं करनी।"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What if my RRB ALP live photo does not match?",
+          "qHi": "अगर RRB ALP की लाइव फोटो न मिले तो?",
+          "a": "You download Annexure-IX, get it signed by a Class-I Gazetted Officer and upload it.",
+          "aHi": "आपको Annexure-IX डाउनलोड करके Class-I राजपत्रित अधिकारी से साइन करवाना और अपलोड करना होता है।"
+        }
+      ]
     },
     {
       "slug": "neet-ug-photo-signature",
@@ -922,7 +1253,7 @@
     },
     {
       "slug": "up-police-constable-signature",
-      "name": "UP Police Constable / SI",
+      "name": "UP Police Constable",
       "category": "Police",
       "portal": "uppbpb.gov.in",
       "livePhoto": true,
@@ -941,10 +1272,74 @@
       },
       "confidence": "high",
       "source": "https://uppbpb.gov.in/FilesUploaded/Notice/Notice_Constable_2026eb1b9005-fc79-4111-bc25-4b935dc60727.pdf",
-      "publicNote": "From the UP Police Constable (10 December 2026) and SI (4 December 2026) notices. Both have the same rules. For the live photo: no cap, nothing covering the face, no glare on glasses and no uniform.",
-      "publicNoteHi": "UP Police Constable (10 दिसंबर 2026) और SI (4 दिसंबर 2026) के नोटिस से। दोनों के नियम एक जैसे हैं। लाइव फोटो में टोपी न पहनें, चेहरा ढका न हो, चश्मे पर चमक न हो और वर्दी न पहनें।",
+      "publicNote": "From the UP Police Constable 2026 notice dated 10 December 2026. For the live photo: no cap, nothing covering the face, no glare on glasses and no uniform.",
+      "publicNoteHi": "10 दिसंबर 2026 के UP Police Constable 2026 नोटिस से। लाइव फोटो में टोपी न पहनें, चेहरा ढका न हो, चश्मे पर चमक न हो और वर्दी न पहनें।",
+      "checked": "2026-12-24"
+    },
+    {
+      "slug": "up-police-si-signature",
+      "name": "UP Police SI",
+      "category": "Police",
+      "portal": "uppbpb.gov.in",
+      "livePhoto": true,
+      "docs": {
+        "signature": {
+          "format": "jpg",
+          "minKB": 30,
+          "maxKB": 50,
+          "targetKB": 40,
+          "width": 140,
+          "height": 60,
+          "mode": "exact",
+          "notes": "Sign with a black pen on white paper inside a 50 × 20 mm box. Running letters only, no block letters.",
+          "notesHi": "सफ़ेद काग़ज़ पर 50 × 20 mm के बॉक्स में काले पेन से साइन करें। रनिंग लेटर्स में, ब्लॉक लेटर्स में नहीं।"
+        }
+      },
+      "confidence": "high",
+      "source": "https://uppbpb.gov.in/",
+      "publicNote": "From the UP Police SI 2026 notice (PRPB-B 25/2026) dated 4 December 2026.",
+      "publicNoteHi": "4 दिसंबर 2026 के UP Police SI 2026 नोटिस (PRPB-B 25/2026) से।",
       "checked": "2026-12-24",
-      "seoName": "UP Police Constable / SI"
+      "facts": [
+        {
+          "t": "Form dates",
+          "tHi": "फ़ॉर्म की तारीख़ें",
+          "x": "5 December 2026 to 4 January 2027. The fee must also be paid by 4 January.",
+          "xHi": "5 दिसंबर 2026 से 4 जनवरी 2027 तक। फ़ीस भी 4 जनवरी तक जमा करनी है।"
+        },
+        {
+          "t": "Certificates",
+          "tHi": "प्रमाण-पत्र",
+          "x": "Upload them through DigiLocker if they are there. Scan and upload only the ones DigiLocker does not have. None are accepted after the last date.",
+          "xHi": "जो प्रमाण-पत्र DigiLocker में हैं, वे वहीं से अपलोड करें। जो नहीं हैं, सिर्फ़ उन्हें स्कैन करके अपलोड करें। अंतिम तारीख़ के बाद कोई प्रमाण-पत्र नहीं लिया जाता।"
+        },
+        {
+          "t": "Live photo",
+          "tHi": "लाइव फोटो",
+          "x": "No cap, no uniform, nothing covering the face, and no reflection on glasses. A blurred or over-bright photo is not accepted.",
+          "xHi": "टोपी और वर्दी न पहनें, चेहरा ढका न हो और चश्मे पर चमक न हो। धुंधली या बहुत चमकीली फोटो मान्य नहीं है।"
+        },
+        {
+          "t": "Already in a government job?",
+          "tHi": "पहले से सरकारी नौकरी में हैं?",
+          "x": "You must also upload a No Objection Certificate.",
+          "xHi": "आपको No Objection Certificate भी अपलोड करना होगा।"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What if my live photo does not match my Aadhaar photo?",
+          "qHi": "अगर लाइव फोटो आधार की फोटो से न मिले तो?",
+          "a": "The UP Police SI notice says you must then fill in a declaration about it in the online form.",
+          "aHi": "UP Police SI नोटिस के अनुसार तब आपको ऑनलाइन फ़ॉर्म में इस बारे में घोषणा भरनी होगी।"
+        },
+        {
+          "q": "Can I submit the UP Police SI form twice?",
+          "qHi": "क्या UP Police SI का फ़ॉर्म दो बार भर सकते हैं?",
+          "a": "Fill in only one. If you submit more than one, only the last submitted form is accepted.",
+          "aHi": "सिर्फ़ एक फ़ॉर्म भरें। एक से ज़्यादा भरने पर आख़िरी बार सबमिट किया गया फ़ॉर्म ही मान्य होता है।"
+        }
+      ]
     },
     {
       "slug": "bihar-police-constable-photo-signature",
