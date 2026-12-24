@@ -72,6 +72,11 @@ for (const [file, bands] of [
   ["csir-net-photo-signature.html", { photo: [10, 200], signature: [10, 50] }],
   ["mppsc-photo-signature.html", { photo: [25, 100], signature: [25, 100] }],
   ["rssb-signature.html", { signature: [20, 50], signatureHindi: [20, 50], thumb: [20, 50] }],
+  ["pfrda-grade-a-photo-signature.html", { photo: [20, 50], signature: [10, 20], thumb: [10, 20], declaration: [20, 50] }],
+  ["rbi-grade-b-photo-signature.html", { photo: [20, 50], signature: [10, 20], thumb: [20, 50], declaration: [50, 100] }],
+  ["uiic-ao-photo-signature-hindi.html", { photo: [20, 50], signature: [10, 20], thumb: [20, 50], declaration: [50, 100] }],
+  ["ctet-photo-signature.html", { photo: [10, 100], signature: [3, 30] }],
+  ["cuet-ug-photo-signature.html", { photo: [10, 200], signature: [10, 50] }],
 ]) {
   test(`exam page fixes every document to the official band (${file})`, async ({ page }) => {
     await page.goto("/" + file);

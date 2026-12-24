@@ -65,6 +65,7 @@ function sizeLine(d) {
   if (d.mode === "range") px = `${d.minWidth ?? d.pxRange?.[0]}–${d.maxWidth ?? d.pxRange?.[1]} px wide (we output ${d.width}×${d.height})`;
   if (d.mode === "min") px = `at least ${d.minWidth}×${d.minHeight} px (we output ${d.width}×${d.height})`;
   if (d.mode === "none") px = `no pixel size set (we output ${d.width}×${d.height})`;
+  if (d.mode === "own") px = `${d.officialPx} px preferred (we output ${d.width}×${d.height} so it stays readable)`;
   if (d.mode === "preferred") px += " (preferred)";
   if (d.mode === "exact") px += " (exact — strictly checked)";
   return px;
@@ -76,6 +77,7 @@ function sizeLineHi(d) {
   if (d.mode === "range") return `${d.minWidth ?? d.pxRange?.[0]}–${d.maxWidth ?? d.pxRange?.[1]} px चौड़ा ${made}`;
   if (d.mode === "min") return `कम से कम ${d.minWidth}×${d.minHeight} px ${made}`;
   if (d.mode === "none") return `कोई पिक्सेल साइज तय नहीं ${made}`;
+  if (d.mode === "own") return `${d.officialPx} px सुझाया गया (हम ${d.width}×${d.height} बनाते हैं ताकि साफ़ पढ़ा जाए)`;
   if (d.mode === "preferred") return `${d.width}×${d.height} px (सुझाया गया)`;
   if (d.mode === "exact") return `${d.width}×${d.height} px (बिल्कुल यही — सख़्ती से जाँचा जाता है)`;
   return `${d.width}×${d.height} px`;

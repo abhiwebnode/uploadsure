@@ -131,8 +131,8 @@
           "width": 413,
           "height": 531,
           "mode": "none",
-          "notes": "Face ~3/4 of frame, file named photo.jpg. Live photo also captured and matched to this.",
-          "notesHi": "चेहरा फ्रेम का लगभग 3/4, फ़ाइल का नाम photo.jpg। लाइव फोटो भी ली जाती है और इससे मिलाई जाती है।"
+          "notes": "Plain white background. Face ~3/4 of frame, file named photo.jpg. Live photo also captured and matched to this.",
+          "notesHi": "सादा सफ़ेद बैकग्राउंड। चेहरा फ्रेम का लगभग 3/4, फ़ाइल का नाम photo.jpg। लाइव फोटो भी ली जाती है और इससे मिलाई जाती है।"
         },
         "signature": {
           "format": "jpg",
@@ -160,14 +160,16 @@
         }
       },
       "confidence": "high",
-      "seoName": "UPSC (IAS)"
+      "seoName": "UPSC (IAS)",
+      "checked": "2026-12-24",
+      "source": "https://upsconline.nic.in/caf/assets/PDF/instruction-photo-signature-upload-upsc.pdf"
     },
     {
       "slug": "upsc-nda-cds-photo-signature",
       "name": "UPSC NDA / CDS / CAPF",
       "category": "UPSC",
       "portal": "upsconline.nic.in",
-      "checked": "2026-12-19",
+      "checked": "2026-12-24",
       "livePhoto": true,
       "docs": {
         "photo": {
@@ -198,7 +200,8 @@
         }
       },
       "confidence": "high",
-      "seoName": "UPSC NDA / CDS"
+      "seoName": "UPSC NDA / CDS",
+      "source": "https://upsconline.nic.in/caf/assets/PDF/instruction-photo-signature-upload-upsc.pdf"
     },
     {
       "slug": "tnpsc-photo-signature",
@@ -319,7 +322,10 @@
           "notesHi": "अंग्रेज़ी में हाथ से लिखा, कैपिटल अक्षरों में नहीं।"
         }
       },
-      "confidence": "high"
+      "confidence": "high",
+      "checked": "2026-12-24",
+      "livePhoto": true,
+      "source": "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf"
     },
     {
       "slug": "ibps-clerk-photo-signature",
@@ -327,7 +333,10 @@
       "category": "Banking",
       "portal": "ibps.in",
       "sameAs": "ibps-po-photo-signature",
-      "confidence": "high"
+      "confidence": "high",
+      "checked": "2026-12-24",
+      "livePhoto": true,
+      "source": "https://www.ibps.in/wp-content/uploads/IBPS_CALENDAR_2026-27_final.pdf"
     },
     {
       "slug": "ibps-rrb-photo-signature",
@@ -336,7 +345,10 @@
       "portal": "ibps.in",
       "sameAs": "ibps-po-photo-signature",
       "confidence": "high",
-      "seoName": "IBPS RRB"
+      "seoName": "IBPS RRB",
+      "checked": "2026-12-24",
+      "livePhoto": true,
+      "source": "https://www.ibps.in/wp-content/uploads/IBPS_CALENDAR_2026-27_final.pdf"
     },
     {
       "slug": "sbi-po-photo-signature",
@@ -344,7 +356,10 @@
       "category": "Banking",
       "portal": "sbi.co.in/careers",
       "sameAs": "ibps-po-photo-signature",
-      "confidence": "high"
+      "confidence": "high",
+      "checked": "2026-12-24",
+      "livePhoto": true,
+      "source": "https://ibpsreg.ibps.in/sbipojun26/"
     },
     {
       "slug": "sbi-clerk-photo-signature",
@@ -352,54 +367,201 @@
       "category": "Banking",
       "portal": "sbi.co.in/careers",
       "sameAs": "ibps-po-photo-signature",
-      "confidence": "high"
+      "confidence": "high",
+      "checked": "2026-12-24",
+      "livePhoto": true,
+      "source": "https://sbi.bank.in/webfiles/uploads/files_2627/08/JA_2026_Backlog_Detailed_Advt_ENG.pdf"
     },
     {
       "slug": "rbi-grade-b-photo-signature",
       "name": "RBI Grade B",
       "category": "Banking",
       "portal": "rbi.org.in",
-      "sameAs": "ibps-po-photo-signature",
-      "confidence": "medium",
-      "pageNote": "Notice gives KB only for thumb/declaration; px copied from IBPS spec.",
-      "publicNote": "The notice gives only KB limits for the thumb and declaration; pixel sizes follow the IBPS spec.",
-      "publicNoteHi": "नोटिस में अंगूठे और घोषणा-पत्र की सिर्फ़ KB सीमा दी है; पिक्सेल साइज IBPS के नियम के अनुसार हैं।"
+      "confidence": "high",
+      "publicNote": "From RBI's Grade B 2026 notice. It prefers 140×60 px for the signature, thumb and declaration; we keep the thumb and declaration bigger so they stay readable.",
+      "publicNoteHi": "RBI Grade B 2026 नोटिस से। यह सिग्नेचर, अंगूठे और घोषणा-पत्र के लिए 140×60 px सुझाता है; हम अंगूठा और घोषणा-पत्र बड़ा रखते हैं ताकि साफ़ पढ़ा जाए।",
+      "checked": "2026-12-24",
+      "livePhoto": true,
+      "docs": {
+        "photo": {
+          "format": "jpg",
+          "minKB": 20,
+          "maxKB": 50,
+          "targetKB": 35,
+          "width": 200,
+          "height": 230,
+          "mode": "preferred"
+        },
+        "signature": {
+          "format": "jpg",
+          "minKB": 10,
+          "maxKB": 20,
+          "targetKB": 15,
+          "width": 140,
+          "height": 60,
+          "mode": "preferred",
+          "notes": "No CAPITALS.",
+          "notesHi": "कैपिटल अक्षरों में नहीं।"
+        },
+        "thumb": {
+          "format": "jpg",
+          "minKB": 20,
+          "maxKB": 50,
+          "targetKB": 35,
+          "width": 240,
+          "height": 240,
+          "dpi": 200,
+          "mode": "own",
+          "notes": "Left thumb, black/blue ink on white.",
+          "notesHi": "बाएँ अंगूठे का निशान, सफ़ेद काग़ज़ पर काली/नीली स्याही।",
+          "officialPx": "140×60"
+        },
+        "declaration": {
+          "format": "jpg",
+          "minKB": 50,
+          "maxKB": 100,
+          "targetKB": 75,
+          "width": 800,
+          "height": 400,
+          "dpi": 200,
+          "mode": "own",
+          "notes": "In your own handwriting, in English, no CAPITALS.",
+          "notesHi": "अपनी लिखावट में, अंग्रेज़ी में, कैपिटल अक्षरों में नहीं।",
+          "officialPx": "140×60"
+        }
+      },
+      "source": "https://rbidocs.rbi.org.in/rdocs/Content/PDFs/DEPR29042026BE94DEA85E3C4753A82B191EB6A795ED.PDF"
     },
     {
       "slug": "pfrda-grade-a-photo-signature",
       "name": "PFRDA Grade A",
       "category": "Banking",
       "portal": "pfrda.org.in",
-      "checked": "2026-12-13",
-      "sameAs": "ibps-po-photo-signature",
-      "confidence": "medium",
-      "pageNote": "Notice uses the standard bank format (photo, signature, left thumb, handwritten declaration); pixel sizes follow the IBPS spec.",
-      "publicNote": "Notice uses the standard bank format (photo, signature, left thumb, handwritten declaration); pixel sizes follow the IBPS spec.",
-      "publicNoteHi": "नोटिस में बैंक वाला सामान्य फ़ॉर्मेट है (फोटो, सिग्नेचर, बाएँ अंगूठे का निशान, हाथ से लिखा घोषणा-पत्र); पिक्सेल साइज IBPS के नियम के अनुसार हैं।"
+      "checked": "2026-12-24",
+      "confidence": "high",
+      "publicNote": "From PFRDA's Grade A 2026 notice (Advt. 03/2026). Its thumb and declaration limits are smaller than in IBPS forms. The notice prefers 140×60 px; we keep the thumb and declaration bigger so they stay readable.",
+      "publicNoteHi": "PFRDA Grade A 2026 नोटिस (Advt. 03/2026) से। इसमें अंगूठे और घोषणा-पत्र की सीमा IBPS फ़ॉर्म से कम है। नोटिस 140×60 px सुझाता है; हम अंगूठा और घोषणा-पत्र बड़ा रखते हैं ताकि साफ़ पढ़ा जाए।",
+      "livePhoto": true,
+      "docs": {
+        "photo": {
+          "format": "jpg",
+          "minKB": 20,
+          "maxKB": 50,
+          "targetKB": 35,
+          "width": 200,
+          "height": 230,
+          "mode": "preferred"
+        },
+        "signature": {
+          "format": "jpg",
+          "minKB": 10,
+          "maxKB": 20,
+          "targetKB": 15,
+          "width": 140,
+          "height": 60,
+          "mode": "preferred",
+          "notes": "No CAPITALS.",
+          "notesHi": "कैपिटल अक्षरों में नहीं।"
+        },
+        "thumb": {
+          "format": "jpg",
+          "minKB": 10,
+          "maxKB": 20,
+          "targetKB": 16,
+          "width": 240,
+          "height": 240,
+          "dpi": 200,
+          "mode": "own",
+          "notes": "Left thumb, black/blue ink on white.",
+          "notesHi": "बाएँ अंगूठे का निशान, सफ़ेद काग़ज़ पर काली/नीली स्याही।",
+          "officialPx": "140×60"
+        },
+        "declaration": {
+          "format": "jpg",
+          "minKB": 20,
+          "maxKB": 50,
+          "targetKB": 40,
+          "width": 800,
+          "height": 400,
+          "dpi": 200,
+          "mode": "own",
+          "notes": "In your own handwriting, in English, no CAPITALS.",
+          "notesHi": "अपनी लिखावट में, अंग्रेज़ी में, कैपिटल अक्षरों में नहीं।",
+          "officialPx": "140×60"
+        }
+      },
+      "source": "https://pfrda.org.in/documents/33652/212847/Recruitment+of+Officer+Grade+A+(Assistant+Manager)-2026.pdf"
     },
     {
       "slug": "canara-bank-apprentice-photo-signature",
       "name": "Canara Bank Apprentice",
       "category": "Banking",
       "portal": "canarabank.com",
-      "checked": "2026-12-13",
+      "checked": "2026-12-24",
       "sameAs": "ibps-po-photo-signature",
-      "confidence": "medium",
-      "pageNote": "Canara Bank asks for a 4.5×3.5 cm photo on a light background, plus signature, left thumb and handwritten declaration in the standard bank format.",
-      "publicNote": "Canara Bank asks for a 4.5×3.5 cm photo on a light background, plus signature, left thumb and handwritten declaration in the standard bank format.",
-      "publicNoteHi": "केनरा बैंक हल्के बैकग्राउंड पर 4.5×3.5 cm की फोटो माँगता है, साथ में सिग्नेचर, बाएँ अंगूठे का निशान और हाथ से लिखा घोषणा-पत्र, बैंक वाले सामान्य फ़ॉर्मेट में।"
+      "confidence": "high",
+      "publicNote": "From Canara Bank's 2026-27 apprentice notice. The photo needs a light background, preferably white.",
+      "publicNoteHi": "केनरा बैंक के 2026-27 अप्रेंटिस नोटिस से। फोटो का बैकग्राउंड हल्का हो, सफ़ेद बेहतर है।",
+      "source": "https://canarabank.bank.in/documents/d/guest/apprenticeship-advertisement-2026-27"
     },
     {
       "slug": "uiic-ao-photo-signature",
-      "name": "UIIC AO",
+      "name": "UIIC AO / Assistant",
       "category": "Banking",
       "portal": "uiic.co.in",
-      "checked": "2026-12-13",
-      "sameAs": "ibps-po-photo-signature",
-      "confidence": "medium",
-      "pageNote": "Standard insurance/bank format: photo, signature, left thumb and handwritten declaration (800×400 px, 50–100 KB, English, not in capitals).",
-      "publicNote": "Standard insurance/bank format: photo, signature, left thumb and handwritten declaration (800×400 px, 50–100 KB, English, not in capitals).",
-      "publicNoteHi": "बीमा/बैंक वाला सामान्य फ़ॉर्मेट: फोटो, सिग्नेचर, बाएँ अंगूठे का निशान और हाथ से लिखा घोषणा-पत्र (800×400 px, 50–100 KB, अंग्रेज़ी में, कैपिटल अक्षरों में नहीं)।"
+      "checked": "2026-12-24",
+      "confidence": "high",
+      "publicNote": "From UIIC's Assistant 2026 notice dated 24 December 2026 (apply 26 December to 14 January 2027). The AO 2026 notice has the same sizes but does not mention a live photo.",
+      "publicNoteHi": "UIIC के 24 दिसंबर 2026 के Assistant 2026 नोटिस से (आवेदन 26 दिसंबर से 14 जनवरी 2027)। AO 2026 नोटिस में साइज यही हैं, पर लाइव फोटो का ज़िक्र नहीं है।",
+      "seoName": "UIIC AO / Assistant",
+      "livePhoto": true,
+      "docs": {
+        "photo": {
+          "format": "jpg",
+          "minKB": 20,
+          "maxKB": 50,
+          "targetKB": 35,
+          "width": 200,
+          "height": 230,
+          "mode": "preferred"
+        },
+        "signature": {
+          "format": "jpg",
+          "minKB": 10,
+          "maxKB": 20,
+          "targetKB": 15,
+          "width": 140,
+          "height": 60,
+          "mode": "none",
+          "notes": "Black ink, no CAPITALS. The notice gives no size for the signature, so we use the usual bank size.",
+          "notesHi": "काली स्याही, कैपिटल अक्षरों में नहीं। नोटिस में सिग्नेचर का साइज नहीं दिया, इसलिए हम बैंकों वाला आम साइज लेते हैं।"
+        },
+        "thumb": {
+          "format": "jpg",
+          "minKB": 20,
+          "maxKB": 50,
+          "targetKB": 35,
+          "width": 240,
+          "height": 240,
+          "dpi": 200,
+          "mode": "preferred",
+          "notes": "Left thumb, black/blue ink on white.",
+          "notesHi": "बाएँ अंगूठे का निशान, सफ़ेद काग़ज़ पर काली/नीली स्याही।"
+        },
+        "declaration": {
+          "format": "jpg",
+          "minKB": 50,
+          "maxKB": 100,
+          "targetKB": 75,
+          "width": 800,
+          "height": 400,
+          "dpi": 200,
+          "mode": "preferred",
+          "notes": "In your own handwriting, in English, no CAPITALS.",
+          "notesHi": "अपनी लिखावट में, अंग्रेज़ी में, कैपिटल अक्षरों में नहीं।"
+        }
+      },
+      "source": "https://uiic.co.in/web/sites/default/files/Recruitment_UiiC/Uiic-assistant-notification-2026.pdf"
     },
     {
       "slug": "rrb-ntpc-signature",
@@ -527,22 +689,27 @@
           "width": 413,
           "height": 531,
           "mode": "none",
-          "notes": "White bg, 80% face incl. ears.",
-          "notesHi": "सफ़ेद बैकग्राउंड, कानों सहित चेहरा लगभग 80%।"
+          "notes": "Colour photo on a white background, about 80% face with both ears visible, no mask.",
+          "notesHi": "सफ़ेद बैकग्राउंड पर रंगीन फोटो, चेहरा लगभग 80%, दोनों कान दिखें, मास्क नहीं।"
         },
         "signature": {
           "format": "jpg",
           "minKB": 10,
-          "maxKB": 30,
-          "targetKB": 20,
+          "maxKB": 50,
+          "targetKB": 30,
           "width": 400,
           "height": 150,
           "mode": "none",
-          "notes": "2026 bulletin 10-50 KB; older 4-30. 10-30 passes both.",
-          "notesHi": "2026 बुलेटिन में 10–50 KB; पुराने में 4–30 KB। 10–30 KB दोनों में पास होता है।"
+          "notes": "Clear and readable.",
+          "notesHi": "साफ़ और पढ़ने लायक।"
         }
       },
-      "confidence": "high"
+      "confidence": "high",
+      "checked": "2026-12-24",
+      "livePhoto": true,
+      "source": "https://cdnbbsr.s3waas.gov.in/s3d1a21da7bca4abff8b0b61b87597de73/uploads/2026/01/202601031633478370.pdf",
+      "publicNote": "From NTA's CUET UG 2026 bulletin. The 2027 bulletin is not out yet.",
+      "publicNoteHi": "NTA के CUET UG 2026 बुलेटिन से। 2027 का बुलेटिन अभी नहीं आया है।"
     },
     {
       "slug": "ctet-photo-signature",
@@ -558,22 +725,26 @@
           "width": 413,
           "height": 531,
           "mode": "none",
-          "notes": "3.5 x 4.5 cm.",
+          "notes": "3.5 × 4.5 cm.",
           "notesHi": "3.5 × 4.5 cm।"
         },
         "signature": {
           "format": "jpg",
-          "minKB": 4,
+          "minKB": 3,
           "maxKB": 30,
           "targetKB": 18,
           "width": 413,
           "height": 177,
           "mode": "none",
-          "notes": "3.5 x 1.5 cm. 3-30 KB per Sep 2026 bulletin; 4-30 elsewhere.",
-          "notesHi": "3.5 × 1.5 cm। सितंबर 2026 बुलेटिन के अनुसार 3–30 KB; दूसरी जगह 4–30 KB।"
+          "notes": "3.5 × 1.5 cm.",
+          "notesHi": "3.5 × 1.5 cm।"
         }
       },
-      "confidence": "high"
+      "confidence": "high",
+      "checked": "2026-12-24",
+      "source": "https://cdnbbsr.s3waas.gov.in/s3443dec3062d0286986e21dc0631734c9/uploads/2026/05/202605111250310617.pdf",
+      "publicNote": "From the CTET September 2026 bulletin.",
+      "publicNoteHi": "CTET सितंबर 2026 बुलेटिन से।"
     },
     {
       "slug": "gate-photo-signature",
@@ -751,7 +922,7 @@
     },
     {
       "slug": "up-police-constable-signature",
-      "name": "UP Police Constable",
+      "name": "UP Police Constable / SI",
       "category": "Police",
       "portal": "uppbpb.gov.in",
       "livePhoto": true,
@@ -770,9 +941,10 @@
       },
       "confidence": "high",
       "source": "https://uppbpb.gov.in/FilesUploaded/Notice/Notice_Constable_2026eb1b9005-fc79-4111-bc25-4b935dc60727.pdf",
-      "publicNote": "From the UP Police Constable 2026 notice dated 10 December 2026. For the live photo: no cap, nothing covering the face, no glare on glasses and no uniform.",
-      "publicNoteHi": "10 दिसंबर 2026 के UP Police Constable 2026 नोटिस से। लाइव फोटो में टोपी न पहनें, चेहरा ढका न हो, चश्मे पर चमक न हो और वर्दी न पहनें।",
-      "checked": "2026-12-23"
+      "publicNote": "From the UP Police Constable (10 December 2026) and SI (4 December 2026) notices. Both have the same rules. For the live photo: no cap, nothing covering the face, no glare on glasses and no uniform.",
+      "publicNoteHi": "UP Police Constable (10 दिसंबर 2026) और SI (4 दिसंबर 2026) के नोटिस से। दोनों के नियम एक जैसे हैं। लाइव फोटो में टोपी न पहनें, चेहरा ढका न हो, चश्मे पर चमक न हो और वर्दी न पहनें।",
+      "checked": "2026-12-24",
+      "seoName": "UP Police Constable / SI"
     },
     {
       "slug": "bihar-police-constable-photo-signature",
