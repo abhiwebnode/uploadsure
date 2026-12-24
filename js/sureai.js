@@ -194,6 +194,11 @@
 
   /* ---------- Exams ---------- */
   const EXAMS = [
+    ["csir", "csir-net-photo-signature.html", "CSIR NET"],
+    ["cmat|सीमैट", "cmat-photo-signature.html", "CMAT"],
+    ["nift|niftee|निफ्ट", "nift-photo-signature.html", "NIFT"],
+    ["mppsc|एमपीपीएससी", "mppsc-photo-signature.html", "MPPSC"],
+    ["rssb|rsmssb|आरएसएसबी", "rssb-signature.html", "RSSB"],
     ["cuet pg", "cuet-pg-photo-signature.html", "CUET PG"],
     ["neet pg|nbems|नीट पीजी", "neet-pg-photo-signature.html", "NEET PG"],
     ["uppsc|यूपीपीएससी", "uppsc-photo-signature.html", "UPPSC"],

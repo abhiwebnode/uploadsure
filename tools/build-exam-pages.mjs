@@ -236,9 +236,10 @@ function examPage(e) {
       </div>
     </div>
 
-${e.nameDate ? `    <div class="exam-note"><b>Name and date on the photo.</b> ${esc(e.name)} wants your name and the date the photo was taken printed at the bottom of the photo. Make it with <a href="photo-with-name-and-date.html">Photo with name and date</a>, then use it below.</div>\n` : ""}${e.bothThumbs ? `    <div class="exam-note"><b>Both thumbs.</b> ${esc(e.name)} asks for the left and the right thumb impression as separate files. Use the thumb box below twice, once for each.</div>\n` : ""}    ${e.livePhoto ? (e.docs.photo
+${e.nameDate ? `    <div class="exam-note"><b>Name and date on the photo.</b> ${esc(e.name)} wants your name and the date the photo was taken ${e.nameDate === "anywhere" ? "on the photo" : "printed at the bottom of the photo"}. Make it with <a href="photo-with-name-and-date.html">Photo with name and date</a>, then use it below.</div>\n` : ""}${e.bothThumbs ? `    <div class="exam-note"><b>Both thumbs.</b> ${esc(e.name)} asks for the left and the right thumb impression as separate files. Use the thumb box below twice, once for each.</div>\n` : ""}    ${e.livePhoto ? (e.docs.photo
       ? `<div class="exam-note"><b>Upload a photo and take a live one.</b> ${esc(e.name)} asks you to upload a photograph file and also captures a live photo through webcam or phone camera during the form. Both must be clear, so use a recent photo. Make the files below.</div>`
-      : `<div class="exam-note"><b>Photo is captured live.</b> ${esc(e.name)} takes your photo through webcam or phone camera during the form. You only need to upload the ${toolDocs.length > 1 ? "files below" : "signature"}.</div>`) : ""}
+      : `<div class="exam-note"><b>Photo is captured live.</b> ${esc(e.name)} takes your photo through webcam or phone camera during the form. You only need to upload the ${toolDocs.length > 1 ? "files below" : "signature"}.</div>`) : ""}${e.scanOnly ? `
+    <div class="exam-note"><b>Use a scanner, not your phone camera.</b> Mobile photos of the signature or thumb print are not accepted. Scan them first, then make the files below.</div>` : ""}
 
     <div class="card pack">
       <div class="pack-body" id="examBody"></div>
@@ -270,7 +271,7 @@ ${e.nameDate ? `    <div class="exam-note"><b>Name and date on the photo.</b> ${
   <section class="block" id="how">
     <h2>How to resize your ${esc(e.name)} ${e.kind.toLowerCase()}</h2>
     <ol class="exam-steps">
-      <li><b>Take a clear photo.</b> ${ph ? "For the photograph, stand against a plain white wall in good light." : ""} For the signature, sign on plain white paper with a black pen and photograph it from above.</li>
+      ${e.scanOnly ? "<li><b>Scan, don't photograph.</b> Sign with a black or dark blue pen on white paper and put your thumb print on white paper. Scan both with a scanner. Mobile photos are not accepted.</li>" : `<li><b>Take a clear photo.</b> ${ph ? "For the photograph, stand against a plain white wall in good light." : ""} For the signature, sign on plain white paper with a black pen and photograph it from above.</li>`}
       <li><b>Drop it in the box above.</b> It is cropped to ${toolDocs.map(([, d]) => `${d.width}×${d.height}`).join(" / ")} px and compressed into the allowed KB range.</li>
       <li><b>Download and upload.</b> The file is ready for the ${esc(e.name)} form. No editing needed.</li>
     </ol>
@@ -371,9 +372,10 @@ function examPageHi(e) {
       </div>
     </div>
 
-${e.nameDate ? `    <div class="exam-note"><b>फोटो पर नाम और तारीख़।</b> ${esc(e.name)} चाहता है कि फोटो के नीचे आपका नाम और फोटो खींचने की तारीख़ छपी हो। इसे <a href="photo-with-name-and-date.html">नाम और तारीख़ वाली फोटो</a> टूल से बनाएँ, फिर नीचे इस्तेमाल करें।</div>\n` : ""}${e.bothThumbs ? `    <div class="exam-note"><b>दोनों अंगूठे।</b> ${esc(e.name)} बाएँ और दाएँ अंगूठे के निशान अलग-अलग फ़ाइल में माँगता है। नीचे अंगूठे वाले बॉक्स का दो बार इस्तेमाल करें, हर अंगूठे के लिए एक बार।</div>\n` : ""}    ${e.livePhoto ? (e.docs.photo
+${e.nameDate ? `    <div class="exam-note"><b>फोटो पर नाम और तारीख़।</b> ${esc(e.name)} चाहता है कि फोटो ${e.nameDate === "anywhere" ? "पर" : "के नीचे"} आपका नाम और फोटो खींचने की तारीख़ छपी हो। इसे <a href="photo-with-name-and-date.html">नाम और तारीख़ वाली फोटो</a> टूल से बनाएँ, फिर नीचे इस्तेमाल करें।</div>\n` : ""}${e.bothThumbs ? `    <div class="exam-note"><b>दोनों अंगूठे।</b> ${esc(e.name)} बाएँ और दाएँ अंगूठे के निशान अलग-अलग फ़ाइल में माँगता है। नीचे अंगूठे वाले बॉक्स का दो बार इस्तेमाल करें, हर अंगूठे के लिए एक बार।</div>\n` : ""}    ${e.livePhoto ? (e.docs.photo
       ? `<div class="exam-note"><b>फोटो अपलोड करें और लाइव फोटो भी दें।</b> ${esc(e.name)} फोटो की फ़ाइल अपलोड करवाता है और फ़ॉर्म भरते समय वेबकैम या फ़ोन कैमरे से लाइव फोटो भी लेता है। दोनों साफ़ होनी चाहिए, इसलिए हाल की फोटो लें। नीचे फ़ाइलें बनाएँ।</div>`
-      : `<div class="exam-note"><b>फोटो लाइव ली जाती है।</b> ${esc(e.name)} फ़ॉर्म भरते समय वेबकैम या फ़ोन कैमरे से आपकी फोटो लेता है। आपको सिर्फ़ ${toolDocs.length > 1 ? "नीचे दी गई फ़ाइलें" : "सिग्नेचर"} अपलोड करना है।</div>`) : ""}
+      : `<div class="exam-note"><b>फोटो लाइव ली जाती है।</b> ${esc(e.name)} फ़ॉर्म भरते समय वेबकैम या फ़ोन कैमरे से आपकी फोटो लेता है। आपको सिर्फ़ ${toolDocs.length > 1 ? "नीचे दी गई फ़ाइलें" : "सिग्नेचर"} अपलोड करना है।</div>`) : ""}${e.scanOnly ? `
+    <div class="exam-note"><b>स्कैनर इस्तेमाल करें, फ़ोन कैमरा नहीं।</b> सिग्नेचर या अंगूठे के निशान की मोबाइल फोटो मान्य नहीं है। पहले स्कैन करें, फिर नीचे फ़ाइलें बनाएँ।</div>` : ""}
 
     <div class="card pack">
       <div class="pack-body" id="examBody"></div>
@@ -405,7 +407,7 @@ ${e.nameDate ? `    <div class="exam-note"><b>फोटो पर नाम औ�
   <section class="block" id="how">
     <h2>${esc(e.name)} ${e.kindHi} का साइज कैसे बदलें</h2>
     <ol class="exam-steps">
-      <li><b>साफ़ फोटो लें।</b> ${ph ? "फोटो के लिए अच्छी रोशनी में सादी सफ़ेद दीवार के सामने खड़े हों।" : ""} सिग्नेचर के लिए सादे सफ़ेद काग़ज़ पर काले पेन से साइन करें और ऊपर से फोटो लें।</li>
+      ${e.scanOnly ? "<li><b>स्कैन करें, फोटो न लें।</b> सफ़ेद काग़ज़ पर काले या गहरे नीले पेन से साइन करें और सफ़ेद काग़ज़ पर अंगूठे का निशान लगाएँ। दोनों को स्कैनर से स्कैन करें। मोबाइल से खींची फोटो मान्य नहीं है।</li>" : `<li><b>साफ़ फोटो लें।</b> ${ph ? "फोटो के लिए अच्छी रोशनी में सादी सफ़ेद दीवार के सामने खड़े हों।" : ""} सिग्नेचर के लिए सादे सफ़ेद काग़ज़ पर काले पेन से साइन करें और ऊपर से फोटो लें।</li>`}
       <li><b>इसे ऊपर वाले बॉक्स में डालें।</b> यह ${toolDocs.map(([, d]) => `${d.width}×${d.height}`).join(" / ")} px में कटकर सही KB सीमा में कंप्रेस हो जाती है।</li>
       <li><b>डाउनलोड करके अपलोड करें।</b> फ़ाइल ${esc(e.name)} फ़ॉर्म के लिए तैयार है। कोई एडिटिंग नहीं चाहिए।</li>
     </ol>

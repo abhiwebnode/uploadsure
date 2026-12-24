@@ -67,6 +67,11 @@ for (const [file, bands] of [
   ["uppsc-photo-signature.html", { photo: [10, 50], signature: [10, 30] }],
   ["mpsc-photo-signature-hindi.html", { photo: [5, 50], signature: [5, 50] }],
   ["neet-pg-photo-signature.html", { photo: [20, 80], signature: [20, 80], thumb: [20, 80] }],
+  ["cmat-photo-signature.html", { photo: [10, 200], signature: [10, 50] }],
+  ["nift-photo-signature-hindi.html", { photo: [10, 200], signature: [10, 50] }],
+  ["csir-net-photo-signature.html", { photo: [10, 200], signature: [10, 50] }],
+  ["mppsc-photo-signature.html", { photo: [25, 100], signature: [25, 100] }],
+  ["rssb-signature.html", { signature: [20, 50], signatureHindi: [20, 50], thumb: [20, 50] }],
 ]) {
   test(`exam page fixes every document to the official band (${file})`, async ({ page }) => {
     await page.goto("/" + file);
@@ -87,11 +92,30 @@ for (const [file, bands] of [
 test("SureAI finds the state exams and UGC NET", async ({ page }) => {
   await page.goto("/index.html");
   await page.waitForFunction(() => window.SureAI);
-  const pages = await page.evaluate(() => ["up police signature size", "bihar police photo size", "upsssc pet photo size", "rpsc signature size", "ugc net photo size", "upsc photo size", "neet photo size", "cuet pg photo size", "cuet photo size", "neet pg signature size", "uppsc photo size", "mpsc photo size"]
+  const pages = await page.evaluate(() => ["up police signature size", "bihar police photo size", "upsssc pet photo size", "rpsc signature size", "ugc net photo size", "upsc photo size", "neet photo size", "cuet pg photo size", "cuet photo size", "neet pg signature size", "uppsc photo size", "mpsc photo size",
+    "csir net photo size", "csir ugc net signature size", "cmat photo size", "nift photo size", "mppsc photo size", "rssb signature size"]
     .map((q) => window.SureAI.answer(q).cards[0].page));
   expect(pages).toEqual(["up-police-constable-signature.html", "bihar-police-constable-photo-signature.html", "upsssc-pet-photo-signature.html",
     "rpsc-signature.html", "ugc-net-photo-signature.html", "upsc-cse-photo-signature.html", "neet-ug-photo-signature.html",
-    "cuet-pg-photo-signature.html", "cuet-ug-photo-signature.html", "neet-pg-photo-signature.html", "uppsc-photo-signature.html", "mpsc-photo-signature.html"]);
+    "cuet-pg-photo-signature.html", "cuet-ug-photo-signature.html", "neet-pg-photo-signature.html", "uppsc-photo-signature.html", "mpsc-photo-signature.html",
+    "csir-net-photo-signature.html", "csir-net-photo-signature.html", "cmat-photo-signature.html", "nift-photo-signature.html", "mppsc-photo-signature.html", "rssb-signature.html"]);
+});
+
+// Rajasthan OTR (RPSC and RSSB): every image must be 280×80 to 560×160 px.
+test("Rajasthan OTR files stay inside the official pixel limits", async ({ page }) => {
+  await page.goto("/rpsc-signature.html");
+  const specs = await page.evaluate(() => fetch("js/exam-specs.js").then((r) => r.text()));
+  for (const file of ["rpsc-signature.html", "rssb-signature.html"]) {
+    expect(specs).toContain(file);
+    await page.goto("/" + file);
+    await expect(page.locator("main")).toContainText("Use a scanner, not your phone camera");
+    await expect(page.locator("main")).not.toContainText("photograph it from above");
+    const docs = JSON.parse(await page.locator("#exam-spec").textContent()).docs;
+    for (const d of Object.values(docs)) {
+      expect(d.width).toBeGreaterThanOrEqual(280); expect(d.width).toBeLessThanOrEqual(560);
+      expect(d.height).toBeGreaterThanOrEqual(80); expect(d.height).toBeLessThanOrEqual(160);
+    }
+  }
 });
 
 // MPSC: names of 10 characters or less, no special characters. UPPSC: 200 DPI, RRB: 100 DPI.
