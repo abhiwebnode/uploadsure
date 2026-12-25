@@ -147,6 +147,11 @@ const SEARCH_INDEX = [
   { title: "CMAT 2027", page: "cmat-photo-signature.html", category: "Portal", keywords: "cmat 2027 mba nta photo signature size kb resize" },
   { title: "NIFT (NIFTEE 2027)", page: "nift-photo-signature.html", category: "Portal", keywords: "nift niftee 2027 fashion nta photo signature size kb resize" },
   { title: "CSIR NET", page: "csir-net-photo-signature.html", category: "Portal", keywords: "csir net jrf nta photo signature size kb resize" },
+  { title: "NABARD Grade A", page: "nabard-grade-a-photo-signature.html", category: "Portal", keywords: "nabard grade a assistant manager rdbs photo signature thumb declaration size kb resize" },
+  { title: "Eastern Railway Apprentice", page: "eastern-railway-apprentice-photo-signature.html", category: "Portal", keywords: "eastern railway apprentice rrc er kolkata act apprentice iti photo signature thumb size kb resize" },
+  { title: "JKSSB", page: "jkssb-signature.html", category: "Portal", keywords: "jkssb jammu kashmir ssb signature photo size kb resize" },
+  { title: "Kerala PSC (Thulasi)", page: "kerala-psc-photo-signature.html", category: "Portal", keywords: "kerala psc thulasi otr photo name date signature size kb resize" },
+  { title: "VITEEE 2027", page: "viteee-signature.html", category: "Portal", keywords: "viteee vit vellore engineering entrance signature photo size kb resize" },
   { title: "MPPSC", page: "mppsc-photo-signature.html", category: "Portal", keywords: "mppsc mp state service rajya seva photo name date signature size kb resize" },
   { title: "RSSB Rajasthan (OTR)", page: "rssb-signature.html", category: "Portal", keywords: "rssb rsmssb rajasthan otr cet signature thumb hindi english size kb resize" },
 ];

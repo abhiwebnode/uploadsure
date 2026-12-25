@@ -11,6 +11,7 @@ const presets = [
   { key: "tnpsc", w: 130, h: 170, minKB: 30, maxKB: 40 },
   { key: "upsc", w: 413, h: 531, minKB: 20, maxKB: 200 },
   { key: "mppsc", w: 413, h: 531, minKB: 25, maxKB: 100 },
+  { key: "kerala", w: 150, h: 200, minKB: 5, maxKB: 30 },
 ];
 
 for (const p of presets) {

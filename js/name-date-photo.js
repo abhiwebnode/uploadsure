@@ -24,6 +24,7 @@ const ND_PRESETS = {
   upsc:   { label: "UPSC (CSE, NDA, CDS, CAPF…)", width: 413, height: 531, minKB: 20, maxKB: 200 },
   tnpsc:  { label: "TNPSC (Group 1, 2, 4…)",      width: 130, height: 170, minKB: 30, maxKB: 40, strip: 0.324 },
   mppsc:  { label: "MPPSC (State Service)",        width: 413, height: 531, minKB: 25, maxKB: 100 },
+  kerala: { label: "Kerala PSC (Thulasi)",         width: 150, height: 200, minKB: 5,  maxKB: 30 },
   custom: { label: "Custom size",                 width: 350, height: 450, minKB: 20, maxKB: 100 },
 };
 

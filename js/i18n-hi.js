@@ -1363,6 +1363,8 @@ window.I18N_HI = {
 "UPSC (CSE, NDA, CDS, CAPF…)": "UPSC (CSE, NDA, CDS, CAPF…)",
 "TNPSC (Group 1, 2, 4…)": "TNPSC (ग्रुप 1, 2, 4…)",
 "MPPSC (State Service)": "MPPSC (राज्य सेवा)",
+"Kerala PSC (Thulasi)": "केरल PSC (Thulasi)",
+"signature · 5–30 KB": "सिग्नेचर · 5–30 KB",
 "Text area": "टेक्स्ट वाला हिस्सा",
 "Small": "छोटा",
 "Large": "बड़ा",

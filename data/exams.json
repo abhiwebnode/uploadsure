@@ -361,6 +361,77 @@
       "source": "https://www.tnpsc.gov.in/Document/english/Group%20I%20Notification%202026_E.pdf"
     },
     {
+      "slug": "kerala-psc-photo-signature",
+      "name": "Kerala PSC (Thulasi)",
+      "category": "State PSC",
+      "portal": "thulasi.psc.kerala.gov.in",
+      "docs": {
+        "photo": {
+          "format": "jpg",
+          "minKB": 5,
+          "maxKB": 30,
+          "targetKB": 20,
+          "width": 150,
+          "height": 200,
+          "mode": "exact",
+          "notes": "Your name and the photo date in two lines at the bottom. White or light background. Official limit: 30 KB, no minimum given.",
+          "notesHi": "नीचे दो लाइनों में आपका नाम और फोटो की तारीख़। सफ़ेद या हल्का बैकग्राउंड। आधिकारिक सीमा: 30 KB, न्यूनतम नहीं दिया गया।"
+        },
+        "signature": {
+          "format": "jpg",
+          "minKB": 5,
+          "maxKB": 30,
+          "targetKB": 15,
+          "width": 150,
+          "height": 100,
+          "mode": "exact",
+          "notes": "Blue or black ink on white paper. Official limit: 30 KB, no minimum given.",
+          "notesHi": "सफ़ेद काग़ज़ पर नीली या काली स्याही। आधिकारिक सीमा: 30 KB, न्यूनतम नहीं दिया गया।"
+        }
+      },
+      "confidence": "high",
+      "source": "https://thulasi.psc.kerala.gov.in/thulasi/",
+      "checked": "2026-12-25",
+      "publicNote": "From the registration page of Kerala PSC's Thulasi portal.",
+      "publicNoteHi": "Kerala PSC के Thulasi पोर्टल के रजिस्ट्रेशन पेज से।",
+      "facts": [
+        {
+          "t": "Name and date",
+          "tHi": "नाम और तारीख़",
+          "x": "They must be in black text on a white strip at the bottom of the photo, in two lines.",
+          "xHi": "ये फोटो के नीचे सफ़ेद पट्टी पर काले अक्षरों में, दो लाइनों में होने चाहिए।"
+        },
+        {
+          "t": "How old the photo can be",
+          "tHi": "फोटो कितनी पुरानी हो सकती है",
+          "x": "For a new profile, the photo must be from the last six months. Once accepted, it stays valid for 10 years.",
+          "xHi": "नई प्रोफ़ाइल के लिए फोटो पिछले छह महीने की हो। स्वीकार होने पर यह 10 साल तक मान्य रहती है।"
+        },
+        {
+          "t": "Face",
+          "tHi": "चेहरा",
+          "x": "Face and shoulders clear, face straight and in the centre, eyes visible. No goggles. Caps only for religious reasons.",
+          "xHi": "चेहरा और कंधे साफ़, चेहरा सीधा और बीच में, आँखें दिखें। गॉगल्स नहीं। टोपी सिर्फ़ धार्मिक कारण से।"
+        },
+        {
+          "t": "One profile only",
+          "tHi": "सिर्फ़ एक प्रोफ़ाइल",
+          "x": "You register once and use the same profile for every post. Making more than one profile can cancel your candidature.",
+          "xHi": "एक बार रजिस्टर करके उसी प्रोफ़ाइल से हर पद के लिए आवेदन होता है। एक से ज़्यादा प्रोफ़ाइल बनाने पर उम्मीदवारी रद्द हो सकती है।"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I upload a black and white photo to Kerala PSC?",
+          "qHi": "क्या Kerala PSC में ब्लैक एंड व्हाइट फोटो दे सकते हैं?",
+          "a": "Yes. Kerala PSC accepts both colour and black and white photos.",
+          "aHi": "हाँ। Kerala PSC रंगीन और ब्लैक एंड व्हाइट दोनों फोटो मानता है।"
+        }
+      ],
+      "nameDate": true,
+      "seoName": "Kerala PSC"
+    },
+    {
       "slug": "appsc-photo-signature",
       "name": "APPSC (OTPR)",
       "category": "State PSC",
@@ -614,6 +685,100 @@
         }
       },
       "source": "https://pfrda.org.in/documents/33652/212847/Recruitment+of+Officer+Grade+A+(Assistant+Manager)-2026.pdf"
+    },
+    {
+      "slug": "nabard-grade-a-photo-signature",
+      "name": "NABARD Grade A",
+      "category": "Banking",
+      "portal": "nabard.org",
+      "docs": {
+        "photo": {
+          "format": "jpg",
+          "minKB": 20,
+          "maxKB": 50,
+          "targetKB": 35,
+          "width": 200,
+          "height": 230,
+          "mode": "preferred",
+          "notes": "Recent colour photo, light background, white is best.",
+          "notesHi": "हाल की रंगीन फोटो, हल्का बैकग्राउंड, सफ़ेद बेहतर है।"
+        },
+        "signature": {
+          "format": "jpg",
+          "minKB": 10,
+          "maxKB": 20,
+          "targetKB": 15,
+          "width": 140,
+          "height": 60,
+          "mode": "preferred",
+          "notes": "Black ink on white paper, no CAPITALS.",
+          "notesHi": "सफ़ेद काग़ज़ पर काली स्याही, कैपिटल अक्षरों में नहीं।"
+        },
+        "thumb": {
+          "format": "jpg",
+          "minKB": 20,
+          "maxKB": 50,
+          "targetKB": 35,
+          "width": 240,
+          "height": 240,
+          "mode": "preferred",
+          "notes": "Left thumb, black or blue ink on white paper, not smudged.",
+          "notesHi": "बायाँ अंगूठा, सफ़ेद काग़ज़ पर काली या नीली स्याही, फैला हुआ न हो।",
+          "dpi": 200
+        },
+        "declaration": {
+          "format": "jpg",
+          "minKB": 50,
+          "maxKB": 100,
+          "targetKB": 75,
+          "width": 800,
+          "height": 400,
+          "mode": "preferred",
+          "notes": "In your own handwriting, in English, no CAPITALS.",
+          "notesHi": "अपनी लिखावट में, अंग्रेज़ी में, कैपिटल अक्षरों में नहीं।",
+          "dpi": 200
+        }
+      },
+      "confidence": "high",
+      "source": "https://www.nabard.org/auth/writereaddata/CareerNotices/2144954755Final%20Advertisement%20Grade%20A%20-%202026.pdf",
+      "checked": "2026-12-25",
+      "publicNote": "From NABARD's Assistant Manager (Grade A) 2026 notice, Advt. 06/Grade A/2026-27. The photo KB and the thumb and declaration pixels are from NABARD's 2025 notices, so check them on the form.",
+      "publicNoteHi": "NABARD के Assistant Manager (Grade A) 2026 नोटिस (Advt. 06/Grade A/2026-27) से। फोटो का KB और अंगूठे व घोषणा-पत्र के पिक्सेल NABARD के 2025 के नोटिसों से हैं, इसलिए फ़ॉर्म पर इन्हें जाँच लें।",
+      "facts": [
+        {
+          "t": "Form dates",
+          "tHi": "फ़ॉर्म की तारीख़ें",
+          "x": "23 December 2026 to 11 January 2027, for 158 Assistant Manager posts.",
+          "xHi": "23 दिसंबर 2026 से 11 जनवरी 2027 तक, 158 Assistant Manager पदों के लिए।"
+        },
+        {
+          "t": "Do not swap the files",
+          "tHi": "फ़ाइलें अदल-बदल न करें",
+          "x": "If the photo and signature go into the wrong boxes, you will not be allowed to take the exam, even if the form is submitted. Check the preview.",
+          "xHi": "फोटो और सिग्नेचर ग़लत बॉक्स में डालने पर परीक्षा में नहीं बैठने दिया जाएगा, भले ही फ़ॉर्म सबमिट हो जाए। प्रीव्यू ज़रूर देखें।"
+        },
+        {
+          "t": "Live photo",
+          "tHi": "लाइव फोटो",
+          "x": "Needed besides the photo file. Take it with a webcam or your phone, looking straight at the camera.",
+          "xHi": "फोटो फ़ाइल के अलावा यह भी ज़रूरी है। वेबकैम या फ़ोन से लें और सीधे कैमरे की ओर देखें।"
+        },
+        {
+          "t": "Text of the declaration",
+          "tHi": "घोषणा-पत्र का टेक्स्ट",
+          "x": "“I, (your name), hereby declare that all the information submitted by me in the application form is correct, true and valid. I will present the supporting documents as and when required.”",
+          "xHi": "इसे अंग्रेज़ी में ही लिखें: “I, (your name), hereby declare that all the information submitted by me in the application form is correct, true and valid. I will present the supporting documents as and when required.”"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I use my right thumb for NABARD Grade A?",
+          "qHi": "क्या NABARD Grade A में दायाँ अंगूठा लगा सकते हैं?",
+          "a": "Only if you do not have a left thumb. Everyone else must use the left thumb.",
+          "aHi": "सिर्फ़ तब, जब आपका बायाँ अंगूठा न हो। बाकी सभी को बायाँ अंगूठा ही लगाना है।"
+        }
+      ],
+      "livePhoto": true
     },
     {
       "slug": "canara-bank-apprentice-photo-signature",
@@ -923,6 +1088,88 @@
       ]
     },
     {
+      "slug": "eastern-railway-apprentice-photo-signature",
+      "name": "Eastern Railway Apprentice",
+      "category": "Railway",
+      "portal": "rrcrecruit.co.in",
+      "docs": {
+        "photo": {
+          "format": "jpg",
+          "minKB": 20,
+          "maxKB": 50,
+          "targetKB": 35,
+          "width": 413,
+          "height": 413,
+          "mode": "none",
+          "notes": "Square photo, 3.5 × 3.5 cm, colour, not older than 3 months. Light background, white is best.",
+          "notesHi": "चौकोर फोटो, 3.5 × 3.5 cm, रंगीन, 3 महीने से पुरानी नहीं। हल्का बैकग्राउंड, सफ़ेद बेहतर है।"
+        },
+        "signature": {
+          "format": "jpg",
+          "minKB": 10,
+          "maxKB": 40,
+          "targetKB": 25,
+          "width": 350,
+          "height": 140,
+          "mode": "none",
+          "notes": "Black ball pen on white paper, no CAPITALS, scanned at 100 DPI.",
+          "notesHi": "सफ़ेद काग़ज़ पर काले बॉल पेन से, कैपिटल अक्षरों में नहीं, 100 DPI पर स्कैन।",
+          "dpi": 100
+        },
+        "thumb": {
+          "format": "jpg",
+          "minKB": 10,
+          "maxKB": 40,
+          "targetKB": 25,
+          "width": 240,
+          "height": 240,
+          "mode": "none",
+          "notes": "Left thumb, black or blue ink on white paper, scanned at 100 DPI.",
+          "notesHi": "बायाँ अंगूठा, सफ़ेद काग़ज़ पर काली या नीली स्याही, 100 DPI पर स्कैन।",
+          "dpi": 100
+        }
+      },
+      "confidence": "high",
+      "source": "https://rrcrecruit.co.in/ActAprt2627Lv01/guidelines.aspx",
+      "checked": "2026-12-25",
+      "publicNote": "From the upload guidelines on the Eastern Railway (RRC Kolkata) Act Apprentice 2026-27 form.",
+      "publicNoteHi": "Eastern Railway (RRC कोलकाता) के Act Apprentice 2026-27 फ़ॉर्म की अपलोड गाइडलाइन से।",
+      "facts": [
+        {
+          "t": "Form dates",
+          "tHi": "फ़ॉर्म की तारीख़ें",
+          "x": "22 December 2026 to 21 January 2027, 6 PM, for 3,304 training slots.",
+          "xHi": "22 दिसंबर 2026 से 21 जनवरी 2027, शाम 6 बजे तक, 3,304 ट्रेनिंग सीटों के लिए।"
+        },
+        {
+          "t": "The photo is square",
+          "tHi": "फोटो चौकोर है",
+          "x": "Most exams want a tall passport photo. This form asks for 3.5 × 3.5 cm, so do not reuse a file made for another exam.",
+          "xHi": "ज़्यादातर परीक्षाओं में लंबी पासपोर्ट फोटो लगती है। इस फ़ॉर्म में 3.5 × 3.5 cm चाहिए, इसलिए दूसरी परीक्षा वाली फ़ाइल न डालें।"
+        },
+        {
+          "t": "Certificates",
+          "tHi": "प्रमाण-पत्र",
+          "x": "10th marksheet, ITI certificate and any category certificate go in as PDF files of 100–300 KB each.",
+          "xHi": "10वीं की मार्कशीट, ITI प्रमाण-पत्र और श्रेणी प्रमाण-पत्र PDF में, हर फ़ाइल 100–300 KB की।"
+        },
+        {
+          "t": "Rejected for",
+          "tHi": "किन वजहों से रिजेक्ट",
+          "x": "A signature in capital letters, or a smudged or missing thumb impression.",
+          "xHi": "कैपिटल अक्षरों में सिग्नेचर, या फैला हुआ या ग़ायब अंगूठे का निशान।"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How many copies of the photo should I keep?",
+          "qHi": "फोटो की कितनी कॉपी रखें?",
+          "a": "The Eastern Railway notice tells candidates to keep 10 copies of the same photo for later.",
+          "aHi": "Eastern Railway के नोटिस में उसी फोटो की 10 कॉपी आगे के लिए रखने को कहा गया है।"
+        }
+      ]
+    },
+    {
       "slug": "neet-ug-photo-signature",
       "name": "NEET UG",
       "category": "NTA",
@@ -1005,6 +1252,60 @@
       "publicNote": "From NTA's JEE Main 2027 bulletin.",
       "publicNoteHi": "NTA के JEE Main 2027 बुलेटिन से।",
       "checked": "2026-12-23"
+    },
+    {
+      "slug": "viteee-signature",
+      "name": "VITEEE 2027",
+      "category": "Engineering",
+      "portal": "viteee.vit.ac.in",
+      "docs": {
+        "signature": {
+          "format": "jpg",
+          "minKB": 20,
+          "maxKB": 300,
+          "targetKB": 100,
+          "width": 700,
+          "height": 300,
+          "mode": "none",
+          "notes": "3.5 × 1.5 cm (7:3), black or dark blue pen, signature filling most of the picture.",
+          "notesHi": "3.5 × 1.5 cm (7:3), काला या गहरा नीला पेन, सिग्नेचर से तस्वीर का ज़्यादातर हिस्सा भरा हो।"
+        }
+      },
+      "confidence": "high",
+      "source": "https://viteee.vit.ac.in/",
+      "checked": "2026-12-25",
+      "publicNote": "From VIT's own VITEEE 2027 application page.",
+      "publicNoteHi": "VIT के अपने VITEEE 2027 आवेदन पेज से।",
+      "facts": [
+        {
+          "t": "Last date",
+          "tHi": "अंतिम तारीख़",
+          "x": "Online applications close on 31 March 2027.",
+          "xHi": "ऑनलाइन आवेदन 31 मार्च 2027 को बंद होंगे।"
+        },
+        {
+          "t": "How to sign",
+          "tHi": "साइन कैसे करें",
+          "x": "Draw a 6 × 2 cm box on plain white A4 paper and sign inside it. Then crop to the signed area only, without the box lines.",
+          "xHi": "सादे सफ़ेद A4 काग़ज़ पर 6 × 2 cm का बॉक्स बनाकर उसके अंदर साइन करें। फिर सिर्फ़ साइन वाला हिस्सा क्रॉप करें, बॉक्स की लाइनें नहीं।"
+        },
+        {
+          "t": "Live photo",
+          "tHi": "लाइव फोटो",
+          "x": "White or off-white wall, soft even light, both ears visible, only face and shoulders in the frame.",
+          "xHi": "सफ़ेद या ऑफ़-व्हाइट दीवार, हल्की बराबर रोशनी, दोनों कान दिखें, फ़्रेम में सिर्फ़ चेहरा और कंधे।"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I type my signature for VITEEE?",
+          "qHi": "क्या VITEEE में सिग्नेचर टाइप कर सकते हैं?",
+          "a": "No. You must sign by hand yourself. Use the same signature on the exam day.",
+          "aHi": "नहीं। आपको ख़ुद हाथ से साइन करना है। परीक्षा के दिन भी वही साइन करें।"
+        }
+      ],
+      "livePhoto": true,
+      "seoName": "VITEEE"
     },
     {
       "slug": "cuet-ug-photo-signature",
@@ -1861,6 +2162,65 @@
       "publicNote": "From MPPSC's State Service Exam 2026 notice dated 31 December 2025, page 16. A new notice can change these sizes, so check it before you apply.",
       "publicNoteHi": "MPPSC के राज्य सेवा परीक्षा 2026 नोटिस (31 दिसंबर 2025) के पेज 16 से। नए नोटिस में साइज बदल सकता है, इसलिए आवेदन से पहले जाँच लें।",
       "checked": "2026-12-24"
+    },
+    {
+      "slug": "jkssb-signature",
+      "name": "JKSSB",
+      "category": "State exams",
+      "portal": "jkssb.nic.in",
+      "docs": {
+        "signature": {
+          "format": "jpg",
+          "minKB": 10,
+          "maxKB": 20,
+          "targetKB": 15,
+          "width": 413,
+          "height": 177,
+          "mode": "none",
+          "notes": "3.5 cm wide × 1.5 cm high, clear and readable.",
+          "notesHi": "3.5 cm चौड़ा × 1.5 cm ऊँचा, साफ़ और पढ़ने लायक।"
+        }
+      },
+      "confidence": "high",
+      "source": "https://jkssb.nic.in/Pdf/ADVT_12OF2026_02122026.pdf",
+      "checked": "2026-12-25",
+      "publicNote": "KB size is from JKSSB Advertisement 12 of 2026. The 3.5 × 1.5 cm size and face capture rules are from JKSSB's form instructions of 9 October 2026.",
+      "publicNoteHi": "KB साइज JKSSB विज्ञापन 12/2026 से है। 3.5 × 1.5 cm साइज और फेस कैप्चर के नियम JKSSB के 9 अक्टूबर 2026 के फ़ॉर्म निर्देशों से हैं।",
+      "facts": [
+        {
+          "t": "Form dates",
+          "tHi": "फ़ॉर्म की तारीख़ें",
+          "x": "Advertisement 12 of 2026 (178 posts): 19 January to 17 February 2027.",
+          "xHi": "विज्ञापन 12/2026 (178 पद): 19 जनवरी से 17 फ़रवरी 2027 तक।"
+        },
+        {
+          "t": "Face check",
+          "tHi": "चेहरे की जाँच",
+          "x": "The form checks your face through the camera and will not submit without it. No cap, mask or sunglasses, and no printed or on-screen photo. You can retry.",
+          "xHi": "फ़ॉर्म कैमरे से चेहरा जाँचता है और इसके बिना सबमिट नहीं होता। टोपी, मास्क या धूप का चश्मा नहीं, छपी हुई या स्क्रीन वाली फोटो नहीं। दोबारा कोशिश कर सकते हैं।"
+        },
+        {
+          "t": "Certificates",
+          "tHi": "प्रमाण-पत्र",
+          "x": "Category and qualification certificates go in as PDF, up to 200 KB each. Qualification certificates must be self-attested.",
+          "xHi": "श्रेणी और योग्यता प्रमाण-पत्र PDF में, हर एक 200 KB तक। योग्यता प्रमाण-पत्र सेल्फ-अटेस्टेड हों।"
+        },
+        {
+          "t": "Browser",
+          "tHi": "ब्राउज़र",
+          "x": "Use the latest Chrome, Edge or Firefox and allow camera access. Do not refresh during the face check.",
+          "xHi": "नया Chrome, Edge या Firefox इस्तेमाल करें और कैमरे की अनुमति दें। चेहरे की जाँच के दौरान पेज रिफ़्रेश न करें।"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I upload a missed certificate later for JKSSB?",
+          "qHi": "क्या JKSSB में छूटा हुआ प्रमाण-पत्र बाद में अपलोड कर सकते हैं?",
+          "a": "No. The notice gives no chance to upload documents after the form, so add the category certificate while applying.",
+          "aHi": "नहीं। नोटिस के अनुसार फ़ॉर्म के बाद दस्तावेज़ अपलोड करने का मौका नहीं मिलता, इसलिए श्रेणी प्रमाण-पत्र आवेदन के समय ही लगाएँ।"
+        }
+      ],
+      "livePhoto": true
     },
     {
       "slug": "rssb-signature",
