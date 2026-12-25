@@ -674,12 +674,13 @@ footer .fine { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--
 
 /* TRUST SECTION */
 .trust-section { padding: 56px 0; }
+.trust-headline, .trust-title { font-family: inherit; }
 .trust-band { background: linear-gradient(145deg, var(--trust-bg-1) 0%, var(--trust-bg-2) 100%); border-radius: 24px; padding: 56px 48px 40px; position: relative; overflow: hidden; box-shadow: 0 24px 48px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.10); }
 .trust-band::before { content: ""; position: absolute; top: -100px; right: -100px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(102,178,255,0.15) 0%, transparent 60%); pointer-events: none; }
 .trust-band::after { content: ""; position: absolute; bottom: -100px; left: -100px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(102,178,255,0.08) 0%, transparent 60%); pointer-events: none; }
 .trust-band-inner { position: relative; z-index: 1; }
 .trust-header { text-align: center; margin-bottom: 48px; }
-.trust-eyebrow { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--trust-accent); background: rgba(102,178,255,0.10); padding: 6px 16px; border-radius: 20px; border: 1px solid rgba(102,178,255,0.20); margin-bottom: 16px; }
+.trust-eyebrow { display: inline-flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--trust-accent); background: rgba(102,178,255,0.10); padding: 6px 16px; border-radius: 20px; border: 1px solid rgba(102,178,255,0.20); margin-bottom: 16px; }
 .trust-headline { font-size: 32px; font-weight: 700; color: #ffffff; line-height: 1.3; max-width: 600px; margin: 0 auto; }
 .trust-headline span { color: rgba(255,255,255,0.60); font-weight: 400; }
 .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 32px; }
@@ -688,7 +689,7 @@ footer .fine { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--
 .trust-icon { width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg, rgba(102,178,255,0.20) 0%, rgba(102,178,255,0.05) 100%); border: 1px solid rgba(102,178,255,0.20); display: grid; place-items: center; margin-bottom: 24px; color: var(--trust-accent); box-shadow: 0 4px 12px rgba(102,178,255,0.10); transition: transform 0.3s ease; }
 .trust-item:hover .trust-icon { transform: scale(1.05); }
 .trust-icon svg { width: 22px; height: 22px; }
-.trust-number { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.10em; color: rgba(255,255,255,0.30); margin-bottom: 12px; font-weight: 500; }
+.trust-number { font-size: 11px; letter-spacing: 0.10em; color: rgba(255,255,255,0.30); margin-bottom: 12px; font-weight: 500; }
 .trust-title { font-size: 17px; font-weight: 600; color: #ffffff; margin-bottom: 12px; line-height: 1.3; }
 .trust-desc { font-size: 14px; color: rgba(255,255,255,0.60); line-height: 1.6; }
 .trust-strip { display: flex; align-items: center; justify-content: center; gap: 32px; flex-wrap: wrap; padding: 24px; background: rgba(0,0,0,0.20); border-radius: 16px; border: 1px solid rgba(255,255,255,0.04); }
